@@ -1,0 +1,2 @@
+/steel-model/*
+  Content-Security-Policy: frame-ancestors 'self' https://projectwilp.aecbim.work;
