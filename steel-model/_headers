@@ -1,0 +1,5 @@
+Plaintext
+/steel-model/*
+  Content-Security-Policy: frame-ancestors 'self' https://projectwilp.aecbim.work;
+  Access-Control-Allow-Origin: https://projectwilp.aecbim.work
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
