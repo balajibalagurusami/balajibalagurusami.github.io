@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Undamped free vibration · DOS EC3</title>
+<style>
+
+*{box-sizing:border-box}body{margin:0;background:#edf3f6;color:#19364b;font:16px/1.55 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:24px 16px 48px}header{border-bottom:2px solid #12858b;margin-bottom:20px}h1{font-size:clamp(24px,5vw,36px);line-height:1.15;margin:8px 0}h2{font-size:23px;line-height:1.25}h3{margin:0 0 10px}small,.muted{color:#5a6d7d}nav,.controls{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}button{font:inherit;font-weight:650;border:1px solid #b8cbd5;border-radius:8px;background:white;color:#19364b;padding:10px 14px;cursor:pointer}button[aria-pressed=true],.primary{background:#087d83;color:white;border-color:#087d83}button:disabled{opacity:.45;cursor:default}article{background:white;border:1px solid #dae5ea;border-radius:12px;padding:clamp(14px,4vw,28px);margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14px}td{padding:8px;border-bottom:1px solid #e4ebef;vertical-align:top}td:first-child{color:#536779;width:44%}.eq{background:#edf6f7;border-left:4px solid #12858b;padding:12px;margin:10px 0;font-size:clamp(16px,3.5vw,21px);font-weight:600;overflow-wrap:anywhere}.answer{color:#087d83;font-weight:750}progress{width:100%;accent-color:#087d83}svg{width:100%;height:auto;display:block;margin:16px 0}svg text{font:12px system-ui,sans-serif;fill:#19364b}input{width:100%;max-width:280px;font:inherit;padding:9px;border:1px solid #b8cbd5;border-radius:6px}label{display:block;font-weight:600}#feedback{min-height:1.5em}details{margin:12px 0}summary{cursor:pointer;font-weight:650}.problem-visual{margin:16px 0 18px;background:#f7fbfc;border:1px solid #dae5ea;border-radius:12px;padding:12px}.problem-visual img{display:block;width:100%;height:auto;border-radius:10px}.problem-visual figcaption{margin-top:8px;color:#5a6d7d;font-size:14px}button:focus-visible,input:focus-visible{outline:3px solid #f2a531;outline-offset:2px}@media print{nav,.controls,#quiz{display:none}body{background:white}article{border:0}.problem-visual{break-inside:avoid}}
+.eq math{font-size:1.1em;font-weight:400;margin:9px 0;text-align:left;max-width:100%;}.eq{overflow-x:auto}sub,sup{font-size:.74em;line-height:0}.problem-visual figcaption{line-height:1.5}.term{font-weight:700;color:#315568;font-size:.85em;margin:12px 0 0}.source-math{margin:0 0 6px;overflow-x:auto}.source-fallback{font-weight:500;white-space:pre-wrap;padding:5px 0;overflow-wrap:anywhere}.eq p{font-size:.86em;font-weight:400}.source-warning{border-left:4px solid #b42318;background:#fff0e9;color:#861b14;padding:10px;font-weight:650!important}.source-page,.figure-note{font-size:.83em;color:#5a6d7d}.figure-note{font-style:italic}.source-page{display:block;margin-top:6px}#jumpwrap{margin:14px 0}#jump{width:100%;padding:10px;border:1px solid #b8cbd5;border-radius:8px;background:white;color:#19364b;font:inherit}.eq math{margin:5px 0}.symbol-guide{font-size:.8em;font-weight:400;background:white;border:1px solid #c9dfe2;border-radius:8px;padding:10px;margin-bottom:14px;line-height:1.6}
+[hidden]{display:none!important}a{color:#086c74}section{scroll-margin-top:16px}summary{padding:7px 0}
+.eq{font-weight:400;overflow:auto;overflow-wrap:normal}.eq mjx-container{min-width:max-content}
+figure.problem-visual{margin-inline:0}.problem-visual img{max-width:850px;margin-inline:auto}
+@media print{section[hidden]{display:block!important}details::details-content{content-visibility:visible}}
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<style>.question-list{list-style:none;padding:0;margin:12px 0}.question-list li{margin:7px 0}.question-list a,.page-nav a{display:block;border:1px solid #dae5ea;background:#fff;border-radius:8px;padding:12px;text-decoration:none;font-weight:600}.question-list a:hover,.page-nav a:hover{border-color:#12858b}.page-nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.page-nav a{flex:1;text-align:center}.question-list a:focus-visible,.page-nav a:focus-visible{outline:3px solid #f2a531;outline-offset:2px}select{max-width:100%}@media print{.page-nav,#jumpwrap{display:none}}</style></head>
+<body><main><header>
+  <small>BITS PILANI WILP · SEMESTER I 2026–27 · ST ZG551 DYNAMICS OF STRUCTURES</small>
+  <h1>Dynamics of Structures EC3 · Practice Q&amp;A</h1>
+  <p class="muted">Work through the lecture problems and reveal each calculation when you are ready.</p>
+</header><nav aria-label="Course resources">
+  <a href="/dynamics-of-structures/">Dynamics of Structures</a>
+  <a href="/semester1/ass/ec3/practiceqna.html">Advanced Steel Structures practice</a>
+</nav><p class="muted">Question 6 of 32</p><nav class="page-nav" aria-label="Question navigation"><a href="q05.html">← Question 5</a><a href="../practiceqna.html">All 32 questions</a><a href="q07.html">Question 7 →</a></nav><div id="jumpwrap"><label for="jump">Choose a question</label><select id="jump"><option value="q01.html">1. Spring–mass natural frequency</option><option value="q02.html">2. Mass suspended from a flexible beam</option><option value="q03.html">3. Axial vibration of a suspended mass</option><option value="q04.html">4. Torsional vibration of a disk</option><option value="q05.html">5. Frame with columns of unequal height</option><option value="q06.html">6. Undamped free vibration</option><option value="q07.html">7. Damped free vibration</option><option value="q08.html">8. Empty water tank pull-and-release test</option><option value="q09.html">9. Full water tank</option><option value="q10.html">10. Automobile suspension</option><option value="q11.html">11. Check the plotted steady-state amplitudes and phase lags</option><option value="q12.html">12. Estimate damping from two displacement amplitudes</option><option value="q13.html">13. Damping from an off-resonance amplitude</option><option value="q14.html">14. Machine on rubber isolators</option><option value="q15.html">15. Damping from a vibration generator</option><option value="q16.html">16. Half-power bandwidth from test readings</option><option value="q17.html">17. Square-wave forcing and four Fourier harmonics</option><option value="q18.html">18. Two-storey shear building modes</option><option value="q19.html">19. Illustrated two-storey free vibration and mode scaling</option><option value="q20.html">20. Lumped-mass cantilever</option><option value="q21.html">21. Undamped response after releasing the two-storey frame</option><option value="q22.html">22. Damped free response for two release shapes</option><option value="q23.html">23. Rayleigh damping for a three-storey shear building</option><option value="q24.html">24. Harmonic response by direct and modal methods</option><option value="q25.html">25. Damped harmonic response</option><option value="q26.html">26. Two equal and opposite impulses</option><option value="q27.html">27. Response to an exponentially decaying force</option><option value="q28.html">28. Sudden step force</option><option value="q29.html">29. Ramp and hold</option><option value="q30.html">30. Rectangular pulse</option><option value="q31.html">31. Half-cycle sine pulse</option><option value="q32.html">32. Symmetric triangular pulse</option></select></div><section id="q6" data-question><article><h2>6. Undamped free vibration</h2><p>Mass 20 kg and stiffness 2000 N/m. Initial displacement 0.05 m and initial velocity 0.50 m/s. Find amplitude, phase, period, displacement at 1 s, and equilibrium-crossing velocity.</p><small>Lecture 4 · PDF page 42</small></article><article><h3>Solution</h3><progress aria-label="Revealed solution steps" value="0" max="3"></progress><div class="controls" hidden><button type="button" class="primary" data-next>Reveal next step</button><button type="button" data-all>Show all steps</button><button type="button" data-reset>Reset steps</button></div><details><summary>1. Apply initial conditions</summary><p>Angular frequency is 10 rad/s. In the cosine and sine form the coefficients are initial displacement and initial velocity divided by angular frequency.</p><div class="eq">\[u(t)=0.05\cos(10t)+0.05\sin(10t)\quad[\mathrm{m}]\]</div></details><details><summary>2. Find amplitude, cosine phase and period</summary><p>The amplitude is the length of the coefficient vector. The cosine representation uses a phase subtracted from the angular argument.</p><div class="eq">\[A=0.05\sqrt2=0.070711\ \mathrm{m},\qquad \alpha=\pi/4,\qquad T_n=2\pi/10=0.62832\ \mathrm{s}\]</div></details><details><summary>3. Evaluate motion and speed</summary><p>Use radians at one second. At equilibrium all vibration energy is kinetic, so the speed is amplitude times angular frequency.</p><div class="eq">\[u(1)=-0.069155\ \mathrm{m},\qquad \dot u|_{u=0}=\pm0.70711\ \mathrm{m/s}\]</div></details></article></section><nav class="page-nav" aria-label="Question navigation"><a href="q05.html">← Question 5</a><a href="../practiceqna.html">All 32 questions</a><a href="q07.html">Question 7 →</a></nav><footer class="muted">
+  <p>References use the PDF page number counted from the first page of each file. The Lectures 1–14 PDF has 172 pages and the Lecture 15 PDF has 17. The notes reference Anil K. Chopra’s <cite>Dynamics of Structures</cite>, fifth SI edition.</p>
+  <p>Lecture 1 introduces the subject. Lecture 15 presents methods and response plots, so its five numerical examples use newly chosen inputs. The notes describe idealized structural models for practice.</p>
+</footer></main><script>const questions=[...document.querySelectorAll('[data-question]')];
+questions.forEach(question => {
+  const steps = [...question.querySelectorAll('details')];
+  const progress = question.querySelector('progress');
+  const reveal = question.querySelector('[data-next]');
+  const showAll = question.querySelector('[data-all]');
+  const reset = question.querySelector('[data-reset]');
+  const update = () => {
+    const count = steps.filter(step => step.open).length;
+    progress.value = count;
+    reveal.disabled = showAll.disabled = count === steps.length;
+    reset.disabled = count === 0;
+  };
+  question.querySelector('.controls').hidden = false;
+  steps.forEach(step => step.addEventListener('toggle', update));
+  reveal.addEventListener('click', () => {
+    const step = steps.find(item => !item.open);
+    if (step) step.open = true;
+    update();
+  });
+  showAll.addEventListener('click', () => {
+    steps.forEach(step => { step.open = true; });
+    update();
+  });
+  reset.addEventListener('click', () => {
+    steps.forEach(step => { step.open = false; });
+    update();
+  });
+  update();
+});
+
+const menu=document.querySelector('#jump');menu.value='q06.html';menu.addEventListener('change',()=>location.href=menu.value);</script></body></html>
