@@ -3,16 +3,16 @@ header h1,header p{grid-column:1/-1}
 .theme-toggle{grid-column:2;grid-row:1;justify-self:end;padding:7px 11px;white-space:nowrap}
 .theme-toggle:focus-visible{outline:3px solid #f2a531;outline-offset:2px}
 :root[data-theme="dark"]{color-scheme:dark}
-[data-theme="dark"] body{background:#111d26;color:#e0edf3}
+[data-theme="dark"] body{background:#000;color:#e0edf3}
 [data-theme="dark"] small,[data-theme="dark"] .muted,[data-theme="dark"] .problem-visual figcaption,[data-theme="dark"] .source-page,[data-theme="dark"] .figure-note,[data-theme="dark"] td:first-child{color:#b3c8d4}
 [data-theme="dark"] a{color:#83dfe0}
-[data-theme="dark"] article,[data-theme="dark"] .question-list a,[data-theme="dark"] .page-nav a,[data-theme="dark"] #all-questions > details,[data-theme="dark"] .symbol-guide{background:#1a2a36;border-color:#3c5565}
-[data-theme="dark"] button,[data-theme="dark"] input,[data-theme="dark"] #jump{background:#243746;color:#e0edf3;border-color:#577180}
-[data-theme="dark"] button[aria-pressed="true"],[data-theme="dark"] .primary{background:#0a676b;color:#fff;border-color:#61c6c9}
-[data-theme="dark"] .eq,[data-theme="dark"] .problem-visual{background:#172934}
+[data-theme="dark"] article,[data-theme="dark"] .question-list a,[data-theme="dark"] .page-nav a,[data-theme="dark"] #all-questions > details,[data-theme="dark"] .symbol-guide{background:#000;border-color:#3c5565}
+[data-theme="dark"] button,[data-theme="dark"] input,[data-theme="dark"] #jump{background:#000;color:#e0edf3;border-color:#577180}
+[data-theme="dark"] button[aria-pressed="true"],[data-theme="dark"] .primary{background:#000;color:#fff;border-color:#61c6c9}
+[data-theme="dark"] .eq,[data-theme="dark"] .problem-visual{background:#000}
 [data-theme="dark"] .problem-visual,[data-theme="dark"] td{border-color:#3c5565}
 [data-theme="dark"] .answer,[data-theme="dark"] .term{color:#83dfe0}
-[data-theme="dark"] .source-warning{background:#3b2624;color:#ffd1c5}
+[data-theme="dark"] .source-warning{background:#000;color:#ffd1c5}
 [data-theme="dark"] svg:not(mjx-container svg) text{fill:currentColor}
 @media print{
   .theme-toggle{display:none}
