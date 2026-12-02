@@ -1,0 +1,25 @@
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px}
+header h1,header p{grid-column:1/-1}
+.theme-toggle{grid-column:2;grid-row:1;justify-self:end;padding:7px 11px;white-space:nowrap}
+.theme-toggle:focus-visible{outline:3px solid #f2a531;outline-offset:2px}
+:root[data-theme="dark"]{color-scheme:dark;background:#000}
+[data-theme="dark"] body{background:#000;color:#e0edf3}
+[data-theme="dark"] small,[data-theme="dark"] .muted,[data-theme="dark"] .problem-visual figcaption,[data-theme="dark"] .source-page,[data-theme="dark"] .figure-note,[data-theme="dark"] td:first-child{color:#b3c8d4}
+[data-theme="dark"] a{color:#83dfe0}
+[data-theme="dark"] article,[data-theme="dark"] .question-list a,[data-theme="dark"] .page-nav a,[data-theme="dark"] #all-questions > details,[data-theme="dark"] .symbol-guide{background:#000;border-color:#454545}
+[data-theme="dark"] button,[data-theme="dark"] input,[data-theme="dark"] #jump{background:#000;color:#e0edf3;border-color:#737373}
+[data-theme="dark"] button[aria-pressed="true"],[data-theme="dark"] .primary{background:#000;color:#fff;border-color:#b0b0b0}
+[data-theme="dark"] .eq,[data-theme="dark"] .problem-visual{background:#000}
+[data-theme="dark"] .problem-visual,[data-theme="dark"] td{border-color:#3c5565}
+[data-theme="dark"] .answer,[data-theme="dark"] .term{color:#83dfe0}
+[data-theme="dark"] .source-warning{background:#000;color:#ffd1c5}
+[data-theme="dark"] svg:not(mjx-container svg) text{fill:currentColor}
+[data-theme="dark"] header,[data-theme="dark"] .eq{border-color:#737373}
+[data-theme="dark"] progress{accent-color:#b0b0b0}
+@media print{
+  .theme-toggle{display:none}
+  [data-theme="dark"]{color-scheme:light;background:#fff}
+  [data-theme="dark"] body,[data-theme="dark"] article,[data-theme="dark"] #all-questions > details,[data-theme="dark"] .eq,[data-theme="dark"] .problem-visual,[data-theme="dark"] .symbol-guide{background:#fff;color:#19364b}
+  [data-theme="dark"] small,[data-theme="dark"] .muted,[data-theme="dark"] .problem-visual figcaption,[data-theme="dark"] .source-page,[data-theme="dark"] .figure-note,[data-theme="dark"] .answer,[data-theme="dark"] .term,[data-theme="dark"] .source-warning,[data-theme="dark"] td:first-child{background:#fff;color:#19364b}
+  [data-theme="dark"] a,[data-theme="dark"] .question-list a,[data-theme="dark"] .page-nav a{background:#fff;color:#19364b}
+}
