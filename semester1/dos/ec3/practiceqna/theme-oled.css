@@ -28,3 +28,12 @@ header h1,header p{grid-column:1/-1}
 .eq .calc-line{min-width:0;overflow-x:auto;overscroll-behavior-inline:contain}
 .eq .calc-line + .calc-line{margin-top:.35rem}
 .eq .calc-line mjx-container[display="true"]{margin:.25em 0;text-align:left}
+
+/* Explain each calculation without making the text scroll with wide math. */
+.eq .calc-line{overflow:visible}
+.eq .calc-formula{overflow-x:auto;overscroll-behavior-inline:contain;max-width:100%}
+.eq .calc-line .calc-reason{font-size:.86rem;line-height:1.5;margin:.3rem 0 .75rem;color:#29485b;overflow-wrap:anywhere}
+.eq .calc-reason strong{color:#086c74}
+[data-theme="dark"] .eq .calc-line .calc-reason{color:#c6d8e2}
+[data-theme="dark"] .eq .calc-reason strong{color:#83dfe0}
+@media print{[data-theme="dark"] .eq .calc-line .calc-reason,[data-theme="dark"] .eq .calc-reason strong{color:#19364b}}
