@@ -50,6 +50,8 @@ jobs:
               "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?name=${ARTIFACT_NAME}" \
               --jq '.total_count') || artifact_count=0
             if [[ "$artifact_count" == 1 ]]; then
+              # Pages resolves artifacts through a separate service; allow it to catch up.
+              sleep 20
               exit 0
             fi
             sleep 5
