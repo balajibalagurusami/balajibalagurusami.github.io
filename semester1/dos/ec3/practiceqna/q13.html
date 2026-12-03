@@ -30,17 +30,28 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <a href="/semester1/ass/ec3/practiceqna.html">Advanced Steel Structures practice</a>
 </nav><p class="muted">Question 13 of 32</p><nav class="page-nav" aria-label="Question navigation"><a href="q12.html">← Question 12</a><a href="../practiceqna.html">All 32 questions</a><a href="q14.html">Question 14 →</a></nav><div id="jumpwrap"><label for="jump">Choose a question</label><select id="jump"><option value="q01.html">1. Spring–mass natural frequency</option><option value="q02.html">2. Mass suspended from a flexible beam</option><option value="q03.html">3. Axial vibration of a suspended mass</option><option value="q04.html">4. Torsional vibration of a disk</option><option value="q05.html">5. Frame with columns of unequal height</option><option value="q06.html">6. Undamped free vibration</option><option value="q07.html">7. Damped free vibration</option><option value="q08.html">8. Empty water tank pull-and-release test</option><option value="q09.html">9. Full water tank</option><option value="q10.html">10. Automobile suspension</option><option value="q11.html">11. Check the plotted steady-state amplitudes and phase lags</option><option value="q12.html">12. Estimate damping from two displacement amplitudes</option><option value="q13.html">13. Damping from an off-resonance amplitude</option><option value="q14.html">14. Machine on rubber isolators</option><option value="q15.html">15. Damping from a vibration generator</option><option value="q16.html">16. Half-power bandwidth from test readings</option><option value="q17.html">17. Square-wave forcing and four Fourier harmonics</option><option value="q18.html">18. Two-storey shear building modes</option><option value="q19.html">19. Illustrated two-storey free vibration and mode scaling</option><option value="q20.html">20. Lumped-mass cantilever</option><option value="q21.html">21. Undamped response after releasing the two-storey frame</option><option value="q22.html">22. Damped free response for two release shapes</option><option value="q23.html">23. Rayleigh damping for a three-storey shear building</option><option value="q24.html">24. Harmonic response by direct and modal methods</option><option value="q25.html">25. Damped harmonic response</option><option value="q26.html">26. Two equal and opposite impulses</option><option value="q27.html">27. Response to an exponentially decaying force</option><option value="q28.html">28. Sudden step force</option><option value="q29.html">29. Ramp and hold</option><option value="q30.html">30. Rectangular pulse</option><option value="q31.html">31. Half-cycle sine pulse</option><option value="q32.html">32. Symmetric triangular pulse</option></select></div><section id="q13" data-question><article><h2>13. Damping from an off-resonance amplitude</h2><p>The peak displacement is four times the displacement measured at a frequency 20% above the resonance. Find the damping ratio for the same force amplitude.</p><small>Lecture 6 · PDF page 66</small></article><article><h3>Solution</h3><p class="source-warning">Lecture approximation. Taking the reference at r = 1 gives ζ = √[0.1936/(64 − 5.76)] ≈ 5.77%. Using the actual displacement peak gives about 5.65%.</p><progress aria-label="Revealed solution steps" value="0" max="2"></progress><div class="controls" hidden><button type="button" class="primary" data-next>Reveal next step</button><button type="button" data-all>Show all steps</button><button type="button" data-reset>Reset steps</button></div><details><summary>1. Locate the two frequencies</summary><p>Let r be forcing frequency divided by undamped natural frequency. The higher test frequency is 1.2 times the actual displacement-peak frequency.</p>
   <div class="eq">
-    \[x=\zeta^2,\quad r_p^2=1-2x,\quad r_h^2=1.2^2(1-2x)=1.44-2.88x\]
-    \[1-r_h^2=-0.44+2.88x,\quad D_p=4x(1-x)\]
+    <div class="calc-line">\[x=\zeta^2\]</div>
+    <div class="calc-line">\[r_p^2=1-2x\]</div>
+    <div class="calc-line">\[r_h^2=1.2^2(1-2x)=1.44-2.88x\]</div>
+    <div class="calc-line">\[1-r_h^2=-0.44+2.88x\]</div>
+    <div class="calc-line">\[D_p=4x(1-x)\]</div>
   </div>
-  <div class="eq">\[r_p=\sqrt{1-2\zeta^2},\qquad r_h=1.2r_p\]</div></details><details><summary>2. Solve for damping ratio</summary><p>With D denoting the squared response denominator, the amplitude ratio of four gives a squared ratio of 16. Using the undamped natural frequency as the peak instead gives the notes’ approximate 5.76%.</p>
   <div class="eq">
-    \[4^2=16=D_h/D_p,\quad (-0.44+2.88x)^2+4x(1.44-2.88x)=64x(1-x)\]
-    \[0.1936+3.2256x-3.2256x^2=64x-64x^2\]
-    \[60.7744x^2-60.7744x+0.1936=0\]
-    \[x=\tfrac12[1-\sqrt{1-4(0.1936/60.7744)}],\quad \zeta=\sqrt x\approx0.0565311=5.6531\%\]
+    <div class="calc-line">\[r_p=\sqrt{1-2\zeta^2}\]</div>
+    <div class="calc-line">\[r_h=1.2r_p\]</div>
+  </div></details><details><summary>2. Solve for damping ratio</summary><p>With D denoting the squared response denominator, the amplitude ratio of four gives a squared ratio of 16. Using the undamped natural frequency as the peak instead gives the notes’ approximate 5.76%.</p>
+  <div class="eq">
+    <div class="calc-line">\[4^2=16=D_h/D_p\]</div>
+    <div class="calc-line">\[(-0.44+2.88x)^2+4x(1.44-2.88x)=64x(1-x)\]</div>
+    <div class="calc-line">\[0.1936+3.2256x-3.2256x^2=64x-64x^2\]</div>
+    <div class="calc-line">\[60.7744x^2-60.7744x+0.1936=0\]</div>
+    <div class="calc-line">\[x=\tfrac12[1-\sqrt{1-4(0.1936/60.7744)}]\]</div>
+    <div class="calc-line">\[\zeta=\sqrt x\approx0.0565311=5.6531\%\]</div>
   </div>
-  <div class="eq">\[D(r_h,\zeta)=16D(r_p,\zeta),\qquad \zeta=0.0565311=5.6531\%\]</div></details></article></section><nav class="page-nav" aria-label="Question navigation"><a href="q12.html">← Question 12</a><a href="../practiceqna.html">All 32 questions</a><a href="q14.html">Question 14 →</a></nav><footer class="muted">
+  <div class="eq">
+    <div class="calc-line">\[D(r_h,\zeta)=16D(r_p,\zeta)\]</div>
+    <div class="calc-line">\[\zeta=0.0565311=5.6531\%\]</div>
+  </div></details></article></section><nav class="page-nav" aria-label="Question navigation"><a href="q12.html">← Question 12</a><a href="../practiceqna.html">All 32 questions</a><a href="q14.html">Question 14 →</a></nav><footer class="muted">
   <p>References use the PDF page number counted from the first page of each file. The Lectures 1–14 PDF has 172 pages and the Lecture 15 PDF has 17. The notes reference Anil K. Chopra’s <cite>Dynamics of Structures</cite>, fifth SI edition.</p>
   <p>Lecture 1 introduces the subject. Lecture 15 presents methods and response plots, so its five numerical examples use newly chosen inputs. The notes describe idealized structural models for practice.</p>
 </footer></main><script src="steps.js"></script><script>

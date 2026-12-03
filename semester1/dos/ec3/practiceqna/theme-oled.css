@@ -23,3 +23,8 @@ header h1,header p{grid-column:1/-1}
   [data-theme="dark"] small,[data-theme="dark"] .muted,[data-theme="dark"] .problem-visual figcaption,[data-theme="dark"] .source-page,[data-theme="dark"] .figure-note,[data-theme="dark"] .answer,[data-theme="dark"] .term,[data-theme="dark"] .source-warning,[data-theme="dark"] td:first-child{background:#fff;color:#19364b}
   [data-theme="dark"] a,[data-theme="dark"] .question-list a,[data-theme="dark"] .page-nav a{background:#fff;color:#19364b}
 }
+
+/* Keep each calculation in its own row, including in the all-questions view. */
+.eq .calc-line{min-width:0;overflow-x:auto;overscroll-behavior-inline:contain}
+.eq .calc-line + .calc-line{margin-top:.35rem}
+.eq .calc-line mjx-container[display="true"]{margin:.25em 0;text-align:left}

@@ -30,23 +30,36 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <a href="/semester1/ass/ec3/practiceqna.html">Advanced Steel Structures practice</a>
 </nav><p class="muted">Question 6 of 32</p><nav class="page-nav" aria-label="Question navigation"><a href="q05.html">← Question 5</a><a href="../practiceqna.html">All 32 questions</a><a href="q07.html">Question 7 →</a></nav><div id="jumpwrap"><label for="jump">Choose a question</label><select id="jump"><option value="q01.html">1. Spring–mass natural frequency</option><option value="q02.html">2. Mass suspended from a flexible beam</option><option value="q03.html">3. Axial vibration of a suspended mass</option><option value="q04.html">4. Torsional vibration of a disk</option><option value="q05.html">5. Frame with columns of unequal height</option><option value="q06.html">6. Undamped free vibration</option><option value="q07.html">7. Damped free vibration</option><option value="q08.html">8. Empty water tank pull-and-release test</option><option value="q09.html">9. Full water tank</option><option value="q10.html">10. Automobile suspension</option><option value="q11.html">11. Check the plotted steady-state amplitudes and phase lags</option><option value="q12.html">12. Estimate damping from two displacement amplitudes</option><option value="q13.html">13. Damping from an off-resonance amplitude</option><option value="q14.html">14. Machine on rubber isolators</option><option value="q15.html">15. Damping from a vibration generator</option><option value="q16.html">16. Half-power bandwidth from test readings</option><option value="q17.html">17. Square-wave forcing and four Fourier harmonics</option><option value="q18.html">18. Two-storey shear building modes</option><option value="q19.html">19. Illustrated two-storey free vibration and mode scaling</option><option value="q20.html">20. Lumped-mass cantilever</option><option value="q21.html">21. Undamped response after releasing the two-storey frame</option><option value="q22.html">22. Damped free response for two release shapes</option><option value="q23.html">23. Rayleigh damping for a three-storey shear building</option><option value="q24.html">24. Harmonic response by direct and modal methods</option><option value="q25.html">25. Damped harmonic response</option><option value="q26.html">26. Two equal and opposite impulses</option><option value="q27.html">27. Response to an exponentially decaying force</option><option value="q28.html">28. Sudden step force</option><option value="q29.html">29. Ramp and hold</option><option value="q30.html">30. Rectangular pulse</option><option value="q31.html">31. Half-cycle sine pulse</option><option value="q32.html">32. Symmetric triangular pulse</option></select></div><section id="q6" data-question><article><h2>6. Undamped free vibration</h2><p>Mass 20 kg and stiffness 2000 N/m. Initial displacement 0.05 m and initial velocity 0.50 m/s. Find amplitude, phase, period, displacement at 1 s, and equilibrium-crossing velocity.</p><small>Lecture 4 · PDF page 42</small></article><article><h3>Solution</h3><progress aria-label="Revealed solution steps" value="0" max="3"></progress><div class="controls" hidden><button type="button" class="primary" data-next>Reveal next step</button><button type="button" data-all>Show all steps</button><button type="button" data-reset>Reset steps</button></div><details><summary>1. Apply initial conditions</summary><p>Angular frequency is 10 rad/s. In the cosine and sine form the coefficients are initial displacement and initial velocity divided by angular frequency.</p>
   <div class="eq">
-    \[\omega_n=\sqrt{2000/20}=\sqrt{100}=10\,\mathrm{rad/s}\]
-    \[u=A_c\cos(10t)+A_s\sin(10t),\quad u(0)=A_c=0.05\,\mathrm m\]
-    \[\dot u(0)=10A_s=0.50\,\mathrm{m/s},\quad A_s=0.50/10=0.05\,\mathrm m\]
+    <div class="calc-line">\[\omega_n=\sqrt{2000/20}=\sqrt{100}=10\,\mathrm{rad/s}\]</div>
+    <div class="calc-line">\[u=A_c\cos(10t)+A_s\sin(10t)\]</div>
+    <div class="calc-line">\[u(0)=A_c=0.05\,\mathrm m\]</div>
+    <div class="calc-line">\[\dot u(0)=10A_s=0.50\,\mathrm{m/s}\]</div>
+    <div class="calc-line">\[A_s=0.50/10=0.05\,\mathrm m\]</div>
   </div>
-  <div class="eq">\[u(t)=0.05\cos(10t)+0.05\sin(10t)\quad[\mathrm{m}]\]</div></details><details><summary>2. Find amplitude, cosine phase and period</summary><p>The amplitude is the length of the coefficient vector. The cosine representation uses a phase subtracted from the angular argument.</p>
   <div class="eq">
-    \[A=\sqrt{0.05^2+0.05^2}=\sqrt{0.0025+0.0025}=\sqrt{0.005}\approx0.070711\,\mathrm m\]
-    \[\alpha=\operatorname{atan2}(0.05,0.05)=\pi/4,\quad u=A\cos(10t-\alpha)\]
-    \[T_n=2\pi/10\approx0.62832\,\mathrm s\]
-  </div>
-  <div class="eq">\[A=0.05\sqrt2=0.070711\ \mathrm{m},\qquad \alpha=\pi/4,\qquad T_n=2\pi/10=0.62832\ \mathrm{s}\]</div></details><details><summary>3. Evaluate motion and speed</summary><p>Use radians at one second. At equilibrium all vibration energy is kinetic, so the speed is amplitude times angular frequency.</p>
+    <div class="calc-line">\[u(t)=0.05\cos(10t)+0.05\sin(10t)\quad[\mathrm{m}]\]</div>
+  </div></details><details><summary>2. Find amplitude, cosine phase and period</summary><p>The amplitude is the length of the coefficient vector. The cosine representation uses a phase subtracted from the angular argument.</p>
   <div class="eq">
-    \[u(1)=0.05(-0.839072)+0.05(-0.544021)\approx-0.069155\,\mathrm m\]
-    \[u=0\ \Rightarrow\ \cos(10t-\alpha)=0,\quad\sin(10t-\alpha)=\pm1\]
-    \[\dot u=-10A\sin(10t-\alpha)=\pm10(0.070711)\approx\pm0.70711\,\mathrm{m/s}\]
+    <div class="calc-line">\[A=\sqrt{0.05^2+0.05^2}=\sqrt{0.0025+0.0025}=\sqrt{0.005}\approx0.070711\,\mathrm m\]</div>
+    <div class="calc-line">\[\alpha=\operatorname{atan2}(0.05,0.05)=\pi/4\]</div>
+    <div class="calc-line">\[u=A\cos(10t-\alpha)\]</div>
+    <div class="calc-line">\[T_n=2\pi/10\approx0.62832\,\mathrm s\]</div>
   </div>
-  <div class="eq">\[u(1)=-0.069155\ \mathrm{m},\qquad \dot u|_{u=0}=\pm0.70711\ \mathrm{m/s}\]</div></details></article></section><nav class="page-nav" aria-label="Question navigation"><a href="q05.html">← Question 5</a><a href="../practiceqna.html">All 32 questions</a><a href="q07.html">Question 7 →</a></nav><footer class="muted">
+  <div class="eq">
+    <div class="calc-line">\[A=0.05\sqrt2=0.070711\ \mathrm{m}\]</div>
+    <div class="calc-line">\[\alpha=\pi/4\]</div>
+    <div class="calc-line">\[T_n=2\pi/10=0.62832\ \mathrm{s}\]</div>
+  </div></details><details><summary>3. Evaluate motion and speed</summary><p>Use radians at one second. At equilibrium all vibration energy is kinetic, so the speed is amplitude times angular frequency.</p>
+  <div class="eq">
+    <div class="calc-line">\[u(1)=0.05(-0.839072)+0.05(-0.544021)\approx-0.069155\,\mathrm m\]</div>
+    <div class="calc-line">\[u=0\ \Rightarrow\ \cos(10t-\alpha)=0\]</div>
+    <div class="calc-line">\[\sin(10t-\alpha)=\pm1\]</div>
+    <div class="calc-line">\[\dot u=-10A\sin(10t-\alpha)=\pm10(0.070711)\approx\pm0.70711\,\mathrm{m/s}\]</div>
+  </div>
+  <div class="eq">
+    <div class="calc-line">\[u(1)=-0.069155\ \mathrm{m}\]</div>
+    <div class="calc-line">\[\dot u|_{u=0}=\pm0.70711\ \mathrm{m/s}\]</div>
+  </div></details></article></section><nav class="page-nav" aria-label="Question navigation"><a href="q05.html">← Question 5</a><a href="../practiceqna.html">All 32 questions</a><a href="q07.html">Question 7 →</a></nav><footer class="muted">
   <p>References use the PDF page number counted from the first page of each file. The Lectures 1–14 PDF has 172 pages and the Lecture 15 PDF has 17. The notes reference Anil K. Chopra’s <cite>Dynamics of Structures</cite>, fifth SI edition.</p>
   <p>Lecture 1 introduces the subject. Lecture 15 presents methods and response plots, so its five numerical examples use newly chosen inputs. The notes describe idealized structural models for practice.</p>
 </footer></main><script src="steps.js"></script><script>
