@@ -37,3 +37,19 @@ header h1,header p{grid-column:1/-1}
 [data-theme="dark"] .eq .calc-line .calc-reason{color:#c6d8e2}
 [data-theme="dark"] .eq .calc-reason strong{color:#83dfe0}
 @media print{[data-theme="dark"] .eq .calc-line .calc-reason,[data-theme="dark"] .eq .calc-reason strong{color:#19364b}}
+
+/* MathJax equations keep their intrinsic dimensions, unlike full-width diagrams. */
+mjx-container[jax="SVG"] > svg {
+  width: auto;
+  height: auto;
+  display: inline;
+  margin: 0;
+  max-width: none;
+}
+.eq .calc-formula {
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  overflow-x: auto;
+}
+.eq .calc-line mjx-container[display="true"] {
+  margin: .4em 0;
+}
