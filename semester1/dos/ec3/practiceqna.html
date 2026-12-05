@@ -19,6 +19,25 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 <style>.question-list{list-style:none;padding:0;margin:12px 0}.question-list li{margin:7px 0}.question-list a,.page-nav a{display:block;border:1px solid #dae5ea;background:#fff;border-radius:8px;padding:12px;text-decoration:none;font-weight:600}.question-list a:hover,.page-nav a:hover{border-color:#12858b}.page-nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.page-nav a{flex:1;text-align:center}.question-list a:focus-visible,.page-nav a:focus-visible{outline:3px solid #f2a531;outline-offset:2px}select{max-width:100%}@media print{.page-nav,#jumpwrap{display:none}}</style><style>#all-questions > details{background:#fff;border:1px solid #dae5ea;border-radius:8px;padding:0 12px}#all-questions > details > summary{padding:12px 0}</style><link rel="stylesheet" href="practiceqna/theme-oled.css?layout=why">
 <script src="practiceqna/theme.js"></script>
+<style id="ass-style-navigation">
+#question-picker{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+#question-picker button{min-width:44px;padding:10px 12px}
+#question-picker .browse-all{margin-left:auto}
+#question-index.compact-fallback{display:none}
+#all-questions.single-question > h2,#all-questions.single-question > .controls{display:none}
+#all-questions.single-question > details{display:none}
+#all-questions.single-question > details.is-current{display:block;border:0;background:transparent;padding:0;margin:0}
+#all-questions.single-question > details.is-current > summary{display:none}
+#all-questions.single-question > details.is-current > p{margin:0 0 8px;font-size:.9rem}
+#all-questions.single-question > details.is-current > [data-content]{min-width:0}
+#question-picker button[aria-pressed=true]{background:#087d83;border-color:#087d83;color:#fff}
+#question-picker [aria-pressed=true]:focus-visible{outline:3px solid #f2a531;outline-offset:2px}
+#question-picker button.browse-all{min-width:0}
+#question-chooser{width:100%;padding:10px;border:1px solid #b8cbd5;border-radius:8px;background:#fff;color:#19364b;font:inherit}
+[data-theme="dark"] #question-chooser{background:#000;color:#e0edf3;border-color:#737373}
+@media(max-width:480px){#question-picker{gap:6px}#question-picker button{padding:8px;min-width:40px}#question-picker .browse-all{margin-left:0}}
+@media print{#question-picker,#question-chooser,#all-questions.single-question > details.is-current > p{display:none!important}#all-questions.single-question > details.is-current{display:block}}
+</style>
 </head>
 <body><main><header>
   <small>BITS PILANI WILP · SEMESTER I 2026–27 · ST ZG551 DYNAMICS OF STRUCTURES</small>
@@ -198,4 +217,49 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <p>References use the PDF page number counted from the first page of each file. The Lectures 1–14 PDF has 172 pages and the Lecture 15 PDF has 17. The notes reference Anil K. Chopra’s <cite>Dynamics of Structures</cite>, fifth SI edition.</p>
   <p>Lecture 1 introduces the subject. Lecture 15 presents methods and response plots, so its five numerical examples use newly chosen inputs. The notes describe idealized structural models for practice.</p>
 </footer></main><script src="practiceqna/steps.js"></script>
-<script src="practiceqna/all-questions.js"></script></body></html>
+<script src="practiceqna/all-questions.js"></script><script>
+(() => {
+  const overview=document.querySelector('#all-questions');
+  const questions=[...overview.querySelectorAll('details[data-page]')];
+  const index=document.querySelector('#question-index');
+  const originalLink=document.querySelector('#worked-link');
+  if(!questions.length||!index||overview.hidden)return;
+  const picker=document.createElement('nav');
+  picker.id='question-picker';picker.setAttribute('aria-label','Practice questions');
+  const chooser=document.createElement('select');
+  chooser.id='question-chooser';chooser.setAttribute('aria-label','Jump to question');
+  const buttons=questions.map((question,i)=>{
+    const title=question.querySelector('summary').textContent.trim();
+    const button=document.createElement('button');
+    button.type='button';button.textContent='Q'+(i+1);button.title=title;button.setAttribute('aria-label',title);button.setAttribute('aria-pressed','false');
+    button.addEventListener('click',()=>selectQuestion(i));
+    picker.append(button);
+    chooser.add(new Option(title,String(i)));
+    return button;
+  });
+  const all=document.createElement('button');
+  all.type='button';all.className='browse-all';all.textContent='All questions';all.setAttribute('aria-pressed','false');picker.append(all);
+  const placeholder=new Option('All questions','all');chooser.add(placeholder);
+  function selectQuestion(i){
+    overview.classList.add('single-question');
+    questions.forEach((q,j)=>{q.classList.toggle('is-current',j===i);if(j!==i)q.open=false;});
+    buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+    all.setAttribute('aria-pressed','false');chooser.value=String(i);
+    questions[i].open=true;
+  }
+  function browseAll(){
+    overview.classList.remove('single-question');
+    questions.forEach(q=>q.classList.remove('is-current'));
+    buttons.forEach(b=>b.setAttribute('aria-pressed','false'));
+    all.setAttribute('aria-pressed','true');chooser.value='all';
+  }
+  all.addEventListener('click',browseAll);
+  chooser.addEventListener('change',()=>chooser.value==='all'?browseAll():selectQuestion(Number(chooser.value)));
+  originalLink.addEventListener('click',browseAll);
+  const card=index.closest('article');
+  card.before(picker,chooser);
+  card.hidden=true;
+  // Standalone links and the full solution accordion remain available.
+  if(location.hash==='#all-questions'||/^#worked-q\d+$/.test(location.hash)){browseAll();const target=document.querySelector(location.hash);if(target?.matches('details'))target.open=true;}else selectQuestion(0);
+})();
+</script></body></html>
