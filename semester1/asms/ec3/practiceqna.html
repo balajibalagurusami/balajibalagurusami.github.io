@@ -12,8 +12,79 @@ article{background:var(--paper);border:1px solid var(--line);border-radius:12px;
 .prompt-copy{margin-top:.9rem}.scan{margin:.85rem 0;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}.scan svg{max-height:none}.scanlink{font-size:.85rem}.step-number{color:var(--muted)}.formula p{margin:.3rem 0}.formula math{font-size:1em;margin:.5rem 0;max-width:100%;overflow:auto}.formula .matrixmath{overflow-x:auto}.recall{margin:.8rem 0 0;padding:.35rem .7rem;background:var(--soft);border:1px solid var(--line);border-radius:7px}.recall summary{font-weight:700;cursor:pointer}.notice{margin:.6rem 0;color:var(--warn);font-size:.93rem}.solution{scroll-margin-top:1rem}.current{font-size:.86rem;color:var(--muted)}
 .textbook{margin:1.05rem 0 0;padding:.55rem .8rem;border:1px solid var(--line);border-radius:8px}.textbook summary{cursor:pointer;font-weight:700;color:var(--accent)}.bookpages{max-width:36rem}.bookpages figure{margin:1rem 0}.bookpages img{display:block;width:100%;height:auto;background:white;border:1px solid var(--line);border-radius:5px}.bookpages figcaption{margin:.35rem 0;font-size:.85rem;color:var(--muted)}@media print{.bookpages figure{break-inside:avoid}}</style></head><body><main><header><div class="top"><small class="eyebrow">BITS PILANI WILP · STZG552 · EC3 REGULAR SET 2</small><button type="button" id="theme" aria-pressed="false">Dark mode</button></div>
 <h1>Advanced Structural Mechanics and Stability · Practice Q&amp;A</h1><p class="muted">Four worked questions from the supplied Set 2 paper.</p>
-<nav class="linkbar" aria-label="Other revision material"><a href="/advanced-structural-mechanics-stability/revision.html">ASMS revision bank</a><a href="../../fea/ec3/practiceqna.html">FEA practice</a><a href="../../ass/ec3/practiceqna.html">ASS practice</a><a href="../../dos/ec3/practiceqna.html">DOS practice</a></nav>
-</header><nav class="nav" id="nav" aria-label="Questions"></nav>
+<nav class="linkbar" aria-label="Other revision material"><a href="#plane-normals">Plane normals in 3D</a><a href="/advanced-structural-mechanics-stability/revision.html">ASMS revision bank</a><a href="../../fea/ec3/practiceqna.html">FEA practice</a><a href="../../ass/ec3/practiceqna.html">ASS practice</a><a href="../../dos/ec3/practiceqna.html">DOS practice</a></nav>
+</header><article id="plane-normals" aria-labelledby="plane-normals-title" style="margin-top:1rem"><h2 id="plane-normals-title">Plane normals in 3D</h2><iframe title="Interactive plane normals in 3D" sandbox="allow-scripts" loading="lazy" style="display:block;width:100%;height:760px;border:1px solid var(--line);border-radius:10px" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;Plane normals in 3D | ASMS&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}body{margin:0;background:#eef3f8;color:#14233c;font:16px/1.55 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:12px}a{color:#2357ac}h1{margin:.3em 0}.layout{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:16px}.card{background:white;border:1px solid #d7e0ed;border-radius:14px;padding:16px}canvas{display:block;width:100%;height:clamp(290px,55vw,440px);background:#101d32;border-radius:9px;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}button,select{font:inherit;color:inherit;border:1px solid #aabbd0;background:white;border-radius:7px;padding:6px 10px}select{max-width:100%}button{cursor:pointer}.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.hint{font-size:.9rem;color:#475a73}.angles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.angles div{background:#eef3f8;text-align:center;border-radius:6px;padding:6px}.angles strong{display:block}h2{font-size:1.25rem;margin:0}p{margin:.65em 0}@media(max-width:700px){.layout{grid-template-columns:1fr}}
+&lt;/style&gt;
+&lt;main&gt;
+&lt;label for=&quot;case&quot;&gt;Plane orientation&lt;/label&gt;&lt;br&gt;&lt;select id=&quot;case&quot;&gt;&lt;/select&gt;
+&lt;div class=&quot;layout&quot;&gt;&lt;section class=&quot;card&quot;&gt;&lt;canvas id=&quot;scene&quot; tabindex=&quot;0&quot; aria-label=&quot;3D plane, normal and coordinate axes. Use arrow keys to rotate.&quot;&gt;&lt;/canvas&gt;
+&lt;div class=&quot;controls&quot;&gt;&lt;button id=&quot;reset&quot;&gt;Reset view&lt;/button&gt;&lt;button id=&quot;in&quot; aria-label=&quot;Zoom in&quot;&gt;+&lt;/button&gt;&lt;button id=&quot;out&quot; aria-label=&quot;Zoom out&quot;&gt;−&lt;/button&gt;&lt;label&gt;&lt;input id=&quot;arcs&quot; type=&quot;checkbox&quot; checked&gt; Show angle arcs&lt;/label&gt;&lt;/div&gt;
+&lt;p class=&quot;hint&quot;&gt;Drag or use the arrow keys to rotate. Use + and − to zoom. The gold arrow is the unit normal.&lt;/p&gt;&lt;/section&gt;
+&lt;section class=&quot;card&quot; aria-live=&quot;polite&quot;&gt;&lt;h2 id=&quot;title&quot;&gt;&lt;/h2&gt;&lt;p id=&quot;normal&quot;&gt;&lt;/p&gt;&lt;p id=&quot;relation&quot;&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Angles from the normal&lt;/strong&gt;&lt;/p&gt;&lt;div class=&quot;angles&quot; id=&quot;angles&quot;&gt;&lt;/div&gt;&lt;p class=&quot;hint&quot;&gt;Each direction angle is the inverse cosine of the corresponding normal component. The plane passes through the origin to show its orientation.&lt;/p&gt;&lt;/section&gt;&lt;/div&gt;&lt;/main&gt;
+&lt;script&gt;
+const q=Math.SQRT1_2, t=1/Math.sqrt(3);
+const cases=[
+ ['Normal along z',[0,0,1],'0, 0, 1','Parallel to the x–y plane'],
+ ['Normal along x',[1,0,0],'1, 0, 0','Parallel to the y–z plane'],
+ ['Normal along y',[0,1,0],'0, 1, 0','Parallel to the x–z plane'],
+ ['Normal in x–y, equal angles with x and y',[q,q,0],'1/√2, 1/√2, 0','Parallel to the z-axis'],
+ ['Normal in y–z, equal angles with y and z',[0,q,q],'0, 1/√2, 1/√2','Parallel to the x-axis'],
+ ['Normal in x–z, equal angles with x and z',[q,0,q],'1/√2, 0, 1/√2','Parallel to the y-axis'],
+ ['Equal angles with all three axes',[t,t,t],'1/√3, 1/√3, 1/√3','Octahedral plane']
+];
+const get=id=&gt;document.getElementById(id), scene=get('scene'), ctx=scene.getContext('2d'), picker=get('case');
+const axes=[[1,0,0],[0,1,0],[0,0,1]], names=['x','y','z'], colors=['#ff8f91','#73e3ab','#83bfff'];
+const origin=[0,0,0], mul=(v,s)=&gt;v.map(x=&gt;x*s), add=(a,b)=&gt;a.map((x,i)=&gt;x+b[i]), dot=(a,b)=&gt;a.reduce((s,x,i)=&gt;s+x*b[i],0);
+const cross=(a,b)=&gt;[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const radians=x=&gt;Math.acos(Math.min(1,Math.max(-1,x)));
+const degrees=x=&gt;Number((radians(x)*180/Math.PI).toFixed(2))+'°';
+cases.forEach(([name],i)=&gt;picker.add(new Option((i+1)+'. '+name,i)));
+let yaw=-.63,pitch=.45,zoom=1,drag;
+function draw(){
+ const n=cases[picker.value][1], w=scene.clientWidth,h=scene.clientHeight,dpr=devicePixelRatio||1;
+ scene.width=Math.round(w*dpr); scene.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+ const scale=Math.min(w,h)*.19*zoom, cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ function project([x,y,z]){return [w/2+scale*(cy*x+sy*y),h/2-scale*(cp*z-sp*(-sy*x+cy*y))]}
+ function path(points,color,width,fill){
+  ctx.beginPath();points.map(project).forEach(([x,y],i)=&gt;i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+  if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+ }
+ function label(point,value,color,dx=5,dy=-6){const [x,y]=project(point);ctx.font='bold 14px system-ui';ctx.fillStyle=color;ctx.fillText(value,x+dx,y+dy)}
+ function arrow(v,color,width){path([origin,v],color,width);const [x,y]=project(v),[ox,oy]=project(origin), angle=Math.atan2(y-oy,x-ox);
+  if(Math.hypot(x-ox,y-oy)&lt;10)return;
+  ctx.beginPath();ctx.moveTo(x,y);for(const offset of [-.48,.48])ctx.lineTo(x-11*Math.cos(angle+offset),y-11*Math.sin(angle+offset));
+  ctx.closePath();ctx.fillStyle=color;ctx.fill();
+ }
+ const u0=cross(n,Math.abs(n[2])&gt;.8?axes[0]:axes[2]),u=mul(u0,1/Math.hypot(...u0)),v=cross(n,u),r=1.12;
+ path([add(mul(u,r),mul(v,r)),add(mul(u,-r),mul(v,r)),add(mul(u,-r),mul(v,-r)),add(mul(u,r),mul(v,-r))],'#68d8e8',1.5,'rgba(53,184,210,.30)');
+ axes.forEach((axis,i)=&gt;{ctx.setLineDash([4,5]);path([mul(axis,-1.45),origin],colors[i],1);ctx.setLineDash([]);arrow(mul(axis,1.65),colors[i],2);label(mul(axis,1.65),names[i],colors[i])});
+ if(get('arcs').checked) axes.forEach((axis,i)=&gt;{
+  const component=dot(n,axis), angle=radians(component);
+  if(angle&lt;1e-8)return;
+  const tangent=mul(add(n,mul(axis,-component)),1/Math.sin(angle)),radius=.55+i*.22;
+  const arc=a=&gt;mul(add(mul(axis,Math.cos(a)),mul(tangent,Math.sin(a))),radius);
+  path(Array.from({length:33},(_,j)=&gt;arc(angle*j/32)),colors[i],2);
+  label(arc(angle/2),degrees(component),colors[i],3,-3);
+ });
+ arrow(n,'#ffd371',3);label(n,'n','#ffd371',-15,15);
+}
+function select(){
+ const [title,n,symbol,relation]=cases[picker.value];get('title').textContent=title;get('normal').textContent='n = ('+symbol+')';get('relation').textContent=relation;
+ get('angles').replaceChildren(...n.map((value,i)=&gt;{const box=document.createElement('div'),angle=document.createElement('strong');angle.textContent=degrees(value);box.append(names[i],angle);return box}));draw();
+}
+function rotate(x,y){yaw+=x;pitch=Math.max(-1.56,Math.min(1.56,pitch+y));draw()}
+function changeZoom(factor){zoom=Math.max(.55,Math.min(1.65,zoom*factor));draw()}
+scene.addEventListener('pointerdown',e=&gt;{if(!e.isPrimary||e.button!==0)return;drag=[e.clientX,e.clientY];scene.setPointerCapture(e.pointerId)});
+scene.addEventListener('pointermove',e=&gt;{if(!drag||!e.isPrimary)return;rotate((e.clientX-drag[0])*.012,(e.clientY-drag[1])*.012);drag=[e.clientX,e.clientY]});
+scene.addEventListener('lostpointercapture',()=&gt;drag=null);
+scene.addEventListener('keydown',e=&gt;{const shift={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[e.key];if(shift){e.preventDefault();rotate(...shift)}});
+get('reset').onclick=()=&gt;{yaw=-.63;pitch=.45;zoom=1;draw()};
+get('in').onclick=()=&gt;changeZoom(1.18);get('out').onclick=()=&gt;changeZoom(1/1.18);
+get('arcs').onchange=draw;picker.onchange=select;new ResizeObserver(draw).observe(scene);select();
+&lt;/script&gt;&lt;/html&gt;"></iframe></article><nav class="nav" id="nav" aria-label="Questions"></nav>
 <article aria-labelledby="qtitle"><small id="meta"></small><h2 id="qtitle" tabindex="-1"></h2>
 <figure class="scan" id="scan"></figure><a class="scanlink" href="practiceqna/set-2-questions.webp" target="_blank" rel="noopener">Open the full flattened question sheet ↗</a>
 <p id="prompt" class="prompt-copy"></p><div id="given" class="formula" hidden></div><p id="note" class="note" hidden></p>
