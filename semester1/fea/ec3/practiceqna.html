@@ -290,12 +290,15 @@ function shapeActivity(panel){
   '<div class="activity-controls"><label>Shape function <select id="activity-shape">'+options.map((label,i)=>'<option value="'+i+'">'+label+'</option>').join('')+'</select></label>'+
   '<label>Colour style <select id="activity-contour-style">'+Object.entries(contourStyles).map(([id,style])=>'<option value="'+id+'">'+style.label+'</option>').join('')+'</select></label>'+
   '<label><input id="activity-grid-toggle" type="checkbox"> Show grid</label></div><div class="shape-coordinate-controls"><label>'+(triangle?'L₁':'x')+' <input id="activity-x" type="range" min="0" step="0.01" max="'+(triangle?1:3)+'" value="'+(triangle?0.5:1)+'"></label>'+
-  '<label>'+(triangle?'L₂':'y')+' <input id="activity-y" type="range" min="0" step="0.01" max="'+(triangle?1:2)+'" value="'+(triangle?0.25:0.5)+'"></label></div>'+
+  '<label>'+(triangle?'L₂':'y')+' <input id="activity-y" type="range" min="0" step="0.01" max="'+(triangle?1:2)+'" value="'+(triangle?0.25:0.5)+'"></label>'+
+  (triangle?'<label>L₃ <input id="activity-l3" type="range" min="0" max="1" step="0.01" value="0.25"></label>':'')+'</div>'+
   '<div class="activity-controls" id="activity-nodes">'+nodes.map((_,i)=>'<button type="button" data-node="'+i+'">Node '+(i+1)+'</button>').join('')+'</div>'+
   '<div class="shape-view-pair"><figure><figcaption>Flat contour</figcaption><div class="figure activity-drag-map" id="activity-shape-map"></div></figure>'+
   '<figure><figcaption>3D shape-function surface</figcaption><div class="figure"><svg viewBox="0 0 330 260" role="img" aria-label="Three-dimensional shape-function surface above a dashed zero plane"><g id="activity-surface"></g><circle id="activity-surface-point" class="shape-evaluation-point" r="5"/></svg></div></figure></div>'+
   '<p class="shape-surface-hint">Height shows the shape-function value. The dashed outline marks the element at zero height.</p><ul id="activity-contour-legend" class="shape-contour-legend" aria-label="Shape-function value bands"></ul><div id="activity-result" aria-live="polite"></div>';
  const xInput=el('activity-x'), yInput=el('activity-y'), shape=el('activity-shape');
+ const l3Input=triangle?el('activity-l3'):null;
+ let l1Share=0.5;
  const locate=(x,y)=>triangle?[45+330*(1-x-y)+165*x,170-125*x]:[45+110*x,170-62.5*y];
  // Offset each label toward the outside of the element.
  const labelOffsets=triangle?[[0,-17],[-11,16],[11,16],[16,-12],[-16,-12],[0,16]]:[[0,16],[0,16],[0,-16],[0,-16],[0,16],[18,0],[0,-16],[-18,0]];
@@ -381,6 +384,10 @@ function shapeActivity(panel){
   const x=Number(xInput.value);
   yInput.max=triangle?formatNumber(1-x):'2';
   const y=Number(yInput.value), z=1-x-y;
+  if(l3Input){
+   l3Input.value=formatNumber(z);
+   if(x+y>0)l1Share=x/(x+y);
+  }
   const [px,py]=locate(x,y);
   marker.setAttribute('cx',px);
   marker.setAttribute('cy',py);
@@ -426,6 +433,11 @@ function shapeActivity(panel){
   if(pointer===event.pointerId)pointer=null;
  };
  xInput.oninput=yInput.oninput=update;
+ if(l3Input)l3Input.oninput=()=>{
+  const remaining=round(1-Number(l3Input.value));
+  const l1=round(remaining*l1Share);
+  setPoint(l1,round(remaining-l1));
+ };
  shape.onchange=()=>{redrawContours();update();};
  stylePicker.onchange=()=>{contourStyle=stylePicker.value;redrawContours();};
  el('activity-nodes').onclick=event=>{
