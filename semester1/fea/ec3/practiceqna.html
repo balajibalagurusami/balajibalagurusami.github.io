@@ -49,6 +49,8 @@ article{background:var(--paper);border:1px solid var(--line);border-radius:12px;
 .shape-coordinate-controls span{text-align:right;font-variant-numeric:tabular-nums}
 
 .shape-contour-legend .shape-band-row{display:flex;gap:0;width:100%;padding-bottom:1.25rem}.shape-contour-legend .shape-band{flex:1 1 0;position:relative;width:auto;height:.85rem;min-width:0;border:0}.shape-contour-legend .shape-band-tick{position:absolute;top:100%;left:0;transform:translateX(-50%);display:block;width:auto;height:auto;border:0;font-size:.72rem;padding-top:.15rem;font-variant-numeric:tabular-nums;white-space:nowrap}.shape-contour-legend .shape-band-tick::before{content:"";position:absolute;top:0;left:50%;height:.18rem;border-left:1px solid currentColor}
+
+.shape-minimum-ring{fill:none;stroke:#c00079;stroke-width:2.5;paint-order:stroke;pointer-events:none}#activity-minimum-note{font-size:.875rem;color:var(--ink)}
 </style></head><body><main>
 <header><div class="top"><small class="eyebrow">BITS PILANI WILP · FINITE ELEMENT ANALYSIS · EC3</small><button type="button" id="theme" aria-pressed="false">Dark mode</button></div><h1>Finite Element Analysis · Practice Q&amp;A</h1><p class="muted">Two sets. Ten questions. Try each one before revealing the calculation.</p><div class="linkbar"><a href="/finite-element-analysis/revision.html">FEA revision bank</a><a href="../../ass/ec3/practiceqna.html">ASS practice</a><a href="../../dos/ec3/practiceqna.html">DOS practice</a></div></header>
 <details class="ec3-rr" id="ready-reckoner"><summary>Ready reckoner · question types and steps</summary>
@@ -322,7 +324,7 @@ function shapeActivity(panel){
   '<label><input id="activity-grid-toggle" type="checkbox"> Show grid</label></div><div class="shape-coordinate-controls"><label>'+(triangle?'L₁':'x')+' <input id="activity-x" type="range" min="0" step="'+(triangle?'0.01':'any')+'" max="'+(triangle?1:3)+'" value="'+(triangle?0.5:1)+'"><span id="activity-x-value" aria-hidden="true"></span></label>'+
   '<label>'+(triangle?'L₂':'y')+' <input id="activity-y" type="range" min="0" step="'+(triangle?'0.01':'any')+'" max="'+(triangle?1:2)+'" value="'+(triangle?0.25:0.5)+'"><span id="activity-y-value" aria-hidden="true"></span></label>'+
   (triangle?'<label>L₃ <input id="activity-l3" type="range" min="0" max="1" step="0.01" value="0.25"><span id="activity-l3-value" aria-hidden="true"></span></label>':'')+'</div>'+
-  '<div class="activity-controls"><button id="activity-minimum" type="button">Go to minimum</button><button id="activity-maximum" type="button">Go to maximum</button></div>'+
+  '<div class="activity-controls"><button id="activity-minimum" type="button">Go to minimum</button><button id="activity-maximum" type="button">Go to maximum</button><span id="activity-minimum-note" aria-live="polite"></span></div>'+
   '<div class="activity-controls" id="activity-nodes">'+nodes.map((_,i)=>'<button type="button" data-node="'+i+'">Node '+(i+1)+'</button>').join('')+'</div>'+
   '<div class="shape-view-pair"><figure><figcaption>Flat contour</figcaption><div class="figure activity-drag-map" id="activity-shape-map"></div></figure>'+
   '<figure><figcaption>3D shape-function surface</figcaption><div class="figure"><svg id="activity-orbit" class="shape-orbit" viewBox="0 -28 330 338" tabindex="0" role="img" aria-label="Three-dimensional shape-function surface. Drag or use the arrow keys to orbit." aria-describedby="activity-orbit-hint"><text id="activity-surface-value" class="shape-view-value" x="320" y="-9" text-anchor="end"></text><g id="activity-surface"></g><g id="activity-surface-nodes"></g><circle id="activity-surface-point" class="shape-evaluation-point" r="5"/></svg></div><div class="activity-controls"><button id="activity-orbit-toggle" type="button" aria-pressed="true">Auto-rotate</button><button id="activity-orbit-reset" type="button">Reset 3D view</button><button id="activity-match-flat" type="button">Match flat view</button></div></figure></div>'+
@@ -357,8 +359,27 @@ function shapeActivity(panel){
   '<g id="activity-contours" clip-path="url(#shape-element-clip)"></g>'+
   '<path id="activity-coordinate-grid" class="shape-grid-lines" aria-hidden="true" d="'+gridPath+'"/>'+
   '<path class="beam" d="'+outline+'"/>'+
-  markers+'<circle id="activity-drag-point" class="activity-point shape-evaluation-point" r="6"/></svg>';
+  markers+'<g id="activity-minimum-nodes"></g><circle id="activity-drag-point" class="activity-point shape-evaluation-point" r="6"/></svg>';
  const marker=el('activity-drag-point'), svg=map.querySelector('svg');
+ const minimumNodes=new Set();
+ const minimumRing=(x,y)=>'<circle class="shape-minimum-ring" cx="'+x+'" cy="'+y+'" r="8"/>';
+ function showMinimumNodes(selected){
+  minimumNodes.clear();
+  const note=el('activity-minimum-note');
+  if(selected===null){
+   note.textContent='';
+  }else{
+   const minimum=evaluate(...minima[selected],selected);
+   nodes.forEach(([x,y],i)=>{
+    if(Math.abs(evaluate(x,y,selected)-minimum)<1e-9)minimumNodes.add(i);
+   });
+   const labels=Array.from(minimumNodes,i=>i+1);
+   note.textContent=labels.length
+    ? 'Minimum '+formatNumber(minimum)+' at nodes '+labels.join(', ')+'. The highlighted nodes share this value with points along the zero-value edges.'
+    : 'Minimum '+formatNumber(minimum)+' occurs between nodes.';
+  }
+  el('activity-minimum-nodes').innerHTML=Array.from(minimumNodes,i=>minimumRing(...locate(...nodes[i]))).join('');
+ }
  const gridToggle=el('activity-grid-toggle'), grid=el('activity-coordinate-grid');
  function updateGrid(){
   grid.setAttribute('visibility',showShapeGrid?'visible':'hidden');
@@ -478,7 +499,7 @@ function shapeActivity(panel){
    const [bx,by]=projectSurface(x,y,0);
    const dx=bx-centerX,dy=by-centerY, distance=Math.hypot(dx,dy)||1;
    const labelX=sx+13*dx/distance, labelY=sy+13*dy/distance;
-   return '<circle class="shape-surface-node" cx="'+sx+'" cy="'+sy+'" r="2.8"/>'+
+   return (minimumNodes.has(i)?minimumRing(sx,sy):'')+'<circle class="shape-surface-node" cx="'+sx+'" cy="'+sy+'" r="2.8"/>'+
     '<text class="shape-surface-node-label" x="'+labelX+'" y="'+labelY+'" text-anchor="middle" dominant-baseline="central">'+(i+1)+'</text>';
   }).join('');
   updateSurfacePoint();
@@ -586,15 +607,24 @@ function shapeActivity(panel){
    };
   });
  }
- shape.onchange=()=>{redrawContours();update();};
+ shape.onchange=()=>{showMinimumNodes(null);redrawContours();update();};
  stylePicker.onchange=()=>{contourStyle=stylePicker.value;redrawContours();};
  // Use exact extremum locations instead of searching the rendered contour grid.
  const minima=triangle
   ? [[0.25,0.25],[0.25,0.25],[0.5,0.25],[1,0],[1,0],[1,0]]
   : [[5/3,2/3],[5/3,7/6],[5/3,5/6],[5/3,4/3],[0,0],[0,0],[0,0],[0,0]];
  const maxima=triangle?nodes:nodes.map((node,index)=>index===4||index===6?[1.5,node[1]]:node);
- el('activity-minimum').onclick=()=>setPoint(...minima[Number(shape.value)]);
- el('activity-maximum').onclick=()=>setPoint(...maxima[Number(shape.value)]);
+ el('activity-minimum').onclick=()=>{
+  const selected=Number(shape.value);
+  showMinimumNodes(selected);
+  redrawSurface();
+  setPoint(...minima[selected]);
+ };
+ el('activity-maximum').onclick=()=>{
+  showMinimumNodes(null);
+  redrawSurface();
+  setPoint(...maxima[Number(shape.value)]);
+ };
  el('activity-nodes').onclick=event=>{
   const button=event.target.closest('button[data-node]');
   if(!button)return;
