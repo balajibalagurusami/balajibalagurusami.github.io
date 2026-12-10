@@ -55,6 +55,8 @@ article{background:var(--paper);border:1px solid var(--line);border-radius:12px;
 .formula math,.answer math{margin:.45rem auto;max-width:100%}
 
 .shape-minimum-leader{fill:none;stroke:#c00079;stroke-width:1.5;pointer-events:none}.shape-minimum-label{fill:var(--ink);stroke:var(--paper);stroke-width:2.5;stroke-linejoin:round;paint-order:stroke;font-size:14px;font-weight:700;pointer-events:none}
+
+.shape-minimum-trace{fill:none;stroke:#c00079;stroke-width:2.8;stroke-linecap:round;stroke-dasharray:.1 5;pointer-events:none}.shape-minimum-trace-halo{stroke:#fff;stroke-width:4.3}
 </style></head><body><main>
 <header><div class="top"><small class="eyebrow">BITS PILANI WILP · FINITE ELEMENT ANALYSIS · EC3</small><button type="button" id="theme" aria-pressed="false">Dark mode</button></div><h1>Finite Element Analysis · Practice Q&amp;A</h1><p class="muted">Two sets. Ten questions. Try each one before revealing the calculation.</p><div class="linkbar"><a href="/finite-element-analysis/revision.html">FEA revision bank</a><a href="../../ass/ec3/practiceqna.html">ASS practice</a><a href="../../dos/ec3/practiceqna.html">DOS practice</a></div></header>
 <details class="ec3-rr" id="ready-reckoner"><summary>Ready reckoner · question types and steps</summary>
@@ -377,6 +379,34 @@ function shapeActivity(panel){
    '<path class="shape-minimum-leader" d="M'+(x+6*side)+' '+(y-5)+'L'+(labelX-3*side)+' '+labelY+'"/>'+
    '<text class="shape-minimum-label" x="'+labelX+'" y="'+labelY+'" text-anchor="'+(side<0?'end':'start')+'">Min '+formatNumber(value)+'</text>';
  }
+ function minimumSegments(selected){
+  if(triangle){
+   const level=0.25;
+   const l1Zero=[[0,0],[0,1]],l2Zero=[[0,0],[1,0]],l3Zero=[[1,0],[0,1]];
+   return [
+    [[[level,0],[level,1-level]]],
+    [[[0,level],[1-level,level]]],
+    [[[0,1-level],[1-level,0]]],
+    [l1Zero,l3Zero],[l1Zero,l2Zero],[l2Zero,l3Zero]
+   ][selected];
+  }
+  if(selected<4)return [];
+  const bottom=[[0,0],[width,0]],top=[[0,height],[width,height]];
+  const left=[[0,0],[0,height]],right=[[width,0],[width,height]];
+  return [[left,right,top],[left,bottom,top],[left,right,bottom],[right,bottom,top]][selected-4];
+ }
+ function drawMinimum(project,plotWidth){
+  if(!markedMinimum)return '';
+  const {x,y,value,segments}=markedMinimum;
+  const path=segments.map(([a,b])=>{
+   const [ax,ay]=project(...a,value),[bx,by]=project(...b,value);
+   return 'M'+ax+' '+ay+'L'+bx+' '+by;
+  }).join('');
+  const lines=path?'<path class="shape-minimum-trace shape-minimum-trace-halo" d="'+path+'"/>'+
+   '<path class="shape-minimum-trace" d="'+path+'"/>':'';
+  const [px,py]=project(x,y,value);
+  return lines+minimumAnnotation(px,py,value,plotWidth);
+ }
  function showMinimumNodes(selected){
   minimumNodes.clear();
   markedMinimum=null;
@@ -386,18 +416,18 @@ function shapeActivity(panel){
   }else{
    const [x,y]=minima[selected];
    const minimum=evaluate(x,y,selected);
-   markedMinimum={x,y,value:minimum};
+   const segments=minimumSegments(selected);
+   markedMinimum={x,y,value:minimum,segments};
    nodes.forEach(([x,y],i)=>{
     if(Math.abs(evaluate(x,y,selected)-minimum)<1e-9)minimumNodes.add(i);
    });
    const labels=Array.from(minimumNodes,i=>i+1);
    note.textContent=labels.length
-    ? 'Minimum '+formatNumber(minimum)+' at nodes '+labels.join(', ')+'. The highlighted nodes share this value with points along the zero-value edges.'
-    : 'Minimum '+formatNumber(minimum)+' occurs between nodes.';
+    ? 'Minimum '+formatNumber(minimum)+' at nodes '+labels.join(', ')+'. The dotted edges share the same minimum.'
+    : 'Minimum '+formatNumber(minimum)+(segments.length?' along the dotted line.':' occurs between nodes.');
   }
   el('activity-minimum-nodes').innerHTML=Array.from(minimumNodes,i=>minimumRing(...locate(...nodes[i]))).join('');
-  el('activity-minimum-flat').innerHTML=markedMinimum
-   ?minimumAnnotation(...locate(markedMinimum.x,markedMinimum.y),markedMinimum.value,420):'';
+  el('activity-minimum-flat').innerHTML=drawMinimum(locate,420);
  }
  const gridToggle=el('activity-grid-toggle'), grid=el('activity-coordinate-grid');
  function updateGrid(){
@@ -513,10 +543,7 @@ function shapeActivity(panel){
   const surface=renderShapeSurface(triangle,width,height,(x,y)=>evaluate(x,y,selected),locate,colors,showShapeGrid,azimuth,elevation);
   el('activity-surface').innerHTML=surface.image;
   projectSurface=surface.project;
-  if(markedMinimum){
-   const [minX,minY]=projectSurface(markedMinimum.x,markedMinimum.y,markedMinimum.value);
-   el('activity-minimum-surface').innerHTML=minimumAnnotation(minX,minY,markedMinimum.value,330);
-  }else el('activity-minimum-surface').innerHTML='';
+  el('activity-minimum-surface').innerHTML=drawMinimum(projectSurface,330);
   const [centerX,centerY]=triangle?projectSurface(1/3,1/3,0):projectSurface(width/2,height/2,0);
   el('activity-surface-nodes').innerHTML=nodes.map(([x,y],i)=>{
    const [sx,sy]=projectSurface(x,y,evaluate(x,y,selected));
