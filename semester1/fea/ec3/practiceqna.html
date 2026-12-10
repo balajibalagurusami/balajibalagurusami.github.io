@@ -28,6 +28,15 @@ article{background:var(--paper);border:1px solid var(--line);border-radius:12px;
 .shape-coordinate-controls{display:grid;gap:.5rem;margin:.65rem 0;max-width:28rem}.shape-coordinate-controls label{display:grid;grid-template-columns:1.6rem minmax(0,1fr);align-items:center;gap:.4rem}.shape-coordinate-controls input{width:100%;margin:0}
 
 .shape-grid-lines{fill:none;stroke:#142032;stroke-width:.65;stroke-opacity:.32;pointer-events:none}
+
+.shape-view-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.shape-view-pair figure{min-width:0;margin:0}
+.shape-view-pair figcaption{font-size:.85rem;font-weight:700}
+.shape-view-pair .figure{margin:.35rem 0 0}
+.shape-view-pair .figure svg{display:block;width:100%;height:auto;aspect-ratio:330 / 260}
+.shape-surface-base{fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:4 3}
+.shape-surface-grid{fill:none;stroke:#142032;stroke-opacity:.3;stroke-width:.5}
+.shape-surface-hint{font-size:.85rem;color:var(--ink)}
 </style></head><body><main>
 <header><div class="top"><small class="eyebrow">BITS PILANI WILP · FINITE ELEMENT ANALYSIS · EC3</small><button type="button" id="theme" aria-pressed="false">Dark mode</button></div><h1>Finite Element Analysis · Practice Q&amp;A</h1><p class="muted">Two sets. Ten questions. Try each one before revealing the calculation.</p><div class="linkbar"><a href="/finite-element-analysis/revision.html">FEA revision bank</a><a href="../../ass/ec3/practiceqna.html">ASS practice</a><a href="../../dos/ec3/practiceqna.html">DOS practice</a></div></header>
 <details class="ec3-rr" id="ready-reckoner"><summary>Ready reckoner · question types and steps</summary>
@@ -221,6 +230,58 @@ function drawShapeContours(outline, sample, colors){
   '<path class="shape-zero-contour" d="'+zero.join('')+'"/>';
 }
 
+
+function renderShapeSurface(triangle,evaluate,locate,colors,showGrid){
+ const resolution=18;
+ const project=(x,y,value)=>{
+  const [px,py]=locate(x,y);
+  const u=(px-45)/330, v=(170-py)/125;
+  return [165+133*(u-v),154+42*(u+v)-108*value];
+ };
+ const limit=triangle?1:3, length=triangle?1:2;
+ const vertex=(i,j)=>{
+  const x=limit*i/resolution,y=length*j/resolution;
+  const value=evaluate(x,y);
+  const [sx,sy]=project(x,y,value);
+  return {sx,sy,value,depth:project(x,y,0)[1]};
+ };
+ const grid=Array.from({length:resolution+1},(_,i)=>
+  Array.from({length:(triangle?resolution-i:resolution)+1},(_,j)=>vertex(i,j)));
+ const faces=[];
+ for(let i=0;i<resolution;i++){
+  for(let j=0;j<(triangle?resolution-i:resolution);j++){
+   const a=grid[i][j], b=grid[i+1][j], c=grid[i][j+1];
+   faces.push([a,b,c]);
+   if(grid[i+1][j+1])faces.push([b,grid[i+1][j+1],c]);
+  }
+ }
+ faces.sort((a,b)=>a.reduce((total,p)=>total+p.depth,0)-b.reduce((total,p)=>total+p.depth,0));
+ const path=points=>'M'+points.map(p=>p.sx.toFixed(2)+' '+p.sy.toFixed(2)).join('L')+'Z';
+ const base=(triangle?[[1,0],[0,1],[0,0]]:[[0,0],[3,0],[3,2],[0,2]]).map(([x,y])=>{
+  const [sx,sy]=project(x,y,0);
+  return {sx,sy};
+ });
+ const plane='<path class="shape-surface-base" d="'+path(base)+'"/>';
+ const surface=faces.map(face=>{
+  let bands='<path fill="'+colors[0]+'" stroke="'+colors[0]+'" stroke-width=".5" d="'+path(face)+'"/>';
+  for(let band=1;band<contourBands.length;band++){
+   const level=contourBands[band].minimum;
+   const polygon=[];
+   face.forEach((a,i)=>{
+    const b=face[(i+1)%3];
+    const inside=a.value>=level;
+    if(inside)polygon.push(a);
+    if(inside===(b.value>=level))return;
+    const t=(level-a.value)/(b.value-a.value);
+    polygon.push({sx:a.sx+t*(b.sx-a.sx),sy:a.sy+t*(b.sy-a.sy)});
+   });
+   if(polygon.length>=3)bands+='<path fill="'+colors[band]+'" stroke="'+colors[band]+'" stroke-width=".35" d="'+path(polygon)+'"/>';
+  }
+  return bands+(showGrid?'<path class="shape-surface-grid" d="'+path(face)+'"/>':'');
+ }).join('');
+ return {image:plane+surface,project};
+}
+
 function shapeActivity(panel){
  const triangle=key==='B5';
  const nodes=triangle?[[1,0],[0,1],[0,0],[0.5,0],[0.5,0.5],[0,0.5]]:[[0,0],[3,0],[3,2],[0,2],[1,0],[3,1],[1,2],[0,1]];
@@ -231,7 +292,9 @@ function shapeActivity(panel){
   '<label><input id="activity-grid-toggle" type="checkbox"> Show grid</label></div><div class="shape-coordinate-controls"><label>'+(triangle?'L₁':'x')+' <input id="activity-x" type="range" min="0" step="0.01" max="'+(triangle?1:3)+'" value="'+(triangle?0.5:1)+'"></label>'+
   '<label>'+(triangle?'L₂':'y')+' <input id="activity-y" type="range" min="0" step="0.01" max="'+(triangle?1:2)+'" value="'+(triangle?0.25:0.5)+'"></label></div>'+
   '<div class="activity-controls" id="activity-nodes">'+nodes.map((_,i)=>'<button type="button" data-node="'+i+'">Node '+(i+1)+'</button>').join('')+'</div>'+
-  '<div class="figure activity-drag-map" id="activity-shape-map"></div><ul id="activity-contour-legend" class="shape-contour-legend" aria-label="Shape-function value bands"></ul><div id="activity-result" aria-live="polite"></div>';
+  '<div class="shape-view-pair"><figure><figcaption>Flat contour</figcaption><div class="figure activity-drag-map" id="activity-shape-map"></div></figure>'+
+  '<figure><figcaption>3D shape-function surface</figcaption><div class="figure"><svg viewBox="0 0 330 260" role="img" aria-label="Three-dimensional shape-function surface above a dashed zero plane"><g id="activity-surface"></g><circle id="activity-surface-point" class="shape-evaluation-point" r="5"/></svg></div></figure></div>'+
+  '<p class="shape-surface-hint">Height shows the shape-function value. The dashed outline marks the element at zero height.</p><ul id="activity-contour-legend" class="shape-contour-legend" aria-label="Shape-function value bands"></ul><div id="activity-result" aria-live="polite"></div>';
  const xInput=el('activity-x'), yInput=el('activity-y'), shape=el('activity-shape');
  const locate=(x,y)=>triangle?[45+330*(1-x-y)+165*x,170-125*x]:[45+110*x,170-62.5*y];
  // Offset each label toward the outside of the element.
@@ -269,6 +332,8 @@ function shapeActivity(panel){
  gridToggle.onchange=()=>{
   showShapeGrid=gridToggle.checked;
   updateGrid();
+  redrawSurface();
+  update();
  };
  updateGrid();
  function evaluate(x,y,selected){
@@ -289,6 +354,14 @@ function shapeActivity(panel){
    n5,n6,n7,n8
   ][selected];
  }
+ const surfacePoint=el('activity-surface-point');
+ let projectSurface;
+ function redrawSurface(){
+  const {colors}=contourStyles[contourStyle],selected=Number(shape.value);
+  const surface=renderShapeSurface(triangle,(x,y)=>evaluate(x,y,selected),locate,colors,showShapeGrid);
+  el('activity-surface').innerHTML=surface.image;
+  projectSurface=surface.project;
+ }
  const stylePicker=el('activity-contour-style');
  stylePicker.value=contourStyle;
  function redrawContours(){
@@ -302,6 +375,7 @@ function shapeActivity(panel){
    const l1=(170-py)/125, l2=(375-px-165*l1)/330;
    return evaluate(l1,l2,selected);
   },colors);
+  redrawSurface();
  }
  function update(){
   const x=Number(xInput.value);
@@ -310,8 +384,12 @@ function shapeActivity(panel){
   const [px,py]=locate(x,y);
   marker.setAttribute('cx',px);
   marker.setAttribute('cy',py);
+  const value=evaluate(x,y,Number(shape.value));
+  const [surfaceX,surfaceY]=projectSurface(x,y,value);
+  surfacePoint.setAttribute('cx',surfaceX);
+  surfacePoint.setAttribute('cy',surfaceY);
   const coords=triangle?'(L₁, L₂, L₃) = ('+[x,y,z].map(formatNumber).join(', ')+')':'(x, y) = ('+formatNumber(x)+', '+formatNumber(y)+')';
-  el('activity-result').innerHTML='<p>'+coords+' · <strong>'+options[shape.value]+' = '+formatNumber(evaluate(x,y,Number(shape.value)))+'</strong></p>';
+  el('activity-result').innerHTML='<p>'+coords+' · <strong>'+options[shape.value]+' = '+formatNumber(value)+'</strong></p>';
  }
  function setPoint(x,y){
   xInput.value=x;
