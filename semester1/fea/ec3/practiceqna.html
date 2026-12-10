@@ -315,7 +315,7 @@ function shapeActivity(panel){
   '<p id="activity-orbit-hint" class="shape-surface-hint">Drag the 3D surface or use the arrow keys to orbit. Height shows the shape-function value. The dashed outline marks zero height.</p><ul id="activity-contour-legend" class="shape-contour-legend" aria-label="Shape-function value bands"></ul><div id="activity-result" aria-live="polite"></div>';
  const xInput=el('activity-x'), yInput=el('activity-y'), shape=el('activity-shape');
  const l3Input=triangle?el('activity-l3'):null;
- let l1Share=0.5;
+ let coordinates=[50,25,25], activeCoordinate=-1, otherShare=0.5;
  const locate=(x,y)=>triangle?[45+330*(1-x-y)+165*x,170-125*x]:[45+110*x,170-62.5*y];
  // Offset each label toward the outside of the element.
  const labelOffsets=triangle?[[0,-17],[-11,16],[11,16],[16,-12],[-16,-12],[0,16]]:[[0,16],[0,16],[0,-16],[0,-16],[0,16],[18,0],[0,-16],[-18,0]];
@@ -492,14 +492,12 @@ function shapeActivity(panel){
  }
  function update(){
   const x=Number(xInput.value);
-  yInput.max=triangle?formatNumber(1-x):'2';
   const y=Number(yInput.value), z=1-x-y;
   el('activity-x-value').textContent=formatNumber(x);
   el('activity-y-value').textContent=formatNumber(y);
   if(l3Input){
    l3Input.value=formatNumber(z);
    el('activity-l3-value').textContent=l3Input.value;
-   if(x+y>0)l1Share=x/(x+y);
   }
   const [px,py]=locate(x,y);
   marker.setAttribute('cx',px);
@@ -513,8 +511,12 @@ function shapeActivity(panel){
  }
  function setPoint(x,y){
   xInput.value=x;
-  yInput.max=triangle?formatNumber(1-Number(xInput.value)):'2';
   yInput.value=y;
+  if(triangle){
+   const l1=Math.round(x*100),l2=Math.round(y*100);
+   coordinates=[l1,l2,100-l1-l2];
+   activeCoordinate=-1;
+  }
   update();
  }
  const clamp=(value,max)=>Math.max(0,Math.min(max,value));
@@ -546,11 +548,25 @@ function shapeActivity(panel){
   if(pointer===event.pointerId)pointer=null;
  };
  xInput.oninput=yInput.oninput=update;
- if(l3Input)l3Input.oninput=()=>{
-  const remaining=round(1-Number(l3Input.value));
-  const l1=round(remaining*l1Share);
-  setPoint(l1,round(remaining-l1));
- };
+ if(l3Input){
+  const sliders=[xInput,yInput,l3Input];
+  sliders.forEach((slider,index)=>{
+   slider.oninput=()=>{
+    const [first,second]=[0,1,2].filter(other=>other!==index);
+    if(activeCoordinate!==index){
+     const otherTotal=coordinates[first]+coordinates[second];
+     otherShare=otherTotal?coordinates[first]/otherTotal:0.5;
+     activeCoordinate=index;
+    }
+    coordinates[index]=Math.round(Number(slider.value)*100);
+    const remaining=100-coordinates[index];
+    coordinates[first]=Math.round(remaining*otherShare);
+    coordinates[second]=remaining-coordinates[first];
+    sliders.forEach((control,i)=>{control.value=coordinates[i]/100;});
+    update();
+   };
+  });
+ }
  shape.onchange=()=>{redrawContours();update();};
  stylePicker.onchange=()=>{contourStyle=stylePicker.value;redrawContours();};
  el('activity-nodes').onclick=event=>{
