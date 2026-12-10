@@ -166,7 +166,7 @@ const contourBands=[
  {minimum:0,label:'0 to < 0.25'},
  {minimum:0.25,label:'0.25 to < 0.50'},
  {minimum:0.5,label:'0.50 to < 0.75'},
- {minimum:0.75,label:'0.75 to 1.00'}
+ {minimum:0.75,label:'0.75 and above'}
 ];
 const contourStyles={
  rainbow:{label:'FEA rainbow',colors:['#253b9c','#168ac2','#52c58a','#f7df55','#f69237','#de4936']},
@@ -219,7 +219,7 @@ function drawShapeContours(outline, sample, colors){
 function shapeActivity(panel){
  const triangle=key==='B5';
  const nodes=triangle?[[1,0],[0,1],[0,0],[0.5,0],[0.5,0.5],[0,0.5]]:[[0,0],[3,0],[3,2],[0,2],[1,0],[3,1],[1,2],[0,1]];
- const options=triangle?['Ψ₁','Ψ₂','Ψ₆']:['N₁','N₃','N₅'];
+ const options=Array.from('₁₂₃₄₅₆₇₈'.slice(0,nodes.length),subscript=>(triangle?'Ψ':'N')+subscript);
  panel.innerHTML='<h3>Explore shape functions</h3><p>Drag the point on the diagram, move the sliders, or select a node. The colours show the value of the selected function.</p>'+
   '<div class="activity-controls"><label>Shape function <select id="activity-shape">'+options.map((label,i)=>'<option value="'+i+'">'+label+'</option>').join('')+'</select></label>'+
   '<label>Colour style <select id="activity-contour-style">'+Object.entries(contourStyles).map(([id,style])=>'<option value="'+id+'">'+style.label+'</option>').join('')+'</select></label>'+
@@ -245,15 +245,21 @@ function shapeActivity(panel){
  const marker=el('activity-drag-point'), svg=map.querySelector('svg');
  function evaluate(x,y,selected){
   if(triangle){
-   if(selected===0)return x*(2*x-1);
-   if(selected===1)return y*(2*y-1);
-   return 4*y*(1-x-y);
+   const z=1-x-y;
+   return [x*(2*x-1),y*(2*y-1),z*(2*z-1),4*z*x,4*x*y,4*y*z][selected];
   }
-  const n5=(1-y/2)*x*(3-x)/2;
-  if(selected===2)return n5;
-  if(selected===0)return (1-x/3)*(1-y/2)-(2/3)*n5-((1-x/3)*y*(2-y))/2;
-  const n7=(y/2)*x*(3-x)/2, n6=(x/3)*y*(2-y);
-  return (x/3)*(y/2)-n7/3-n6/2;
+  // The horizontal edge nodes are at x = 1 on a width of 3.
+  const right=x/3, top=y/2, left=1-right, bottom=1-top;
+  const horizontal=x*(3-x)/2, vertical=y*(2-y);
+  const n5=bottom*horizontal, n6=right*vertical;
+  const n7=top*horizontal, n8=left*vertical;
+  return [
+   left*bottom-(2/3)*n5-n8/2,
+   right*bottom-n5/3-n6/2,
+   right*top-n7/3-n6/2,
+   left*top-(2/3)*n7-n8/2,
+   n5,n6,n7,n8
+  ][selected];
  }
  const stylePicker=el('activity-contour-style');
  stylePicker.value=contourStyle;
