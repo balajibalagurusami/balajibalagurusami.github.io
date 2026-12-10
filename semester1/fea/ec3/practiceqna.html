@@ -43,6 +43,8 @@ article{background:var(--paper);border:1px solid var(--line);border-radius:12px;
 #activity-orbit-toggle[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
 
 .shape-surface-node{fill:#131d2a;stroke:white;stroke-width:1}.shape-surface-node-label{fill:var(--ink);stroke:var(--paper);stroke-width:2.5;stroke-linejoin:round;paint-order:stroke;font-weight:700}
+
+.shape-view-pair .shape-view-value{fill:var(--ink);font-size:16px;font-weight:700}
 </style></head><body><main>
 <header><div class="top"><small class="eyebrow">BITS PILANI WILP · FINITE ELEMENT ANALYSIS · EC3</small><button type="button" id="theme" aria-pressed="false">Dark mode</button></div><h1>Finite Element Analysis · Practice Q&amp;A</h1><p class="muted">Two sets. Ten questions. Try each one before revealing the calculation.</p><div class="linkbar"><a href="/finite-element-analysis/revision.html">FEA revision bank</a><a href="../../ass/ec3/practiceqna.html">ASS practice</a><a href="../../dos/ec3/practiceqna.html">DOS practice</a></div></header>
 <details class="ec3-rr" id="ready-reckoner"><summary>Ready reckoner · question types and steps</summary>
@@ -305,7 +307,7 @@ function shapeActivity(panel){
   (triangle?'<label>L₃ <input id="activity-l3" type="range" min="0" max="1" step="0.01" value="0.25"></label>':'')+'</div>'+
   '<div class="activity-controls" id="activity-nodes">'+nodes.map((_,i)=>'<button type="button" data-node="'+i+'">Node '+(i+1)+'</button>').join('')+'</div>'+
   '<div class="shape-view-pair"><figure><figcaption>Flat contour</figcaption><div class="figure activity-drag-map" id="activity-shape-map"></div></figure>'+
-  '<figure><figcaption>3D shape-function surface</figcaption><div class="figure"><svg id="activity-orbit" class="shape-orbit" viewBox="0 0 330 310" tabindex="0" role="img" aria-label="Three-dimensional shape-function surface. Drag or use the arrow keys to orbit." aria-describedby="activity-orbit-hint"><g id="activity-surface"></g><g id="activity-surface-nodes"></g><circle id="activity-surface-point" class="shape-evaluation-point" r="5"/></svg></div><div class="activity-controls"><button id="activity-orbit-toggle" type="button" aria-pressed="true">Auto-rotate</button><button id="activity-orbit-reset" type="button">Reset 3D view</button></div></figure></div>'+
+  '<figure><figcaption>3D shape-function surface</figcaption><div class="figure"><svg id="activity-orbit" class="shape-orbit" viewBox="0 -28 330 338" tabindex="0" role="img" aria-label="Three-dimensional shape-function surface. Drag or use the arrow keys to orbit." aria-describedby="activity-orbit-hint"><text id="activity-surface-value" class="shape-view-value" x="320" y="-9" text-anchor="end"></text><g id="activity-surface"></g><g id="activity-surface-nodes"></g><circle id="activity-surface-point" class="shape-evaluation-point" r="5"/></svg></div><div class="activity-controls"><button id="activity-orbit-toggle" type="button" aria-pressed="true">Auto-rotate</button><button id="activity-orbit-reset" type="button">Reset 3D view</button></div></figure></div>'+
   '<p id="activity-orbit-hint" class="shape-surface-hint">Drag the 3D surface or use the arrow keys to orbit. Height shows the shape-function value. The dashed outline marks zero height.</p><ul id="activity-contour-legend" class="shape-contour-legend" aria-label="Shape-function value bands"></ul><div id="activity-result" aria-live="polite"></div>';
  const xInput=el('activity-x'), yInput=el('activity-y'), shape=el('activity-shape');
  const l3Input=triangle?el('activity-l3'):null;
@@ -331,7 +333,8 @@ function shapeActivity(panel){
  const gridPath=gridSegments.map(([a,b])=>'M'+locate(...a).join(' ')+'L'+locate(...b).join(' ')).join('');
  const map=el('activity-shape-map');
  const outline=triangle?'M45 170H375L210 45Z':'M45 170H375V45H45Z';
- map.innerHTML='<svg viewBox="0 0 420 196" role="img" aria-label="Filled shape-function contours, element nodes and evaluation point">'+
+ map.innerHTML='<svg viewBox="0 -28 420 224" role="img" aria-label="Filled shape-function contours, element nodes and evaluation point">'+
+  '<text id="activity-flat-value" class="shape-view-value" x="410" y="-9" text-anchor="end"></text>'+
   '<defs><clipPath id="shape-element-clip"><path d="'+outline+'"/></clipPath></defs>'+
   '<g id="activity-contours" clip-path="url(#shape-element-clip)"></g>'+
   '<path id="activity-coordinate-grid" class="shape-grid-lines" aria-hidden="true" d="'+gridPath+'"/>'+
@@ -488,6 +491,8 @@ function shapeActivity(panel){
   marker.setAttribute('cx',px);
   marker.setAttribute('cy',py);
   const value=evaluate(x,y,Number(shape.value));
+  const readout=options[shape.value]+' = '+formatNumber(value);
+  el('activity-flat-value').textContent=el('activity-surface-value').textContent=readout;
   updateSurfacePoint();
   const coords=triangle?'(L₁, L₂, L₃) = ('+[x,y,z].map(formatNumber).join(', ')+')':'(x, y) = ('+formatNumber(x)+', '+formatNumber(y)+')';
   el('activity-result').innerHTML='<p>'+coords+' · <strong>'+options[shape.value]+' = '+formatNumber(value)+'</strong></p>';
