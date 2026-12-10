@@ -14,6 +14,17 @@ article{background:var(--paper);border:1px solid var(--line);border-radius:12px;
 .ec3-rr{margin:0 0 1rem;padding:.75rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--paper)}.ec3-rr summary{cursor:pointer;font-weight:700;color:var(--accent)}.ec3-rr-item{margin-top:.8rem;padding:.8rem;border:1px solid var(--line);border-radius:8px;background:var(--soft)}.ec3-rr-item h3,.ec3-rr-item p,.ec3-rr-item ol{margin:.3rem 0}.ec3-rr-item ol{padding-inline-start:1.45rem}
 
 .question-reckoner{margin:1rem 0}.question-reckoner .ec3-rr-item{margin-bottom:.7rem}
+
+.asms-interactive{margin:1rem 0;padding:.8rem;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.asms-interactive h3{margin:.1rem 0}.asms-interactive-controls{display:flex;gap:.5rem .8rem;flex-wrap:wrap;align-items:center}
+.asms-interactive-controls label{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}.asms-interactive output{font-variant-numeric:tabular-nums}
+.asms-interactive svg{display:block;width:100%;max-height:240px;color:var(--ink)}.asms-interactive svg text{fill:currentColor;font-size:12px}
+.asms-plot-base{stroke:var(--muted);fill:none;stroke-width:1.5;stroke-dasharray:5 4}.asms-plot-active{stroke:var(--accent);fill:none;stroke-width:2.5}
+.asms-plot-support{stroke:var(--ink);fill:none;stroke-width:3}.asms-plot-point{fill:var(--accent)}
+.asms-plot-key{display:flex;flex-wrap:wrap;gap:.5rem 1rem;color:var(--muted)}.asms-active-key{color:var(--accent)}
+.asms-tensor-grid{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,2fr);align-items:center;gap:.6rem}
+.asms-tensor{width:100%;font-variant-numeric:tabular-nums;text-align:right;border-collapse:collapse}.asms-tensor caption{text-align:left;font-weight:700}.asms-tensor th,.asms-tensor td{padding:.25rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+@media(max-width:560px){.asms-tensor-grid{grid-template-columns:1fr}}
 </style></head><body><main><header><div class="top"><small class="eyebrow">BITS PILANI WILP · STZG552 · EC3 REGULAR SET 2</small><button type="button" id="theme" aria-pressed="false">Dark mode</button></div>
 <h1>Advanced Structural Mechanics and Stability · Practice Q&amp;A</h1><p class="muted">Four worked questions from the supplied Set 2 paper.</p>
 <nav class="linkbar" aria-label="Other revision material"><a href="#plane-normals">Stress cube and plane normals</a><a href="/advanced-structural-mechanics-stability/revision.html">ASMS revision bank</a><a href="../../fea/ec3/practiceqna.html">FEA practice</a><a href="../../ass/ec3/practiceqna.html">ASS practice</a><a href="../../dos/ec3/practiceqna.html">DOS practice</a></nav>
@@ -163,7 +174,7 @@ get('in').onclick=()=&gt;changeZoom(1.18);get('out').onclick=()=&gt;changeZoom(1
 get('arcs').onchange=draw;get('faces').onchange=draw;get('preset').onchange=select;picker.onchange=select;new ResizeObserver(draw).observe(scene);select();
 &lt;/script&gt;&lt;/html&gt;"></iframe></article><nav class="nav" id="nav" aria-label="Questions"></nav>
 <article aria-labelledby="qtitle"><small id="meta"></small><h2 id="qtitle" tabindex="-1"></h2>
-<figure class="scan" id="scan"></figure><a class="scanlink" href="practiceqna/set-2-questions.webp" target="_blank" rel="noopener">Open the full flattened question sheet ↗</a><details class="ec3-rr question-reckoner" open><summary>Ready reckoner for this question</summary><div id="question-reckoner"></div></details>
+<figure class="scan" id="scan"></figure><a class="scanlink" href="practiceqna/set-2-questions.webp" target="_blank" rel="noopener">Open the full flattened question sheet ↗</a><details class="ec3-rr question-reckoner" open><summary>Ready reckoner for this question</summary><div id="question-reckoner"></div></details><section id="asms-interactive" class="asms-interactive" hidden></section>
 <p id="prompt" class="prompt-copy"></p><div id="given" class="formula" hidden></div><p id="note" class="note" hidden></p>
 <details class="recall" id="recall"><summary>Quick ready reckoner</summary><p id="cue"></p></details>
 </article><article class="solution" id="solution" aria-labelledby="steps-title"><h2 id="steps-title">Worked solution</h2><small id="counter"></small>
@@ -186,7 +197,111 @@ function formula(line){
  const rows=match[2].split(/\],\s*\[/).map(row=>'<mtr>'+row.split(',').map(v=>'<mtd><mtext>'+v.trim()+'</mtext></mtd>').join('')+'</mtr>').join('');
  return '<div class="matrixmath"><p>'+match[1]+match[3]+'</p><math display="block" aria-label="Three by three matrix"><mrow><mo>[</mo><mtable columnalign="right">'+rows+'</mtable><mo>]</mo></mrow></math></div>';
 }
+
+function asmsInteractive(){
+ const panel=el('asms-interactive');
+ const lessons=[rotateStress,beamCompression,columnBuckling];
+ panel.hidden=!lessons[q];
+ panel.replaceChildren();
+ if(lessons[q])lessons[q](panel);
+}
+function rotateStress(panel){
+ panel.innerHTML='<h3>Rotate the stress tensor</h3><p>Rotate the x and y axes about +z. Compare the transformed components with the original tensor.</p>'+
+  '<div class="asms-interactive-controls"><label>Rotation <input id="asms-angle" type="range" min="-180" max="180" step="1" value="30"><output id="asms-angle-value"></output></label>'+
+  '<button id="asms-angle-zero" type="button">Original axes</button><button id="asms-angle-paper" type="button">Question angle</button></div>'+
+  '<div class="asms-tensor-grid"><div id="asms-axes"></div><div id="asms-tensor"></div></div>'+
+  '<p>Trace = 501 GPa. Principal stresses = 269.615386, 115.763226 and 115.621388 GPa. These values stay fixed as the axes rotate.</p>';
+ const stress=[
+  [115.738461538,0.053846153846,0.015384615385],
+  [0.053846153846,115.646153846,0],
+  [0.015384615385,0,269.615384615]
+ ];
+ const input=el('asms-angle');
+ function update(){
+  const degrees=Number(input.value), angle=degrees*Math.PI/180;
+  const c=Math.cos(angle),s=Math.sin(angle);
+  const axes=[[c,s,0],[-s,c,0],[0,0,1]];
+  const tensor=axes.map(a=>axes.map(b=>a.reduce((sum,ai,i)=>
+   sum+ai*b.reduce((row,bj,j)=>row+stress[i][j]*bj,0),0)));
+  const names=['x′','y′','z′'];
+  el('asms-angle-value').textContent=degrees+'°';
+  el('asms-tensor').innerHTML='<table class="asms-tensor"><caption>Rotated stress tensor (GPa)</caption><thead><tr><th></th>'+
+   names.map(name=>'<th scope="col">'+name+'</th>').join('')+'</tr></thead><tbody>'+
+   tensor.map((row,i)=>'<tr><th scope="row">'+names[i]+'</th>'+row.map(value=>'<td>'+Number(value.toFixed(6))+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  const arrow=(dx,dy,name)=>'<line class="asms-plot-active" marker-end="url(#asms-axis-arrow)" x1="110" y1="105" x2="'+(110+64*dx)+'" y2="'+(105-64*dy)+'"/>'+
+   '<text x="'+(110+80*dx)+'" y="'+(105-80*dy+4)+'" text-anchor="middle">'+name+'</text>';
+  el('asms-axes').innerHTML='<svg viewBox="0 0 220 210" role="img" aria-label="Plan view of original and rotated axes"><defs><marker id="asms-axis-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--accent)"/></marker></defs>'+
+   '<path class="asms-plot-base" d="M20 105H200M110 15V195"/><text x="204" y="109">x</text><text x="113" y="15">y</text>'+
+   arrow(c,s,'x′')+arrow(-s,c,'y′')+'</svg>';
+ }
+ input.oninput=update;
+ el('asms-angle-zero').onclick=()=>{input.value=0;update();};
+ el('asms-angle-paper').onclick=()=>{input.value=30;update();};
+ update();
+}
+function beamCompression(panel){
+ const length=8, stiffness=40000, load=4.5;
+ const euler=Math.PI**2*stiffness/length**2;
+ const target=1538.07;
+ panel.innerHTML='<h3>See how compression amplifies deflection</h3><p>The uniform load stays at 4.5 kN/m. Increase axial compression to see how the same transverse load produces more deflection.</p>'+
+  '<div class="asms-interactive-controls"><label>Compression <input id="asms-compression" type="range" min="0" max="'+(0.9*euler).toFixed(2)+'" step="0.01" value="0"><output id="asms-compression-value"></output></label>'+
+  '<button id="asms-beam-zero" type="button">No compression</button><button id="asms-beam-paper" type="button">Set 8 mm target</button></div>'+
+  '<div id="asms-beam-plot"></div><p id="asms-beam-result" aria-live="polite"></p>'+
+  '<p class="asms-plot-key"><span>Dashed: no compression</span><span class="asms-active-key">Solid: selected compression</span></p>';
+ const input=el('asms-compression');
+ function deflection(x,p){
+  const a=length/2,t=x-a;
+  if(p===0)return load*(t**4-6*a*a*t*t+5*a**4)/(24*stiffness);
+  const k=Math.sqrt(p/stiffness), z=k*a;
+  return load*stiffness/(p*p)*(Math.cos(k*t)/Math.cos(z)-1-(z*z-(k*t)**2)/2);
+ }
+ const baseline=deflection(length/2,0)*1000;
+ function update(){
+  const p=Number(input.value);
+  const mid=deflection(length/2,p)*1000;
+  const scale=110/Math.max(10,mid);
+  const curve=force=>Array.from({length:65},(_,i)=>[44+432*i/64,42+1000*scale*deflection(length*i/64,force)]).map(([x,y],i)=>(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)).join('');
+  el('asms-beam-plot').innerHTML='<svg viewBox="0 0 520 185" role="img" aria-label="Beam deflection curves with and without axial compression"><path class="asms-plot-base" d="M44 42H476"/>'+
+   '<path class="asms-plot-base" d="'+curve(0)+'"/><path class="asms-plot-active" d="'+curve(p)+'"/>'+
+   '<circle class="asms-plot-point" cx="260" cy="'+(42+scale*mid)+'" r="4"/>'+
+   '<text x="44" y="25">0 m</text><text x="470" y="25" text-anchor="end">8 m</text></svg>';
+  el('asms-compression-value').textContent=p.toFixed(2)+' kN';
+  el('asms-beam-result').textContent='Midspan deflection '+mid.toFixed(3)+' mm · Without compression '+baseline.toFixed(3)+' mm · Amplification '+(mid/baseline).toFixed(3)+'× · Euler load '+euler.toFixed(2)+' kN';
+ }
+ input.oninput=()=>update();
+ el('asms-beam-zero').onclick=()=>{input.value=0;update();};
+ el('asms-beam-paper').onclick=()=>{input.value=target;update();};
+ update();
+}
+function columnBuckling(panel){
+ const length=4, stiffness=1600;
+ const upper=4*Math.PI**2*stiffness/length**2;
+ panel.innerHTML='<h3>Test a column bow with both ends held still</h3><p>Change the drawn amplitude of the trial shape and compare the axial load with its threshold. The chosen amplitude is illustrative.</p>'+
+  '<div class="asms-interactive-controls"><label>Trial bow <input id="asms-bow" type="range" min="-1" max="1" step="0.01" value="0.65"><output id="asms-bow-value"></output></label>'+
+  '<label>Column compression <input id="asms-column-load" type="range" min="0" max="12000" step="1" value="10000"><output id="asms-column-value"></output></label>'+
+  '<button id="asms-column-paper" type="button">Question load</button></div>'+
+  '<div id="asms-column-plot"></div><p id="asms-column-result" aria-live="polite"></p>';
+ const bow=el('asms-bow'),load=el('asms-column-load');
+ function update(){
+  const amplitude=Number(bow.value),p=Number(load.value);
+  const points=Array.from({length:65},(_,i)=>[195+55*amplitude*(1-Math.cos(2*Math.PI*i/64))/2,26+173*i/64]);
+  const curve=points.map(([x,y],i)=>(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)).join('');
+  el('asms-column-plot').innerHTML='<svg viewBox="0 0 390 228" role="img" aria-label="Trial column bow with both end deflections and rotations held at zero">'+
+   '<path class="asms-plot-base" d="M195 26V199"/><path class="asms-plot-active" d="'+curve+'"/>'+
+   '<path class="asms-plot-support" d="M177 26H213M177 199H213"/>'+
+   '<text x="224" y="29">Fixed end</text><text x="224" y="204">Fixed end</text></svg>';
+  el('asms-bow-value').textContent=amplitude.toFixed(2);
+  el('asms-column-value').textContent=p+' kN';
+  el('asms-column-result').textContent='Trial threshold '+upper.toFixed(2)+' kN per column · P / threshold = '+(p/upper).toFixed(3)+
+   '. '+(p>upper?'This bow can grow under the applied compression.':'This trial bow alone does not establish instability.');
+ }
+ bow.oninput=load.oninput=update;
+ el('asms-column-paper').onclick=()=>{load.value=10000;update();};
+ update();
+}
+
 function render(){
+ asmsInteractive();
  const entries=document.querySelectorAll('#ready-reckoner [data-reckoner-questions~="'+String(q+1)+'"]');
  el('question-reckoner').replaceChildren(...Array.from(entries,entry=>{
   const copy=entry.cloneNode(true);
