@@ -59,7 +59,8 @@ article{background:var(--paper);border:1px solid var(--line);border-radius:12px;
 .shape-minimum-trace{fill:none;stroke:#c00079;stroke-width:2.8;stroke-linecap:round;stroke-dasharray:.1 5;pointer-events:none}.shape-minimum-trace-halo{stroke:#fff;stroke-width:4.3}
 .question-reckoner .ec3-rr-item{background:transparent;border:0;margin:0;padding:.25rem 0}.formula br,.answer br{line-height:1.85}.c-extreme-note{font-size:.88rem;color:var(--muted)}.teaching-figure{margin:.65rem 0}.teaching-figure figcaption{font-size:.86rem;color:var(--muted);padding:.4rem .6rem}.teaching-why{padding:.5rem .7rem;border-left:3px solid var(--accent);margin:.55rem 0;color:var(--ink)}
 .completed-step{border-bottom:1px solid var(--line);padding:.4rem 0}.completed-step summary{cursor:pointer;color:var(--muted);font-size:.9rem}.teaching-figure svg{max-height:360px}.formula{line-height:1.75}.teaching-why p{margin:.25rem 0 0}.teaching-why{background:var(--paper);border-radius:0 5px 5px 0}
-</style></head><body><main>
+ .c4-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;align-items:start;margin:.65rem 0}.c4-pair>figure,.c4-pair>.figure{margin:0;min-width:0}.c4-three{border:1px solid var(--line);border-radius:9px;background:var(--paper);min-width:0;overflow:hidden}.c4-three h4,.c4-plot-title{font-size:.9rem;margin:.45rem .55rem;font-weight:700}.c4-three-stage{height:clamp(220px,35vw,310px);position:relative;touch-action:none;cursor:grab}.c4-three-stage canvas,.c4-three-stage svg{width:100%;height:100%;display:block;max-height:none}.c4-three-actions{display:flex;flex-wrap:wrap;gap:.3rem;padding:.35rem .5rem}.c4-three-actions button{min-height:34px;font-size:.8rem;padding:.3rem .5rem}.c4-three-status,.c4-three-value{font-size:.82rem;margin:.35rem .55rem;color:var(--muted)}.c4-three-value{color:var(--ink);font-weight:700}.c4-pair .teaching-figure svg{max-height:310px}@media(max-width:550px){.c4-pair{grid-template-columns:1fr}.c4-three-stage{height:270px}}
+</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script></head><body><main>
 <header><div class="top"><small class="eyebrow">BITS PILANI WILP · FINITE ELEMENT ANALYSIS · EC3</small><button type="button" id="theme" aria-pressed="false">Dark mode</button></div><h1>Finite Element Analysis · Practice Q&amp;A</h1><p class="muted">Three sets, including Assignment 2 (C1–C5). Try each one before revealing the calculation.</p><div class="linkbar"><a href="/finite-element-analysis/revision.html">FEA revision bank</a><a href="../../ass/ec3/practiceqna.html">ASS practice</a><a href="../../dos/ec3/practiceqna.html">DOS practice</a></div></header>
 
 <nav id="nav" class="nav" aria-label="Practice questions"></nav>
@@ -208,15 +209,75 @@ function cTeachZero(i){
  const lines=[[[[2,0],[2,2]],[[0,2],[2,2]],[[0,1],[.5,0]]],[[[0,0],[0,2]],[[0,2],[2,2]],[[.5,0],[2,1]]],[[[0,0],[0,2]],[[0,0],[2,0]],[[2,1],[1,2]]],[[[2,0],[2,2]],[[0,0],[2,0]],[[0,1],[1,2]]]][i];
  return cTeachMesh("C2",{target:i,lines,caption:"Red: target node "+(i+1)+". Blue and green: opposite edges. Orange: line through the two remaining nodes. All seven other nodes lie on at least one line."});
 }
+
+/* C4 Three.js surfaces: exact shape values, synchronized markers, lazy rendering. */
+const c4Names=["N₁","N₂","N₃","N₄","N₅","N₆"],c4Nodes=[[0,0],[2,0],[1,2],[1,0],[1.5,1],[.5,1]];
+function c4Value(i,x,y){const c=y/2,b=(x-c)/2,a=1-b-c;return [a*(2*a-1),b*(2*b-1),c*(2*c-1),4*a*b,4*b*c,4*a*c][i]}
+function c4Range(i){return [i<3?-.125:0,1]}
+function c4Color(i,v){const [a,b]=c4Range(i);return "hsl("+Math.round(240-240*Math.max(0,Math.min(1,(v-a)/(b-a))))+",67%,55%)"}
+function c4Grid(n=24){const p=[],faces=[],rows=[];for(let a=0;a<=n;a++){rows[a]=[];for(let b=0;b<=n-a;b++){rows[a][b]=p.length;p.push([2*a/n+b/n,2*b/n])}}for(let a=0;a<n;a++)for(let b=0;b<n-a;b++){const A=rows[a][b],B=rows[a+1][b],C=rows[a][b+1];faces.push([A,B,C]);if(b<n-a-1)faces.push([B,rows[a+1][b+1],C])}return {p,faces}}
+function c4Zero(i){const edge=j=>[c4Nodes[(j+1)%3],c4Nodes[(j+2)%3]],pairs=[[0,1],[1,2],[0,2]];return i<3?[edge(i),edge(i).map(n=>n.map((v,k)=>(v+c4Nodes[i][k])/2))]:pairs[i-3].map(edge)}
+function c4Traces(ext){if(!ext)return [];const segs=ext.edges.map(e=>e.map(i=>c4Nodes[i]));if(ext.level!==undefined){const i=ext.level;segs.push([0,1,2].filter(j=>j!==i).map(j=>c4Nodes[i].map((v,k)=>.25*v+.75*c4Nodes[j][k])))}return segs}
+function c4Card(i){return '<section class="c4-three" data-c4-surface="'+i+'"><h4>3D surface · <span class="c4-name">'+c4Names[i]+'</span></h4><div class="c4-three-stage" role="img" aria-label="Shape function height over the physical triangle"></div><div class="c4-three-value"></div><div class="c4-three-actions"><button type="button" data-c4-view="orbit">Reset orbit</button><button type="button" data-c4-view="plan">Top view</button><button type="button" data-c4-view="min">Minimum</button><button type="button" data-c4-view="max">Maximum</button></div><p class="c4-three-status">Drag to orbit · scroll or pinch to zoom.</p></section>'}
+function c4Pair(figure,i){return '<div class="c4-pair">'+figure+c4Card(i)+'</div>'}
+function c4Fallback(e){
+ const {i,point,extreme}=e.state,stage=e.host.querySelector(".c4-three-stage"),{p,faces}=c4Grid(15),project=([x,y],z)=>[160+79*(x-1)-43*(y-1),165+20*(x-1)-36*(y-1)-90*z],poly=pts=>pts.map(n=>n.join(",")).join(" ");
+ let s='<polygon points="'+poly(c4Nodes.slice(0,3).map(n=>project(n,0)))+'" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>';
+ s+=faces.slice().sort((a,b)=>b.reduce((v,k)=>v+p[k][1]-p[k][0]*.5,0)-a.reduce((v,k)=>v+p[k][1]-p[k][0]*.5,0)).map(f=>'<polygon points="'+poly(f.map(k=>project(p[k],c4Value(i,...p[k]))))+'" fill="'+c4Color(i,f.reduce((v,k)=>v+c4Value(i,...p[k]),0)/3)+'" stroke="#172331" stroke-opacity=".15" stroke-width=".5"/>').join("");
+ s+=c4Traces(extreme).map(([a,b])=>'<path d="M'+project(a,c4Value(i,...a)).join(" ")+'L'+project(b,c4Value(i,...b)).join(" ")+'" stroke="#c00079" stroke-width="2.8" stroke-dasharray="1 5" stroke-linecap="round"/>').join("");
+ s+=c4Nodes.map((n,k)=>{const [x,y]=project(n,c4Value(i,...n));return '<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="'+(extreme?.nodes.includes(k)?"#c00079":"#172331")+'" stroke="white"/><text x="'+(x+7)+'" y="'+(y-8)+'" style="font-size:11px">'+(k+1)+'</text>'}).join("");
+ const [x,y]=project(point,c4Value(i,...point));s+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="#e34b43" stroke="white" stroke-width="1.5"/>';stage.innerHTML='<svg viewBox="0 0 320 255" aria-label="Static 3D shape function">'+s+'</svg>'
+}
+let c4Modules,c4Observer;const c4Mounted=new Map();
+function c4Load(){return c4Modules||(c4Modules=Promise.all([import("three"),import("three/addons/controls/OrbitControls.js")]))}
+function c4Dispose(root){for(const [host,e] of c4Mounted){if(root&&!root.contains(host))continue;c4Observer?.unobserve(host);e.cancelled=true;e.viewer?.dispose();c4Mounted.delete(host)}}
+function c4Activate(e){if(e.loading||e.viewer||e.cancelled||e.failed)return;e.loading=true;c4Load().then(([T,{OrbitControls}])=>{e.loading=false;if(e.cancelled||!e.host.isConnected||!e.visible)return;try{e.viewer=c4Viewer(e,T,OrbitControls);e.viewer.update(e.state);e.host.querySelector(".c4-three-status").textContent="Drag to orbit · scroll/pinch to zoom · right drag or two fingers to pan."}catch(err){e.failed=true;e.viewer?.dispose();e.viewer=null;c4Fallback(e);e.host.querySelector(".c4-three-status").textContent="WebGL unavailable; static 3D surface shown."}}).catch(()=>{e.loading=false;e.failed=true;if(e.host.isConnected)e.host.querySelector(".c4-three-status").textContent="Three.js could not load; static 3D surface shown."})}
+function c4Mount(host,onExtreme){
+ if(c4Mounted.has(host))return c4Mounted.get(host);
+ const i=Number(host.dataset.c4Surface),e={host,state:{i,point:[1,2/3],extreme:null},visible:true,viewer:null,loading:false,cancelled:false,camera:null};
+ e.set=(i,p,extreme)=>{e.state={i,point:p.slice(),extreme};host.querySelector(".c4-name").textContent=c4Names[i];host.querySelector(".c4-three-value").textContent=c4Names[i]+" = "+Number(c4Value(i,...p).toFixed(5));if(e.viewer)e.viewer.update(e.state);else c4Fallback(e)};
+ host.querySelector(".c4-three-actions").onclick=ev=>{const b=ev.target.closest("[data-c4-view]");if(!b)return;const mode=b.dataset.c4View;if(mode==="orbit"||mode==="plan"){e.viewer?.view(mode);return}if(onExtreme){onExtreme(mode);return}const ext={...cExtrema("C4",e.state.i,mode),kind:mode},l=ext.point;e.set(e.state.i,[2*l[1]+l[2],2*l[2]],ext)};
+ c4Mounted.set(host,e);e.set(i,e.state.point,null);
+ if("IntersectionObserver" in window){if(!c4Observer)c4Observer=new IntersectionObserver(entries=>{for(const item of entries){const e=c4Mounted.get(item.target);if(!e)continue;e.visible=item.isIntersecting;if(e.visible)c4Activate(e);else if(e.viewer){e.camera=e.viewer.cameraState();e.viewer.dispose();e.viewer=null;c4Fallback(e)}}},{rootMargin:"80px"});e.visible=false;c4Observer.observe(host)}else c4Activate(e);
+ return e
+}
+function c4Viewer(e,T,OrbitControls){
+ const host=e.host,stage=host.querySelector(".c4-three-stage"),scene=new T.Scene(),renderer=new T.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.outputColorSpace=T.SRGBColorSpace;renderer.setClearColor(0x000000,0);stage.replaceChildren(renderer.domElement);
+ const camera=new T.PerspectiveCamera(38,1,.05,100),controls=new OrbitControls(camera,renderer.domElement);controls.minDistance=1.1;controls.maxDistance=13;controls.maxPolarAngle=Math.PI-.05;
+ const reset=()=>{camera.position.set(3.6,2.8,4.2);controls.target.set(0,.25,.25);controls.update()};reset();if(e.camera){camera.position.fromArray(e.camera.position);controls.target.fromArray(e.camera.target);controls.update()}
+ const W=(x,y,z)=>new T.Vector3(x-1,z,1-y),group=new T.Group(),moving=new T.Group();scene.add(group,moving);
+ const ink=()=>getComputedStyle(host).getPropertyValue("--ink").trim()||"#19364b",render=()=>{if(stage.clientWidth&&stage.clientHeight)renderer.render(scene,camera)};
+ controls.addEventListener("change",render);
+ const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();render()};
+ const ro=typeof ResizeObserver!=="undefined"?new ResizeObserver(resize):null;ro?.observe(stage);if(!ro)window.addEventListener("resize",resize);
+ function clear(g){for(const c of [...g.children]){g.remove(c);c.traverse(o=>{o.geometry?.dispose();if(o.material){const m=Array.isArray(o.material)?o.material:[o.material];m.forEach(x=>{x.map?.dispose();x.dispose()})}})}}
+ function line(g,pts,color,dashed=false){const geo=new T.BufferGeometry().setFromPoints(pts),mat=dashed?new T.LineDashedMaterial({color,dashSize:.045,gapSize:.035}):new T.LineBasicMaterial({color});const l=new T.Line(geo,mat);if(dashed)l.computeLineDistances();g.add(l)}
+ function ball(g,p,color,r=.035){const m=new T.Mesh(new T.SphereGeometry(r,12,8),new T.MeshBasicMaterial({color}));m.position.copy(p);g.add(m)}
+ function label(g,p,text){const c=document.createElement("canvas");c.width=128;c.height=64;const ctx=c.getContext("2d");ctx.font="bold 30px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineWidth=6;ctx.strokeStyle=getComputedStyle(host).getPropertyValue("--paper").trim()||"white";ctx.strokeText(text,64,32);ctx.fillStyle=ink();ctx.fillText(text,64,32);const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;const sprite=new T.Sprite(new T.SpriteMaterial({map:tex,depthTest:false,transparent:true}));sprite.scale.set(.37,.185,1);sprite.position.copy(p);sprite.position.y+=.095;sprite.renderOrder=5;g.add(sprite)}
+ const grid=c4Grid(36);let last=-1,lastInk="";
+ function build(i){clear(group);const positions=[],colors=[];
+ for(const [x,y] of grid.p){const z=c4Value(i,x,y);positions.push(...W(x,y,z).toArray());const c=new T.Color(c4Color(i,z));colors.push(c.r,c.g,c.b)}
+ const geo=new T.BufferGeometry();geo.setAttribute("position",new T.Float32BufferAttribute(positions,3));geo.setAttribute("color",new T.Float32BufferAttribute(colors,3));geo.setIndex(grid.faces.flat());geo.computeVertexNormals();
+ group.add(new T.Mesh(geo,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1})));group.add(new T.LineSegments(new T.WireframeGeometry(geo),new T.LineBasicMaterial({color:0x172331,transparent:true,opacity:.15})));
+ line(group,[...c4Nodes.slice(0,3),c4Nodes[0]].map(n=>W(...n,0)),ink(),true);for(const [a,b] of c4Zero(i))line(group,[W(...a,.007),W(...b,.007)],ink(),true);
+ c4Nodes.forEach((n,k)=>{const p=W(...n,c4Value(i,...n));ball(group,p,0x162332,.027);label(group,p,String(k+1))});
+ const o=W(-.12,-.12,0);line(group,[o,W(.55,-.12,0)],ink());line(group,[o,W(-.12,.55,0)],ink());line(group,[o,W(-.12,-.12,1.1)],ink());label(group,W(.60,-.12,0),"x");label(group,W(-.12,.60,0),"y");label(group,W(-.12,-.12,1.1),"N");last=i;lastInk=ink()}
+ function update(state){if(last!==state.i||lastInk!==ink())build(state.i);clear(moving);const i=state.i,p=W(...state.point,c4Value(i,...state.point));ball(moving,p,0xe34b43,.047);line(moving,[W(...state.point,0),p],0xe34b43,true);
+ if(state.extreme){for(const [a,b] of c4Traces(state.extreme)){const ps=Array.from({length:41},(_,j)=>{const q=a.map((v,k)=>v+(b[k]-v)*j/40);return W(...q,c4Value(i,...q)+.012)});line(moving,ps,0xc00079,true)}for(const k of state.extreme.nodes)ball(moving,W(...c4Nodes[k],c4Value(i,...c4Nodes[k])),0xc00079,.045)}render()}
+ function view(mode){if(mode==="plan"){camera.position.set(0,5,.251);controls.target.set(0,0,.25);controls.update()}else reset();render()}
+ const mo=new MutationObserver(()=>update(e.state));mo.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});resize();
+ return {update,view,cameraState:()=>({position:camera.position.toArray(),target:controls.target.toArray()}),dispose:()=>{ro?.disconnect();mo.disconnect();window.removeEventListener("resize",resize);controls.removeEventListener("change",render);controls.dispose();clear(group);clear(moving);renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove()}}
+}
+
 function cTeachLPlot(i,mid=false){
  const f=x=>mid?4*x*(1-x):x*(2*x-1),x=t=>55+320*t,y=v=>140-100*v;
  const curve=Array.from({length:81},(_,i)=>{const a=i/80;return (i?"L":"M")+x(a)+" "+y(f(a))}).join(" ");
- return cTeachFigure('<path d="M55 30V190 M45 140H390" stroke="currentColor" stroke-width="1.3"/><path d="'+curve+'" fill="none" stroke="var(--accent)" stroke-width="2.5"/>'+[0,.25,.5,1].map(a=>'<circle cx="'+x(a)+'" cy="'+y(f(a))+'" r="3.7" fill="#e34b43"/><text x="'+x(a)+'" y="'+(y(f(a))-9)+'" text-anchor="middle" style="font-size:11px">'+f(a).toFixed(3)+'</text><text x="'+x(a)+'" y="207" text-anchor="middle" style="font-size:11px">'+a+'</text>').join("")+'<text x="395" y="145">L</text><text x="40" y="20">N</text>',mid?"Along the edge between the two corner nodes, the midside function peaks at 1 halfway along the edge.":"A corner shape function is zero at L = 0 and ½, equals 1 at L = 1, and reaches −⅛ at L = ¼.");
+ return c4Pair(cTeachFigure('<path d="M55 30V190 M45 140H390" stroke="currentColor" stroke-width="1.3"/><path d="'+curve+'" fill="none" stroke="var(--accent)" stroke-width="2.5"/>'+[0,.25,.5,1].map(a=>'<circle cx="'+x(a)+'" cy="'+y(f(a))+'" r="3.7" fill="#e34b43"/><text x="'+x(a)+'" y="'+(y(f(a))-9)+'" text-anchor="middle" style="font-size:11px">'+f(a).toFixed(3)+'</text><text x="'+x(a)+'" y="207" text-anchor="middle" style="font-size:11px">'+a+'</text>').join("")+'<text x="395" y="145">L</text><text x="40" y="20">N</text>',mid?"Along the edge between the two corner nodes, the midside function peaks at 1 halfway along the edge.":"A corner shape function is zero at L = 0 and ½, equals 1 at L = 1, and reaches −⅛ at L = ¼."),mid?i+3:i);
 }
 function cTeachLRegion(i,mid=false){
  const n=cNodes.C4,edge=j=>[n[(j+1)%3],n[(j+2)%3]],pairs=[[0,1],[1,2],[0,2]];
  const lines=mid?pairs[i-3].map(edge):[edge(i),edge(i).map(v=>v.map((x,k)=>(x+n[i][k])/2))];
- return cTeachMesh("C4",{target:i,lines,caption:mid?"The two highlighted opposite edges make the product zero at all nodes except the selected midpoint.":"The opposite edge has L = 0; the line through the two adjacent midside nodes has L = ½. Both lines must make the corner function zero."});
+ return c4Pair(cTeachMesh("C4",{target:i,lines,caption:mid?"The two highlighted opposite edges make the product zero at all nodes except the selected midpoint.":"The opposite edge has L = 0; the line through the two adjacent midside nodes has L = ½. Both lines must make the corner function zero."}),i);
 }
 function cTeachFrame(stage){
  let base=cFrameDiagram().replace(/<\/svg>$/,"");
@@ -427,14 +488,16 @@ function cShapeActivity(panel,id){
  const sx=Math.min(110,166/H),sy=sx,project=([x,y])=>[65+sx*x,195-sy*y];
  const svgPoints=nodes.slice(0,count).map(n=>project(n).join(",")).join(" ");
  panel.innerHTML='<h3>'+(!tri?"Explore the zero lines and shape functions":lst?"Explore LST shape functions and area coordinates":"Explore subtriangle areas")+'</h3><p>Drag the point, move a slider, or select a node. Values and coordinates update together.</p><div class="activity-controls"><label>Function <select id="c-shape">'+labels.map((l,i)=>'<option value="'+i+'">'+l+'</option>').join("")+'</select></label><button id="c-minimum" type="button">Go to minimum</button><button id="c-maximum" type="button">Go to maximum</button><button id="c-center" type="button">Reset to problem value</button></div><div class="shape-coordinate-controls">'+(tri?["L₁","L₂","L₃"]:["x","y"]).map((l,i)=>'<label>'+l+' <input id="c-slider'+i+'" type="range" min="0" max="'+(tri?1:2)+'" step="any"><span id="c-val'+i+'"></span></label>').join("")+'</div><div class="figure"><svg id="c-map" class="activity-drag-map" viewBox="0 0 350 225" style="max-height:330px" aria-label="Draggable evaluation point"><defs><clipPath id="c-clip"><polygon points="'+svgPoints+'"/></clipPath></defs><g id="c-contours" clip-path="url(#c-clip)"></g><g id="c-subareas"></g><polygon points="'+svgPoints+'" fill="none" stroke="currentColor" stroke-width="2"/><g id="c-lines" clip-path="url(#c-clip)"></g><g id="c-extreme-trace"></g>'+nodes.map((n,i)=>{const [x,y]=project(n);return '<circle cx="'+x+'" cy="'+y+'" r="4" fill="var(--accent)"/><text x="'+(x+7)+'" y="'+(y-7)+'">'+(i+1)+'</text>'}).join("")+'<circle id="c-marker" r="5.5" fill="#e34b43" stroke="white" stroke-width="1.5"/><g id="c-extreme-rings"></g></svg></div><p id="c-extreme-note" class="c-extreme-note" aria-live="polite"></p><div id="c-legend" class="muted"></div><div class="activity-controls" id="c-nodes">'+nodes.map((_,i)=>'<button type="button" data-node="'+i+'">Node '+(i+1)+'</button>').join("")+'</div><div id="c-result" aria-live="polite"></div>';
+ let c4Main=null;
+ if(lst){const flat=el("c-map").parentElement,pair=document.createElement("div");pair.className="c4-pair";flat.before(pair);pair.append(flat);flat.insertAdjacentHTML("afterbegin",'<div class="c4-plot-title">2D plan contour</div>');pair.insertAdjacentHTML("beforeend",c4Card(0));c4Main=c4Mount(pair.querySelector("[data-c4-surface]"),kind=>setExtreme(kind));}
  const fmt=v=>Math.abs(v)<1e-10?"0":Number(v.toFixed(5)).toString();
  function color(v,min,max){const t=(v-min)/(max-min||1);return "hsl("+Math.round(240-240*Math.max(0,Math.min(1,t)))+" 67% 55%)"}
  function redraw(){
   if(id==="C3"){el("c-contours").innerHTML="";el("c-legend").textContent="Three coloured subtriangles: A₁ opposite node 1, A₂ opposite node 2, A₃ opposite node 3.";return}
   let cells="",min=Infinity,max=-Infinity,values=[];
   for(let i=0;i<44;i++)for(let j=0;j<44;j++){let x=(i+.5)*2/44,y=(j+.5)*H/44;if(tri&&(x<y/H||x>2-y/H))continue;const v=shape(fromXY(x,y))[selected];min=Math.min(min,v);max=Math.max(max,v);values.push([i,j,v])}
-  min=Math.min(min,0);max=Math.max(max,1);
-  for(const [i,j,v] of values){cells+='<rect x="'+(65+i*2*sx/44)+'" y="'+(195-(j+1)*H*sy/44)+'" width="'+(2*sx/44+.45)+'" height="'+(H*sy/44+.45)+'" fill="'+color(v,min,max)+'"/>'}
+  if(lst){[min,max]=c4Range(selected)}else{min=Math.min(min,0);max=Math.max(max,1)}
+  for(const [i,j,v] of values){cells+='<rect x="'+(65+i*2*sx/44)+'" y="'+(195-(j+1)*H*sy/44)+'" width="'+(2*sx/44+.45)+'" height="'+(H*sy/44+.45)+'" fill="'+(lst?c4Color(selected,v):color(v,min,max))+'"/>'}
   el("c-contours").innerHTML=cells;el("c-legend").innerHTML='Contour scale <span style="display:inline-block;width:90px;height:10px;background:linear-gradient(90deg,#405bd1,#56ce4c,#d64040)"></span> '+fmt(min)+' to '+fmt(max)+'. Dashed lines indicate zero factors.';
   let lines=[];
   if(!tri){lines=[[[[2,0],[2,2]],[[0,2],[2,2]],[[0,1],[.5,0]]],[[[0,0],[0,2]],[[0,2],[2,2]],[[.5,0],[2,1]]],[[[0,0],[0,2]],[[0,0],[2,0]],[[2,1],[1,2]]],[[[2,0],[2,2]],[[0,0],[2,0]],[[0,1],[1,2]]]][selected]}
@@ -449,7 +512,7 @@ function cShapeActivity(panel,id){
   if(extreme&&extreme.level!==undefined){const i=extreme.level;traces.push([0,1,2].filter(j=>j!==i).map(j=>project(nodes[i].map((v,k)=>.25*v+.75*nodes[j][k]))))}
   trace.innerHTML=traces.map(([a,b])=>'<path class="shape-minimum-trace-halo shape-minimum-trace" d="M'+a.join(" ")+'L'+b.join(" ")+'"/><path class="shape-minimum-trace" d="M'+a.join(" ")+'L'+b.join(" ")+'"/>').join("");
   note.textContent=extreme?(extreme.kind==="min"?"Minimum":"Maximum")+" "+labels[selected]+" = "+fmt(shape(coords)[selected])+(extreme.nodes.length>1?". Multiple nodes share this value: "+extreme.nodes.map(i=>i+1).join(", ")+".":extreme.nodes.length===1?". Node "+(extreme.nodes[0]+1)+".":".")+(traces.length?" Highlighted lines show all continuous locations attaining this value.":""):"";
-  const p=project(xy(coords)),v=shape(coords);el("c-marker").setAttribute("cx",p[0]);el("c-marker").setAttribute("cy",p[1]);
+  const p=project(xy(coords)),v=shape(coords);if(c4Main)c4Main.set(selected,xy(coords),extreme);el("c-marker").setAttribute("cx",p[0]);el("c-marker").setAttribute("cy",p[1]);
   if(id==="C3"){el("c-subareas").innerHTML=Array.from({length:3},(_,i)=>'<polygon points="'+[p,project(nodes[(i+1)%3]),project(nodes[(i+2)%3])].map(n=>n.join(",")).join(" ")+'" fill="'+["#4f90db","#38a66b","#ecaa42"][i]+'" fill-opacity=".47" stroke="white" stroke-width="1"/>').join("")}
   el("c-result").innerHTML="<p>Physical point (x, y) = ("+xy(coords).map(fmt).join(", ")+")</p>"+cMatrix([labels,v.map(fmt)])+"<p><strong>"+labels[selected]+" = "+fmt(v[selected])+"</strong>"+(tri?"; sum of functions = "+fmt(v.reduce((a,b)=>a+b,0)):"")+"</p>"+(id==="C3"?cMatrix([["A₁","A₂","A₃","A"],[...coords.map(n=>fmt(3*n)),3]]):lst?"<p>x = 2L₂+L₃; y = 2L₃; det J = 4 (constant).</p>":"<p>Only the four corner functions are shown; use node buttons to check the Kronecker delta condition.</p>");
  }
@@ -502,6 +565,7 @@ function formatNumber(value){
 function activity(){
  const panel=el('fea-activity');
  const render=practiceActivities[key];
+ c4Dispose(panel);
  panel.hidden=!render;
  panel.replaceChildren();
  if(render)render(panel);
@@ -1109,12 +1173,14 @@ function work(){
  const shown=revealedSteps.has(index);
  const q=bank[key], step=(item,j,show)=>'<section class="step"><h3>'+(j+1)+'. '+item[0]+'</h3>'+(show?(item[1].startsWith('<p>')?item[1]:'<p>'+item[1]+'</p>')+stepGuides[key][j]+'<div class="formula">'+item[2]+'</div>':'<p class="muted">Try this step first, then reveal it.</p>')+'</section>';
  el('counter').textContent=all?'All '+q.steps.length+' steps':'Step '+(index+1)+' of '+q.steps.length;el('progress').max=q.steps.length;el('progress').value=all?q.steps.length:index+1;
+ c4Dispose(el('step'));
  el('step').innerHTML=q.steps.map((item,j)=>{
   if(all)return step(item,j,true);
   if(j===index)return step(item,j,shown);
   return j<index&&revealedSteps.has(j)?(key.startsWith('C')?'<details class="completed-step"><summary>Review step '+(j+1)+' · '+item[0]+'</summary>'+step(item,j,true)+'</details>':step(item,j,true)):'';
  }).join('')+((all||(shown&&index===q.steps.length-1))?'<div class="answer">'+q.answer+'</div>':'');
  el('step').querySelectorAll('.formula,.answer').forEach(separateEquations);
+ if(key==='C4')el('step').querySelectorAll('[data-c4-surface]').forEach(host=>c4Mount(host));
  el('prev').disabled=all||index===0;el('next').disabled=all||index===q.steps.length-1;el('reveal').disabled=all;el('reveal').textContent=shown?'Hide calculation':'Reveal calculation';el('all').textContent=all?'One step at a time':'Show all steps';
 }
 function select(id){if(!ids.includes(id))return;key=id;index=0;revealedSteps.clear();all=false;const url=new URL(location.href);url.searchParams.set('q',key);history.replaceState(null,'',url);question();el('qtitle').focus({preventScroll:true});el('qtitle').scrollIntoView({block:'nearest'});}
