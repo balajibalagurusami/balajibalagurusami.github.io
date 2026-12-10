@@ -37,6 +37,8 @@ article{background:var(--paper);border:1px solid var(--line);border-radius:12px;
 .shape-surface-base{fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:4 3}
 .shape-surface-grid{fill:none;stroke:#142032;stroke-opacity:.3;stroke-width:.5}
 .shape-surface-hint{font-size:.85rem;color:var(--ink)}
+
+.shape-orbit{touch-action:none;cursor:grab}.shape-orbit:active{cursor:grabbing}.shape-view-pair .shape-orbit{aspect-ratio:330 / 310}
 </style></head><body><main>
 <header><div class="top"><small class="eyebrow">BITS PILANI WILP · FINITE ELEMENT ANALYSIS · EC3</small><button type="button" id="theme" aria-pressed="false">Dark mode</button></div><h1>Finite Element Analysis · Practice Q&amp;A</h1><p class="muted">Two sets. Ten questions. Try each one before revealing the calculation.</p><div class="linkbar"><a href="/finite-element-analysis/revision.html">FEA revision bank</a><a href="../../ass/ec3/practiceqna.html">ASS practice</a><a href="../../dos/ec3/practiceqna.html">DOS practice</a></div></header>
 <details class="ec3-rr" id="ready-reckoner"><summary>Ready reckoner · question types and steps</summary>
@@ -231,19 +233,23 @@ function drawShapeContours(outline, sample, colors){
 }
 
 
-function renderShapeSurface(triangle,evaluate,locate,colors,showGrid){
+function renderShapeSurface(triangle,evaluate,locate,colors,showGrid,azimuth,elevation){
  const resolution=18;
+ const cosAz=Math.cos(azimuth), sinAz=Math.sin(azimuth);
+ const cosEl=Math.cos(elevation), sinEl=Math.sin(elevation);
  const project=(x,y,value)=>{
   const [px,py]=locate(x,y);
-  const u=(px-45)/330, v=(170-py)/125;
-  return [165+133*(u-v),154+42*(u+v)-108*value];
+  const u=(px-45)/330-0.5, v=(170-py)/125-0.5;
+  const horizontal=188*(u*cosAz-v*sinAz), forward=188*(u*sinAz+v*cosAz);
+  const height=114*value;
+  return [165+horizontal,190+forward*sinEl-height*cosEl,forward*cosEl+height*sinEl];
  };
  const limit=triangle?1:3, length=triangle?1:2;
  const vertex=(i,j)=>{
   const x=limit*i/resolution,y=length*j/resolution;
   const value=evaluate(x,y);
-  const [sx,sy]=project(x,y,value);
-  return {sx,sy,value,depth:project(x,y,0)[1]};
+  const [sx,sy,depth]=project(x,y,value);
+  return {sx,sy,value,depth};
  };
  const grid=Array.from({length:resolution+1},(_,i)=>
   Array.from({length:(triangle?resolution-i:resolution)+1},(_,j)=>vertex(i,j)));
@@ -294,8 +300,8 @@ function shapeActivity(panel){
   (triangle?'<label>L₃ <input id="activity-l3" type="range" min="0" max="1" step="0.01" value="0.25"></label>':'')+'</div>'+
   '<div class="activity-controls" id="activity-nodes">'+nodes.map((_,i)=>'<button type="button" data-node="'+i+'">Node '+(i+1)+'</button>').join('')+'</div>'+
   '<div class="shape-view-pair"><figure><figcaption>Flat contour</figcaption><div class="figure activity-drag-map" id="activity-shape-map"></div></figure>'+
-  '<figure><figcaption>3D shape-function surface</figcaption><div class="figure"><svg viewBox="0 0 330 260" role="img" aria-label="Three-dimensional shape-function surface above a dashed zero plane"><g id="activity-surface"></g><circle id="activity-surface-point" class="shape-evaluation-point" r="5"/></svg></div></figure></div>'+
-  '<p class="shape-surface-hint">Height shows the shape-function value. The dashed outline marks the element at zero height.</p><ul id="activity-contour-legend" class="shape-contour-legend" aria-label="Shape-function value bands"></ul><div id="activity-result" aria-live="polite"></div>';
+  '<figure><figcaption>3D shape-function surface</figcaption><div class="figure"><svg id="activity-orbit" class="shape-orbit" viewBox="0 0 330 310" tabindex="0" role="img" aria-label="Three-dimensional shape-function surface. Drag or use the arrow keys to orbit." aria-describedby="activity-orbit-hint"><g id="activity-surface"></g><circle id="activity-surface-point" class="shape-evaluation-point" r="5"/></svg></div><div class="activity-controls"><button id="activity-orbit-reset" type="button">Reset 3D view</button></div></figure></div>'+
+  '<p id="activity-orbit-hint" class="shape-surface-hint">Drag the 3D surface or use the arrow keys to orbit. Height shows the shape-function value. The dashed outline marks zero height.</p><ul id="activity-contour-legend" class="shape-contour-legend" aria-label="Shape-function value bands"></ul><div id="activity-result" aria-live="polite"></div>';
  const xInput=el('activity-x'), yInput=el('activity-y'), shape=el('activity-shape');
  const l3Input=triangle?el('activity-l3'):null;
  let l1Share=0.5;
@@ -357,11 +363,51 @@ function shapeActivity(panel){
    n5,n6,n7,n8
   ][selected];
  }
- const surfacePoint=el('activity-surface-point');
- let projectSurface;
+ const surfacePoint=el('activity-surface-point'), orbit=el('activity-orbit');
+ const initialAzimuth=Math.PI/4, initialElevation=Math.asin(42/133);
+ let azimuth=initialAzimuth,elevation=initialElevation,projectSurface;
+ let orbitDrag=null,orbitFrame=null;
+ function queueOrbitRedraw(){
+  if(orbitFrame!==null)return;
+  orbitFrame=requestAnimationFrame(()=>{
+   orbitFrame=null;
+   if(!orbit.isConnected)return;
+   redrawSurface();
+   update();
+  });
+ }
+ function rotateSurface(deltaAzimuth,deltaElevation){
+  azimuth+=deltaAzimuth;
+  elevation=Math.max(Math.PI/18,Math.min(4*Math.PI/9,elevation+deltaElevation));
+  queueOrbitRedraw();
+ }
+ orbit.onpointerdown=event=>{
+  if(orbitDrag||event.button!==0)return;
+  orbitDrag={id:event.pointerId,x:event.clientX,y:event.clientY};
+  orbit.setPointerCapture(event.pointerId);
+ };
+ orbit.onpointermove=event=>{
+  if(orbitDrag?.id!==event.pointerId)return;
+  rotateSurface((event.clientX-orbitDrag.x)*0.015,(event.clientY-orbitDrag.y)*0.012);
+  orbitDrag={id:event.pointerId,x:event.clientX,y:event.clientY};
+ };
+ orbit.onpointerup=orbit.onpointercancel=orbit.onlostpointercapture=event=>{
+  if(orbitDrag?.id===event.pointerId)orbitDrag=null;
+ };
+ orbit.onkeydown=event=>{
+  const shift={ArrowLeft:[-0.16,0],ArrowRight:[0.16,0],ArrowUp:[0,0.12],ArrowDown:[0,-0.12]}[event.key];
+  if(!shift)return;
+  event.preventDefault();
+  rotateSurface(...shift);
+ };
+ el('activity-orbit-reset').onclick=()=>{
+  azimuth=initialAzimuth;
+  elevation=initialElevation;
+  queueOrbitRedraw();
+ };
  function redrawSurface(){
   const {colors}=contourStyles[contourStyle],selected=Number(shape.value);
-  const surface=renderShapeSurface(triangle,(x,y)=>evaluate(x,y,selected),locate,colors,showShapeGrid);
+  const surface=renderShapeSurface(triangle,(x,y)=>evaluate(x,y,selected),locate,colors,showShapeGrid,azimuth,elevation);
   el('activity-surface').innerHTML=surface.image;
   projectSurface=surface.project;
  }
