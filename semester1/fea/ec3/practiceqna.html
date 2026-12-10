@@ -57,8 +57,15 @@ article{background:var(--paper);border:1px solid var(--line);border-radius:12px;
 .shape-minimum-leader{fill:none;stroke:#c00079;stroke-width:1.5;pointer-events:none}.shape-minimum-label{fill:var(--ink);stroke:var(--paper);stroke-width:2.5;stroke-linejoin:round;paint-order:stroke;font-size:14px;font-weight:700;pointer-events:none}
 
 .shape-minimum-trace{fill:none;stroke:#c00079;stroke-width:2.8;stroke-linecap:round;stroke-dasharray:.1 5;pointer-events:none}.shape-minimum-trace-halo{stroke:#fff;stroke-width:4.3}
+.question-reckoner .ec3-rr-item{background:transparent;border:0;margin:0;padding:.25rem 0}.formula br,.answer br{line-height:1.85}.c-extreme-note{font-size:.88rem;color:var(--muted)}.teaching-figure{margin:.65rem 0}.teaching-figure figcaption{font-size:.86rem;color:var(--muted);padding:.4rem .6rem}.teaching-why{padding:.5rem .7rem;border-left:3px solid var(--accent);margin:.55rem 0;color:var(--ink)}
 </style></head><body><main>
 <header><div class="top"><small class="eyebrow">BITS PILANI WILP · FINITE ELEMENT ANALYSIS · EC3</small><button type="button" id="theme" aria-pressed="false">Dark mode</button></div><h1>Finite Element Analysis · Practice Q&amp;A</h1><p class="muted">Three sets, including Assignment 2 (C1–C5). Try each one before revealing the calculation.</p><div class="linkbar"><a href="/finite-element-analysis/revision.html">FEA revision bank</a><a href="../../ass/ec3/practiceqna.html">ASS practice</a><a href="../../dos/ec3/practiceqna.html">DOS practice</a></div></header>
+
+<nav id="nav" class="nav" aria-label="Practice questions"></nav>
+<article aria-labelledby="qtitle"><small id="qmeta"></small><h2 id="qtitle" tabindex="-1"></h2><figure class="question-paper"><img id="paper-image" alt=""><figcaption><a id="paper-open" download>Download question image</a></figcaption></figure><section class="ec3-rr question-reckoner"><h3>Ready reckoner</h3><div id="question-reckoner"></div></section><section id="fea-activity" class="fea-activity" hidden></section><p id="note" class="note" hidden></p></article>
+<article aria-labelledby="steps-title"><h2 id="steps-title">Worked solution</h2><small id="counter"></small><progress id="progress" value="1" max="1" aria-label="Solution step"></progress><div id="step" aria-live="polite"></div>
+<div class="controls"><button type="button" id="prev">← Previous step</button><button type="button" id="reveal" class="primary">Reveal calculation</button><button type="button" id="next">Next step →</button><button type="button" id="all">Show all steps</button></div>
+<div class="controls"><button type="button" id="prev-q">← Previous question</button><button type="button" id="next-q">Next question →</button></div></article>
 <details class="ec3-rr" id="ready-reckoner"><summary>Ready reckoner · question types and steps</summary>
 <section class="ec3-rr-group" aria-labelledby="fea-type-1">
 <h3 id="fea-type-1">Type 1 · Structural stiffness analysis</h3>
@@ -85,13 +92,8 @@ article{background:var(--paper);border:1px solid var(--line);border-radius:12px;
 <article class="ec3-rr-item" data-reckoner-questions="A5.1"><h4>Practice variant · Rectangular shape functions</h4><p><strong>Given</strong> A 4 × 3 rectangle with eight numbered nodes.</p><p><strong>Asked</strong> Form N₁, N₃ and N₅ in x and y. Evaluate N₁ at (1, 0.75).</p><p>Try the problem first, then reveal the calculation one step at a time.</p><p><a href="?q=A5.1">A5.1 practice problem</a></p></article>
 <article class="ec3-rr-item" data-reckoner-questions="B5"><h4>Six-node triangle shape functions</h4><p><strong>Given</strong> The node layout and the edge to which each midside node belongs.</p><p><strong>Asked</strong> Selected functions in area coordinates.</p><strong>Steps</strong><ol><li>Use Lᵢ(2Lᵢ − 1) for corner i.</li><li>For the midside node on edge i–j, use 4LᵢLⱼ. Node 6 here lies on edge 2–3.</li><li>Check that each function is one at its own node and zero at the others.</li></ol><p><a href="?q=B5">B5 worked solution</a></p></article>
 </section>
-<section class="ec3-rr-group" aria-labelledby="fea-set-c"><h3 id="fea-set-c">Set C · Assignment 2</h3><article class="ec3-rr-item" data-reckoner-questions="C1"><h4>L-frame displacements</h4><p>Retain free DOFs; transform and assemble; solve Kd = F.</p><p><a href="?q=C1">C1 worked solution</a></p></article><article class="ec3-rr-item" data-reckoner-questions="C2"><h4>Irregular eight-node rectangle</h4><p>Find opposite edges and remaining-node diagonal; multiply and normalise at the target.</p><p><a href="?q=C2">C2 worked solution</a></p></article><article class="ec3-rr-item" data-reckoner-questions="C3"><h4>CST area coordinates</h4><p>Find total and three subtriangle areas; divide each by total; check their sum.</p><p><a href="?q=C3">C3 worked solution</a></p></article><article class="ec3-rr-item" data-reckoner-questions="C4"><h4>LST and Jacobian</h4><p>Derive six functions from nodal coordinates; interpolate x and y; differentiate and take det J.</p><p><a href="?q=C4">C4 worked solution</a></p></article><article class="ec3-rr-item" data-reckoner-questions="C5"><h4>Q4 Gauss quadrature</h4><p>Map coordinates; form J and its inverse; transform derivatives; evaluate four Gauss points.</p><p><a href="?q=C5">C5 worked solution</a></p></article></section>
+<section class="ec3-rr-group" aria-labelledby="fea-set-c"><h3 id="fea-set-c">Set C · Assignment 2</h3><article class="ec3-rr-item" data-reckoner-questions="C1"><h4>L-frame displacements</h4><p><strong>Given</strong> Fixed nodes 1 and 3; column 1.5 m, 12 kN/m; beam 1 m, 24 kN/m downward; 5 kNm anticlockwise at node 2; E, A and I symbolic.</p><p><strong>Asked</strong> Horizontal displacement u₂, vertical displacement v₂ and rotation θ₂.</p><strong>Steps</strong><ol><li>Identify free DOFs and form local stiffness matrices.</li><li>Transform column; retain each free-end block.</li><li>Assemble K and the consistent load vector F.</li><li>Solve Kd = F; verify equilibrium.</li></ol><p><a href="?q=C1">C1 worked solution</a></p></article><article class="ec3-rr-item" data-reckoner-questions="C2"><h4>Irregular eight-node rectangle</h4><p><strong>Given</strong> 2 × 2 rectangle; node 5 at (0.5,0); all remaining nodes shown above.</p><p><strong>Asked</strong> Derive corner functions N₁, N₂, N₃ and N₄.</p><strong>Steps</strong><ol><li>Identify two opposite edges for the target corner.</li><li>Join the remaining two nodes to get a third zero line.</li><li>Multiply the three line equations and evaluate at the target node.</li><li>Normalize and verify at every node.</li></ol><p><a href="?q=C2">C2 worked solution</a></p></article><article class="ec3-rr-item" data-reckoner-questions="C3"><h4>CST area coordinates</h4><p><strong>Given</strong> Nodes (0,0), (2,0), (1,3); P = (1,2).</p><p><strong>Asked</strong> Evaluate N₁, N₂ and N₃ at P.</p><strong>Steps</strong><ol><li>Calculate total area A.</li><li>Find the three subtriangle areas opposite nodes 1, 2 and 3.</li><li>Divide each subarea by A.</li><li>Verify N₁ + N₂ + N₃ = 1.</li></ol><p><a href="?q=C3">C3 worked solution</a></p></article><article class="ec3-rr-item" data-reckoner-questions="C4"><h4>LST and Jacobian</h4><p><strong>Given</strong> Corners (0,0), (2,0), (1,2); midside nodes (1,0), (1.5,1), (0.5,1).</p><p><strong>Asked</strong> Derive six LST shape functions, J and det J.</p><strong>Steps</strong><ol><li>Write area coordinates at each node.</li><li>Derive corner and midside shape functions from the nodal conditions.</li><li>Interpolate x and y using the six shape functions.</li><li>Substitute L₁ = 1 − L₂ − L₃ and simplify.</li><li>Differentiate x and y; form J and calculate det J.</li></ol><p><a href="?q=C4">C4 worked solution</a></p></article><article class="ec3-rr-item" data-reckoner-questions="C5"><h4>Q4 Gauss quadrature</h4><p><strong>Given</strong> Physical nodes (0,0), (1,1), (1.5,2), (0.5,1); natural coordinates ξ, η from −1 to 1.</p><p><strong>Asked</strong> Evaluate k = ∬ (∂ψ₁/∂x)(∂ψ₄/∂x) dx dy.</p><strong>Steps</strong><ol><li>Write bilinear shape functions and interpolate x and y.</li><li>Calculate J, det J and J⁻¹.</li><li>Transform derivatives of ψ₁ and ψ₄ to global x.</li><li>Form F including det J.</li><li>Evaluate and sum the four Gauss-point contributions.</li></ol><p><a href="?q=C5">C5 worked solution</a></p></article></section>
 </details>
-<nav id="nav" class="nav" aria-label="Practice questions"></nav>
-<article aria-labelledby="qtitle"><small id="qmeta"></small><h2 id="qtitle" tabindex="-1"></h2><figure class="question-paper"><img id="paper-image" alt=""><figcaption><a id="paper-open" download>Download question image</a></figcaption></figure><details class="ec3-rr question-reckoner" open><summary>Ready reckoner for this question</summary><div id="question-reckoner"></div></details><section id="fea-activity" class="fea-activity" hidden></section><p id="note" class="note" hidden></p></article>
-<article aria-labelledby="steps-title"><h2 id="steps-title">Worked solution</h2><small id="counter"></small><progress id="progress" value="1" max="1" aria-label="Solution step"></progress><div id="step" aria-live="polite"></div>
-<div class="controls"><button type="button" id="prev">← Previous step</button><button type="button" id="reveal" class="primary">Reveal calculation</button><button type="button" id="next">Next step →</button><button type="button" id="all">Show all steps</button></div>
-<div class="controls"><button type="button" id="prev-q">← Previous question</button><button type="button" id="next-q">Next question →</button></div></article>
 <footer>Unofficial revision practice. The supplied problems are restated with clean figures; reconstructed inputs are labelled. Original photos and candidate details are not included.</footer>
 <noscript><p>Enable JavaScript to view the practice questions and worked solutions.</p></noscript>
 </main><script>
@@ -163,6 +165,7 @@ const cData={
  cStep("Add contributions and verify","Multiply every contribution by its weight and add. The opposite radical terms cancel. The exact integral is also obtained by symmetry: the mixed and linear terms integrate to zero.","k = 0+0.122008+0−0.455342 = −1/3<br>"+cMath('<mi>k</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>2</mn></munderover><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mn>2</mn></munderover><mtext>wᵢwⱼF(ξᵢ,ηⱼ) = −⅓</mtext>'))
  ],answer:"<b>k = −1/3 ≈ −0.333333.</b> det J = 1/8; ∂ψ₁/∂x = η−ξ; ∂ψ₄/∂x = ξ−η−2."}
 };
+for(const [id,answer] of Object.entries({"C1":"<b>θ₂ = (0.75 + 9c/a + 12d/b)/(e − c²/a − d²/b)<br>u₂ = (−9 − cθ₂)/a<br>v₂ = (−12 − dθ₂)/b.</b>","C2":"<b>N₁ = (2−x)(2−y)(1−2x−y)/4<br>N₂ = x(y−2)(2x−3y−1)/(−12)<br>N₃ = xy(x+y−3)/4<br>N₄ = (x−2)y(y−x−1)/(−4).</b>","C3":"<b>N₁ = 1/6 ≈ 0.1667<br>N₂ = 1/6 ≈ 0.1667<br>N₃ = 2/3 ≈ 0.6667.</b>","C4":"<b>N₁ = L₁(2L₁−1)<br>N₂ = L₂(2L₂−1)<br>N₃ = L₃(2L₃−1)<br>N₄ = 4L₁L₂<br>N₅ = 4L₂L₃<br>N₆ = 4L₁L₃<br>x = 2L₂+L₃<br>y = 2L₃<br>det J = 4.</b>","C5":"<b>k = −1/3 ≈ −0.333333.</b><br>det J = 1/8<br>∂ψ₁/∂x = η−ξ<br>∂ψ₄/∂x = ξ−η−2."}))cData[id].answer=answer+(id==="C4"?cMatrix([[2,1],[0,2]]):"");
 function cFrameDiagram(q=12,w=24,m=5,dir=-1){
  const arrows=Array.from({length:7},(_,i)=>{const y=65+i*17;return '<path d="M'+(dir<0?145:70)+' '+y+'H'+(dir<0?112:105)+'" stroke="#08777e" marker-end="url(#carr)"/>'}).join('');
  const beamArrows=Array.from({length:7},(_,i)=>'<path d="M'+(133+i*20)+' 20V48" stroke="#08777e" marker-end="url(#carr)"/>').join('');
@@ -195,7 +198,7 @@ function assignmentActivity(panel){
  cShapeActivity(panel,key);
 }
 function cFrameActivity(panel){
- panel.innerHTML='<h3>Explore the reduced stiffness system</h3><p>Change section stiffness and loading. The values are illustrative; the original question keeps EA and EI symbolic.</p><div class="activity-controls" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))">'+[["EA","EA (kN)",200000],["EI","EI (kN·m²)",2000],["q","Column UDL (kN/m)",12],["w","Beam UDL (kN/m)",24],["m","Joint moment (kNm)",5]].map(([id,l,v])=>'<label style="display:grid">'+l+'<input id="c-'+id+'" type="number" '+(id==="m"?"":"min=\"0\"")+' value="'+v+'" step="any" style="width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:.35rem"></label>').join("")+'</div><div class="activity-controls"><label>Column load <select id="c-dir"><option value="-1">Left (handwritten)</option><option value="1">Right</option></select></label><button id="c-reset" type="button">Reset</button></div><div class="figure" id="c-frame"></div><div id="c-result" aria-live="polite"></div>';
+ panel.innerHTML='<h3>Explore the reduced stiffness system</h3><p>Change section stiffness and loading. The values are illustrative; the original question keeps EA and EI symbolic.</p><div class="activity-controls" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))">'+[["EA","EA (kN)",200000],["EI","EI (kN·m²)",2000],["q","Column UDL (kN/m)",12],["w","Beam UDL (kN/m)",24],["m","Joint moment (kNm)",5]].map(([id,l,v])=>'<label style="display:grid">'+l+'<input id="c-'+id+'" type="number" '+(id==="m"?"":"min=\"0\"")+' value="'+v+'" step="any" style="width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:.35rem"></label>').join("")+'</div><div class="activity-controls"><label>Column load <select id="c-dir"><option value="-1">Left (handwritten)</option><option value="1">Right</option></select></label><button id="c-reset" type="button">Reset to problem value</button></div><div class="figure" id="c-frame"></div><div id="c-result" aria-live="polite"></div>';
  const f=n=>Number(n.toPrecision(6)).toString();
  function update(){
  const [EA,EI,q,w,m]=["EA","EI","q","w","m"].map(x=>Number(el("c-"+x).value)),dir=Number(el("c-dir").value);
@@ -206,17 +209,32 @@ function cFrameActivity(panel){
  }
  panel.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",update));el("c-reset").onclick=()=>{["EA","EI","q","w","m"].forEach((x,i)=>el("c-"+x).value=[200000,2000,12,24,5][i]);el("c-dir").value=-1;update()};update();
 }
+
+function cExtrema(id,i,which){
+ if(id==="C2"){
+  const minima=[[7/6,1/3],[7/6,11/9],[1,1],[1,1]];
+  return {point:which==="min"?minima[i]:cNodes.C2[i],nodes:which==="max"?[i]:[],edges:[]};
+ }
+ const lst=id==="C4",nodes=cNodes[id],unit=j=>Array.from({length:3},(_,k)=>k===j?1:0),mid=(j,k)=>unit(j).map((n,z)=>(n+unit(k)[z])/2),pairs=[[0,1],[1,2],[0,2]];
+ if(which==="max")return {point:i<3?unit(i):mid(...pairs[i-3]),nodes:[i],edges:[]};
+ if(!lst){const edge=[0,1,2].filter(j=>j!==i);return {point:mid(...edge),nodes:edge,edges:[edge]}}
+ if(i<3){const point=[.375,.375,.375];point[i]=.25;return {point,nodes:[],edges:[],level:i}}
+ const pair=pairs[i-3],edges=pair.map(j=>[0,1,2].filter(k=>k!==j));
+ const tied=nodes.map((n,j)=>{const c=n[1]/2,b=(n[0]-c)/2,L=[1-b-c,b,c];return Math.abs(L[pair[0]]*L[pair[1]])<1e-10?j:-1}).filter(j=>j>=0);
+ return {point:unit([0,1,2].find(j=>!pair.includes(j))),nodes:tied,edges};
+}
+
 function cShapeActivity(panel,id){
  const tri=id!=="C2",lst=id==="C4",nodes=cNodes[id],count=tri?3:4,H=id==="C3"?3:2;
  const labels=tri?(lst?["N₁","N₂","N₃","N₄","N₅","N₆"]:["N₁","N₂","N₃"]):["N₁","N₂","N₃","N₄"];
- let coords=tri?(lst?[.33,.33,.34]:[1/6,1/6,2/3]):[1,1],selected=0;
+ const initial=tri?(lst?[1/3,1/3,1/3]:[1/6,1/6,2/3]):[1,1];let coords=initial.slice(),selected=0,extreme=null;
  const xy=c=>tri?[2*c[1]+c[2],H*c[2]]:c;
  const shape=c=>{if(!tri){const [x,y]=c;return [(2-x)*(2-y)*(1-2*x-y)/4,x*(y-2)*(2*x-3*y-1)/-12,x*y*(x+y-3)/4,(x-2)*y*(y-x-1)/-4]}
  const [a,b,d]=c;return lst?[a*(2*a-1),b*(2*b-1),d*(2*d-1),4*a*b,4*b*d,4*a*d]:[a,b,d]};
  const fromXY=(x,y)=>{if(!tri)return [Math.max(0,Math.min(2,x)),Math.max(0,Math.min(2,y))];const c=Math.max(0,Math.min(1,y/H)),b=Math.max(0,Math.min(1-c,(x-c)/2));return [1-b-c,b,c]};
  const sx=Math.min(110,166/H),sy=sx,project=([x,y])=>[65+sx*x,195-sy*y];
  const svgPoints=nodes.slice(0,count).map(n=>project(n).join(",")).join(" ");
- panel.innerHTML='<h3>'+(!tri?"Explore the zero lines and shape functions":lst?"Explore LST shape functions and area coordinates":"Explore subtriangle areas")+'</h3><p>Drag the point, move a slider, or select a node. Values and coordinates update together.</p><div class="activity-controls"><label>Function <select id="c-shape">'+labels.map((l,i)=>'<option value="'+i+'">'+l+'</option>').join("")+'</select></label><button id="c-center" type="button">Centre / original P</button></div><div class="shape-coordinate-controls">'+(tri?["L₁","L₂","L₃"]:["x","y"]).map((l,i)=>'<label>'+l+' <input id="c-slider'+i+'" type="range" min="0" max="'+(tri?1:2)+'" step="any"><span id="c-val'+i+'"></span></label>').join("")+'</div><div class="figure"><svg id="c-map" class="activity-drag-map" viewBox="0 0 350 225" style="max-height:330px" aria-label="Draggable evaluation point"><defs><clipPath id="c-clip"><polygon points="'+svgPoints+'"/></clipPath></defs><g id="c-contours" clip-path="url(#c-clip)"></g><g id="c-subareas"></g><polygon points="'+svgPoints+'" fill="none" stroke="currentColor" stroke-width="2"/><g id="c-lines" clip-path="url(#c-clip)"></g>'+nodes.map((n,i)=>{const [x,y]=project(n);return '<circle cx="'+x+'" cy="'+y+'" r="4" fill="var(--accent)"/><text x="'+(x+7)+'" y="'+(y-7)+'">'+(i+1)+'</text>'}).join("")+'<circle id="c-marker" r="5.5" fill="#e34b43" stroke="white" stroke-width="1.5"/></svg></div><div id="c-legend" class="muted"></div><div class="activity-controls" id="c-nodes">'+nodes.map((_,i)=>'<button type="button" data-node="'+i+'">Node '+(i+1)+'</button>').join("")+'</div><div id="c-result" aria-live="polite"></div>';
+ panel.innerHTML='<h3>'+(!tri?"Explore the zero lines and shape functions":lst?"Explore LST shape functions and area coordinates":"Explore subtriangle areas")+'</h3><p>Drag the point, move a slider, or select a node. Values and coordinates update together.</p><div class="activity-controls"><label>Function <select id="c-shape">'+labels.map((l,i)=>'<option value="'+i+'">'+l+'</option>').join("")+'</select></label><button id="c-minimum" type="button">Go to minimum</button><button id="c-maximum" type="button">Go to maximum</button><button id="c-center" type="button">Reset to problem value</button></div><div class="shape-coordinate-controls">'+(tri?["L₁","L₂","L₃"]:["x","y"]).map((l,i)=>'<label>'+l+' <input id="c-slider'+i+'" type="range" min="0" max="'+(tri?1:2)+'" step="any"><span id="c-val'+i+'"></span></label>').join("")+'</div><div class="figure"><svg id="c-map" class="activity-drag-map" viewBox="0 0 350 225" style="max-height:330px" aria-label="Draggable evaluation point"><defs><clipPath id="c-clip"><polygon points="'+svgPoints+'"/></clipPath></defs><g id="c-contours" clip-path="url(#c-clip)"></g><g id="c-subareas"></g><polygon points="'+svgPoints+'" fill="none" stroke="currentColor" stroke-width="2"/><g id="c-lines" clip-path="url(#c-clip)"></g><g id="c-extreme-trace"></g>'+nodes.map((n,i)=>{const [x,y]=project(n);return '<circle cx="'+x+'" cy="'+y+'" r="4" fill="var(--accent)"/><text x="'+(x+7)+'" y="'+(y-7)+'">'+(i+1)+'</text>'}).join("")+'<circle id="c-marker" r="5.5" fill="#e34b43" stroke="white" stroke-width="1.5"/><g id="c-extreme-rings"></g></svg></div><p id="c-extreme-note" class="c-extreme-note" aria-live="polite"></p><div id="c-legend" class="muted"></div><div class="activity-controls" id="c-nodes">'+nodes.map((_,i)=>'<button type="button" data-node="'+i+'">Node '+(i+1)+'</button>').join("")+'</div><div id="c-result" aria-live="polite"></div>';
  const fmt=v=>Math.abs(v)<1e-10?"0":Number(v.toFixed(5)).toString();
  function color(v,min,max){const t=(v-min)/(max-min||1);return "hsl("+Math.round(240-240*Math.max(0,Math.min(1,t)))+" 67% 55%)"}
  function redraw(){
@@ -233,36 +251,44 @@ function cShapeActivity(panel,id){
  }
  function update(){
   coords.forEach((v,i)=>{el("c-slider"+i).value=v;el("c-val"+i).textContent=fmt(v)});
+  const rings=el("c-extreme-rings"),trace=el("c-extreme-trace"),note=el("c-extreme-note");
+  rings.innerHTML=extreme?extreme.nodes.map(i=>{const [x,y]=project(nodes[i]);return '<circle class="shape-minimum-ring" cx="'+x+'" cy="'+y+'" r="8"/>'}).join(""):"";
+  let traces=extreme?extreme.edges.map(edge=>edge.map(i=>project(nodes[i]))):[];
+  if(extreme&&extreme.level!==undefined){const i=extreme.level;traces.push([0,1,2].filter(j=>j!==i).map(j=>project(nodes[i].map((v,k)=>.25*v+.75*nodes[j][k]))))}
+  trace.innerHTML=traces.map(([a,b])=>'<path class="shape-minimum-trace-halo shape-minimum-trace" d="M'+a.join(" ")+'L'+b.join(" ")+'"/><path class="shape-minimum-trace" d="M'+a.join(" ")+'L'+b.join(" ")+'"/>').join("");
+  note.textContent=extreme?(extreme.kind==="min"?"Minimum":"Maximum")+" "+labels[selected]+" = "+fmt(shape(coords)[selected])+(extreme.nodes.length>1?". Multiple nodes share this value: "+extreme.nodes.map(i=>i+1).join(", ")+".":extreme.nodes.length===1?". Node "+(extreme.nodes[0]+1)+".":".")+(traces.length?" Highlighted lines show all continuous locations attaining this value.":""):"";
   const p=project(xy(coords)),v=shape(coords);el("c-marker").setAttribute("cx",p[0]);el("c-marker").setAttribute("cy",p[1]);
   if(id==="C3"){el("c-subareas").innerHTML=Array.from({length:3},(_,i)=>'<polygon points="'+[p,project(nodes[(i+1)%3]),project(nodes[(i+2)%3])].map(n=>n.join(",")).join(" ")+'" fill="'+["#4f90db","#38a66b","#ecaa42"][i]+'" fill-opacity=".47" stroke="white" stroke-width="1"/>').join("")}
   el("c-result").innerHTML="<p>Physical point (x, y) = ("+xy(coords).map(fmt).join(", ")+")</p>"+cMatrix([labels,v.map(fmt)])+"<p><strong>"+labels[selected]+" = "+fmt(v[selected])+"</strong>"+(tri?"; sum of functions = "+fmt(v.reduce((a,b)=>a+b,0)):"")+"</p>"+(id==="C3"?cMatrix([["A₁","A₂","A₃","A"],[...coords.map(n=>fmt(3*n)),3]]):lst?"<p>x = 2L₂+L₃; y = 2L₃; det J = 4 (constant).</p>":"<p>Only the four corner functions are shown; use node buttons to check the Kronecker delta condition.</p>");
  }
- coords.forEach((_,i)=>{el("c-slider"+i).oninput=()=>{const n=Number(el("c-slider"+i).value);if(!tri)coords[i]=n;else{const others=[0,1,2].filter(j=>j!==i),sum=coords[others[0]]+coords[others[1]],ratio=sum?coords[others[0]]/sum:.5;coords[i]=n;coords[others[0]]=(1-n)*ratio;coords[others[1]]=1-n-coords[others[0]]}update()}});
- el("c-shape").onchange=()=>{selected=Number(el("c-shape").value);redraw();update()};
- el("c-center").onclick=()=>{coords=tri?(lst?[1/3,1/3,1/3]:[1/6,1/6,2/3]):[1,1];update()};
- el("c-nodes").onclick=e=>{const b=e.target.closest("[data-node]");if(b){coords=fromXY(...nodes[Number(b.dataset.node)]);update()}};
+ coords.forEach((_,i)=>{el("c-slider"+i).oninput=()=>{extreme=null;const n=Number(el("c-slider"+i).value);if(!tri)coords[i]=n;else{const others=[0,1,2].filter(j=>j!==i),sum=coords[others[0]]+coords[others[1]],ratio=sum?coords[others[0]]/sum:.5;coords[i]=n;coords[others[0]]=(1-n)*ratio;coords[others[1]]=1-n-coords[others[0]]}update()}});
+ el("c-shape").onchange=()=>{extreme=null;selected=Number(el("c-shape").value);redraw();update()};
+ function setExtreme(kind){extreme={...cExtrema(id,selected,kind),kind};coords=extreme.point.slice();update()}
+ el("c-minimum").onclick=()=>setExtreme("min");el("c-maximum").onclick=()=>setExtreme("max");
+ el("c-center").onclick=()=>{extreme=null;coords=initial.slice();selected=0;el("c-shape").value=0;redraw();update()};
+ el("c-nodes").onclick=e=>{const b=e.target.closest("[data-node]");if(b){extreme=null;coords=fromXY(...nodes[Number(b.dataset.node)]);update()}};
  const map=el("c-map");let pointer=null;
- function drag(e){const ctm=map.getScreenCTM();if(!ctm)return;const pt=map.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(ctm.inverse());coords=fromXY((p.x-65)/sx,(195-p.y)/sy);update()}
+ function drag(e){const ctm=map.getScreenCTM();if(!ctm)return;const pt=map.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(ctm.inverse());extreme=null;coords=fromXY((p.x-65)/sx,(195-p.y)/sy);update()}
  map.onpointerdown=e=>{if(pointer!==null||e.button!==0)return;pointer=e.pointerId;map.setPointerCapture(pointer);drag(e)};map.onpointermove=e=>{if(e.pointerId===pointer)drag(e)};map.onpointerup=map.onpointercancel=map.onlostpointercapture=e=>{if(e.pointerId===pointer)pointer=null};
  redraw();update();
 }
 function cGaussActivity(panel){
  const a=1/Math.sqrt(3),pts=[[-a,-a],[a,-a],[a,a],[-a,a]],map=([xi,eta])=>[.75+.5*xi+.25*eta,1+.5*xi+.5*eta],f=([xi,eta])=>(eta-xi)*(xi-eta-2)/8;
- let xi=0,eta=0,active=-1;
+ let xi=0,eta=0,active=-1,extreme="";
  const fmt=v=>Math.abs(v)<1e-10?"0":Number(v.toFixed(6)).toString(),ref=([x,y])=>[100+65*x,100-65*y],phys=([x,y])=>[230+85*x,165-65*y];
  const square=[[-1,-1],[1,-1],[1,1],[-1,1]];
- panel.innerHTML='<h3>Explore natural coordinates and Gauss points</h3><p>Drag the red point on the master square or select any Gauss point. Compare its physical location, shape functions, derivatives and weighted integral contribution.</p><div class="shape-coordinate-controls">'+["ξ","η"].map((l,i)=>'<label>'+l+' <input id="cg'+i+'" type="range" min="-1" max="1" step="any" value="0"><span id="cgv'+i+'"></span></label>').join("")+'</div><div class="activity-controls" id="c-gauss-buttons">'+pts.map((_,i)=>'<button type="button" data-point="'+i+'" aria-pressed="false">P'+(i+1)+'</button>').join("")+'<button type="button" data-point="-1">Centre</button></div><div class="figure"><svg id="c-gauss-map" class="activity-drag-map" viewBox="0 0 390 205" aria-label="Master square and mapped physical parallelogram"><text x="100" y="20" text-anchor="middle">Master (ξ, η)</text><text x="295" y="20" text-anchor="middle">Physical (x, y)</text><polygon points="'+square.map(p=>ref(p).join(",")).join(" ")+'" fill="var(--accent)" fill-opacity=".10" stroke="currentColor"/><polygon points="'+square.map(p=>phys(map(p)).join(",")).join(" ")+'" fill="var(--accent)" fill-opacity=".10" stroke="currentColor"/><path d="M35 100H165 M100 35V165" stroke="currentColor" opacity=".35"/>'+pts.map((p,i)=>[ref(p),phys(map(p))].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="var(--accent)"/><text x="'+(x+6)+'" y="'+(y-6)+'" style="font-size:10px">P'+(i+1)+'</text>').join("")).join("")+'<circle id="cg-ref" r="5" fill="#e34b43" stroke="white"/><circle id="cg-phys" r="5" fill="#e34b43" stroke="white"/></svg></div><div id="c-result" aria-live="polite"></div>';
+ panel.innerHTML='<h3>Explore natural coordinates and Gauss points</h3><p>Drag the red point on the master square or select any Gauss point. Compare its physical location, shape functions, derivatives and weighted integral contribution.</p><div class="shape-coordinate-controls">'+["ξ","η"].map((l,i)=>'<label>'+l+' <input id="cg'+i+'" type="range" min="-1" max="1" step="any" value="0"><span id="cgv'+i+'"></span></label>').join("")+'</div><div class="activity-controls" id="c-gauss-buttons">'+pts.map((_,i)=>'<button type="button" data-point="'+i+'" aria-pressed="false">P'+(i+1)+'</button>').join("")+'<button type="button" data-point="-1">Reset to problem value</button><button type="button" data-extreme="min">Go to minimum</button><button type="button" data-extreme="max">Go to maximum</button></div><p class="muted">Minimum and maximum refer to the integrand F over the master square, not the fixed integral.</p><div class="figure"><svg id="c-gauss-map" class="activity-drag-map" viewBox="0 0 390 205" aria-label="Master square and mapped physical parallelogram"><text x="100" y="20" text-anchor="middle">Master (ξ, η)</text><text x="295" y="20" text-anchor="middle">Physical (x, y)</text><polygon points="'+square.map(p=>ref(p).join(",")).join(" ")+'" fill="var(--accent)" fill-opacity=".10" stroke="currentColor"/><polygon points="'+square.map(p=>phys(map(p)).join(",")).join(" ")+'" fill="var(--accent)" fill-opacity=".10" stroke="currentColor"/><path d="M35 100H165 M100 35V165" stroke="currentColor" opacity=".35"/>'+pts.map((p,i)=>[ref(p),phys(map(p))].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="var(--accent)"/><text x="'+(x+6)+'" y="'+(y-6)+'" style="font-size:10px">P'+(i+1)+'</text>').join("")).join("")+'<g id="cg-extreme-trace"></g><circle id="cg-ref" r="5" fill="#e34b43" stroke="white"/><circle id="cg-phys" r="5" fill="#e34b43" stroke="white"/></svg></div><div id="c-result" aria-live="polite"></div>';
  function update(){
   [xi,eta].forEach((v,i)=>{el("cg"+i).value=v;el("cgv"+i).textContent=fmt(v)});
-  const p=[xi,eta],q=map(p);[["cg-ref",ref(p)],["cg-phys",phys(q)]].forEach(([id,[x,y]])=>{el(id).setAttribute("cx",x);el(id).setAttribute("cy",y)});
-  el("c-gauss-buttons").querySelectorAll("[data-point]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.point)===active)));
+  const p=[xi,eta],q=map(p);el("cg-extreme-trace").innerHTML=extreme==="max"?[ref,pt=>phys(map(pt))].map(project=>{const a=project([0,-1]),b=project([1,0]);return '<path class="shape-minimum-trace" d="M'+a.join(" ")+'L'+b.join(" ")+'"/>'}).join(""):"";[["cg-ref",ref(p)],["cg-phys",phys(q)]].forEach(([id,[x,y]])=>{el(id).setAttribute("cx",x);el(id).setAttribute("cy",y)});
+  el("c-gauss-buttons").querySelectorAll("[data-point]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.point)===active&&!extreme)));
   const ns=[(1-xi)*(1-eta)/4,(1+xi)*(1-eta)/4,(1+xi)*(1+eta)/4,(1-xi)*(1+eta)/4];
   el("c-result").innerHTML="<p>Physical (x, y) = ("+q.map(fmt).join(", ")+")</p>"+cMatrix([["ψ₁","ψ₂","ψ₃","ψ₄"],ns.map(fmt)])+"<p>∂ψ₁/∂x = "+fmt(eta-xi)+"; ∂ψ₄/∂x = "+fmt(xi-eta-2)+"; det J = 0.125</p><p><strong>F(ξ,η) = "+fmt(f(p))+"</strong>"+(active>=0?" · Gauss weight = 1":" · evaluation point (not a quadrature contribution unless at a Gauss point)")+"</p>"+cMatrix([["Point","ξ","η","wᵢwⱼ","Contribution"],...pts.map((p,i)=>[(active===i?"▶ ":"")+"P"+(i+1),...p.map(fmt),1,fmt(f(p))]),["Sum","","","",fmt(pts.reduce((s,p)=>s+f(p),0))]]);
  }
- el("cg0").oninput=()=>{xi=Number(el("cg0").value);active=-1;update()};el("cg1").oninput=()=>{eta=Number(el("cg1").value);active=-1;update()};
- el("c-gauss-buttons").onclick=e=>{const b=e.target.closest("[data-point]");if(!b)return;active=Number(b.dataset.point);[xi,eta]=active<0?[0,0]:pts[active];update()};
+ el("cg0").oninput=()=>{extreme="";xi=Number(el("cg0").value);active=-1;update()};el("cg1").oninput=()=>{extreme="";eta=Number(el("cg1").value);active=-1;update()};
+ el("c-gauss-buttons").onclick=e=>{const b=e.target.closest("button");if(!b)return;extreme=b.dataset.extreme||"";if(extreme){active=-1;[xi,eta]=extreme==="min"?[-1,1]:[.5,-.5]}else{active=Number(b.dataset.point);[xi,eta]=active<0?[0,0]:pts[active]}update()};
  const svg=el("c-gauss-map");let pointer=null;
- function drag(e){const ctm=svg.getScreenCTM();if(!ctm)return;const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const v=p.matrixTransform(ctm.inverse());xi=Math.max(-1,Math.min(1,(v.x-100)/65));eta=Math.max(-1,Math.min(1,(100-v.y)/65));active=-1;update()}
+ function drag(e){const ctm=svg.getScreenCTM();if(!ctm)return;const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const v=p.matrixTransform(ctm.inverse());xi=Math.max(-1,Math.min(1,(v.x-100)/65));eta=Math.max(-1,Math.min(1,(100-v.y)/65));active=-1;extreme="";update()}
  svg.onpointerdown=e=>{if(pointer!==null||e.button!==0)return;const ctm=svg.getScreenCTM();if(!ctm)return;const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;if(p.matrixTransform(ctm.inverse()).x>180)return;pointer=e.pointerId;svg.setPointerCapture(pointer);drag(e)};svg.onpointermove=e=>{if(e.pointerId===pointer)drag(e)};svg.onpointerup=svg.onpointercancel=svg.onlostpointercapture=e=>{if(e.pointerId===pointer)pointer=null};update();
 }
 
@@ -502,7 +528,7 @@ function shapeActivity(panel){
   '<label><input id="activity-grid-toggle" type="checkbox"> Show grid</label></div><div class="shape-coordinate-controls"><label>'+(triangle?'L₁':'x')+' <input id="activity-x" type="range" min="0" step="'+(triangle?'0.01':'any')+'" max="'+width+'" value="'+(triangle?0.5:1)+'"><span id="activity-x-value" aria-hidden="true"></span></label>'+
   '<label>'+(triangle?'L₂':'y')+' <input id="activity-y" type="range" min="0" step="'+(triangle?'0.01':'any')+'" max="'+height+'" value="'+(triangle?0.25:0.5)+'"><span id="activity-y-value" aria-hidden="true"></span></label>'+
   (triangle?'<label>L₃ <input id="activity-l3" type="range" min="0" max="1" step="0.01" value="0.25"><span id="activity-l3-value" aria-hidden="true"></span></label>':'')+'</div>'+
-  '<div class="activity-controls"><button id="activity-minimum" type="button">Go to minimum</button><button id="activity-maximum" type="button">Go to maximum</button><span id="activity-minimum-note" aria-live="polite"></span></div>'+
+  '<div class="activity-controls"><button id="activity-minimum" type="button">Go to minimum</button><button id="activity-maximum" type="button">Go to maximum</button><button id="activity-reset-problem" type="button">Reset to problem value</button><span id="activity-minimum-note" aria-live="polite"></span></div>'+
   '<div class="activity-controls" id="activity-nodes">'+nodes.map((_,i)=>'<button type="button" data-node="'+i+'">Node '+(i+1)+'</button>').join('')+'</div>'+
   '<div class="shape-view-pair"><figure><figcaption>Flat contour</figcaption><div class="figure activity-drag-map" id="activity-shape-map"></div></figure>'+
   '<figure><figcaption>3D shape-function surface</figcaption><div class="figure"><svg id="activity-orbit" class="shape-orbit" viewBox="0 -28 330 338" tabindex="0" role="img" aria-label="Three-dimensional shape-function surface. Drag or use the arrow keys to orbit." aria-describedby="activity-orbit-hint"><text id="activity-surface-value" class="shape-view-value" x="320" y="-9" text-anchor="end"></text><g id="activity-surface"></g><g id="activity-surface-nodes"></g><circle id="activity-surface-point" class="shape-evaluation-point" r="5"/><g id="activity-minimum-surface"></g></svg></div><div class="activity-controls"><button id="activity-orbit-toggle" type="button" aria-pressed="true">Auto-rotate</button><button id="activity-orbit-reset" type="button">Reset 3D view</button><button id="activity-match-flat" type="button">Match flat view</button></div></figure></div>'+
@@ -848,6 +874,7 @@ function shapeActivity(panel){
   redrawSurface();
   setPoint(...maxima[Number(shape.value)]);
  };
+ el('activity-reset-problem').onclick=()=>{showMinimumNodes(null);shape.value=0;redrawContours();setPoint(...(triangle?[0.5,0.25]:variant?[1,0.75]:[1,0.5]));};
  el('activity-nodes').onclick=event=>{
   const button=event.target.closest('button[data-node]');
   if(!button)return;
@@ -865,12 +892,26 @@ function question(){
  el('question-reckoner').replaceChildren(...Array.from(entries,entry=>{
   const copy=entry.cloneNode(true);
   copy.lastElementChild.remove();
+  copy.querySelector("h4")?.remove();
   return copy;
  }));
 
  const q=bank[key];const questionNumber=key.slice(1);const typeNumber=Number(questionNumber.split('.')[0]);el('qmeta').textContent=key.startsWith('C')?label(key,questionNumber)+' · Assignment 2 · '+cType[key]:label(key,questionNumber)+' · Type '+typeNumber+' · '+questionTypes[typeNumber-1];el('qtitle').textContent=q.title;const paper=papers[key];const paperUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(paper.svg);el('paper-image').src=paperUrl;el('paper-image').alt=paper.alt;el('paper-open').href=paperUrl;el('paper-open').download='FEA-EC3-'+key+'.svg';el('note').hidden=!q.note;el('note').textContent=q.note;
  el('nav').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.q===key)));
  el('prev-q').disabled=key===ids[0];el('next-q').disabled=key===ids.at(-1);work();
+}
+
+function separateEquations(root){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),pending=[];
+ while(walker.nextNode())pending.push(walker.currentNode);
+ for(const t of pending){
+  if(t.parentElement.closest("math,svg,table,style,script")||!t.nodeValue.includes("="))continue;
+  const parts=t.nodeValue.split(/;\s*|\s*,\s*(?=[A-Za-zΑ-Ωα-ω∂ΣΨ][A-Za-z0-9Α-Ωα-ω₀-₉ᵢⱼₐ-ₜ′'⁻¹∂\/ ]{0,16}\s*=)/u);
+  if(parts.length<2)continue;
+  const fragment=document.createDocumentFragment();
+  parts.forEach((part,i)=>{if(i)fragment.append(document.createElement("br"));fragment.append(document.createTextNode(part.trim()))});
+  t.replaceWith(fragment);
+ }
 }
 function work(){
  const shown=revealedSteps.has(index);
@@ -881,6 +922,7 @@ function work(){
   if(j===index)return step(item,j,shown);
   return j<index&&revealedSteps.has(j)?step(item,j,true):'';
  }).join('')+((all||(shown&&index===q.steps.length-1))?'<div class="answer">'+q.answer+'</div>':'');
+ el('step').querySelectorAll('.formula,.answer').forEach(separateEquations);
  el('prev').disabled=all||index===0;el('next').disabled=all||index===q.steps.length-1;el('reveal').disabled=all;el('reveal').textContent=shown?'Hide calculation':'Reveal calculation';el('all').textContent=all?'One step at a time':'Show all steps';
 }
 function select(id){if(!ids.includes(id))return;key=id;index=0;revealedSteps.clear();all=false;const url=new URL(location.href);url.searchParams.set('q',key);history.replaceState(null,'',url);question();el('qtitle').focus({preventScroll:true});el('qtitle').scrollIntoView({block:'nearest'});}
