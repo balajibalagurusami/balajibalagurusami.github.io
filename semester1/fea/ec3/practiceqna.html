@@ -102,7 +102,7 @@ el('nav').innerHTML=['A','B'].map(set=>'<span class="group">Set '+set+(set==='A'
 const practiceActivities={
  A2:gaussActivity, B2:gaussActivity,
  A3:assemblyActivity, B3:assemblyActivity,
- A5:shapeActivity, B5:shapeActivity
+ A5:shapeActivity, 'A5.1':shapeActivity, B5:shapeActivity
 };
 function formatNumber(value){
  return Number(value.toFixed(5)).toString();
@@ -254,22 +254,20 @@ function drawShapeContours(outline, sample, colors){
 }
 
 
-function renderShapeSurface(triangle,evaluate,locate,colors,showGrid,azimuth,elevation){
+function renderShapeSurface(triangle,width,height,evaluate,locate,colors,showGrid,azimuth,elevation){
  const resolution=18;
  const cosAz=Math.cos(azimuth), sinAz=Math.sin(azimuth);
  const cosEl=Math.cos(elevation), sinEl=Math.sin(elevation);
  const project=(x,y,value)=>{
   const [px,py]=locate(x,y);
   const u=(px-45)/330-0.5;
-  // A5 has a physical width of 3 and height of 2.
-  const v=((170-py)/125-0.5)*(triangle?1:2/3);
+  const v=((170-py)/125-0.5)*(triangle?1:height/width);
   const horizontal=188*(u*cosAz-v*sinAz), forward=188*(u*sinAz+v*cosAz);
-  const height=114*value;
-  return [165+horizontal,190-forward*sinEl-height*cosEl,-forward*cosEl+height*sinEl];
+  const elevationValue=114*value;
+  return [165+horizontal,190-forward*sinEl-elevationValue*cosEl,-forward*cosEl+elevationValue*sinEl];
  };
- const limit=triangle?1:3, length=triangle?1:2;
  const vertex=(i,j)=>{
-  const x=limit*i/resolution,y=length*j/resolution;
+  const x=width*i/resolution,y=height*j/resolution;
   const value=evaluate(x,y);
   const [sx,sy,depth]=project(x,y,value);
   return {sx,sy,value,depth};
@@ -286,7 +284,7 @@ function renderShapeSurface(triangle,evaluate,locate,colors,showGrid,azimuth,ele
  }
  faces.sort((a,b)=>a.reduce((total,p)=>total+p.depth,0)-b.reduce((total,p)=>total+p.depth,0));
  const path=points=>'M'+points.map(p=>p.sx.toFixed(2)+' '+p.sy.toFixed(2)).join('L')+'Z';
- const base=(triangle?[[1,0],[0,1],[0,0]]:[[0,0],[3,0],[3,2],[0,2]]).map(([x,y])=>{
+ const base=(triangle?[[1,0],[0,1],[0,0]]:[[0,0],[width,0],[width,height],[0,height]]).map(([x,y])=>{
   const [sx,sy]=project(x,y,0);
   return {sx,sy};
  });
@@ -318,14 +316,17 @@ function renderShapeSurface(triangle,evaluate,locate,colors,showGrid,azimuth,ele
 }
 
 function shapeActivity(panel){
- const triangle=key==='B5';
- const nodes=triangle?[[1,0],[0,1],[0,0],[0.5,0],[0.5,0.5],[0,0.5]]:[[0,0],[3,0],[3,2],[0,2],[1,0],[3,1],[1,2],[0,1]];
+ const triangle=key==='B5', variant=key==='A5.1';
+ const width=triangle?1:variant?4:3, height=triangle?1:variant?3:2;
+ const nodes=triangle
+  ? [[1,0],[0,1],[0,0],[0.5,0],[0.5,0.5],[0,0.5]]
+  : [[0,0],[width,0],[width,height],[0,height],[1,0],[width,height/2],[1,height],[0,height/2]];
  const options=Array.from('₁₂₃₄₅₆₇₈'.slice(0,nodes.length),subscript=>(triangle?'Ψ':'N')+subscript);
  panel.innerHTML='<h3>Explore shape functions</h3><p>Drag the point on the diagram, move the sliders, or select a node. The colours show the value of the selected function.</p>'+
   '<div class="activity-controls"><label>Shape function <select id="activity-shape">'+options.map((label,i)=>'<option value="'+i+'">'+label+'</option>').join('')+'</select></label>'+
   '<label>Colour style <select id="activity-contour-style">'+Object.entries(contourStyles).map(([id,style])=>'<option value="'+id+'">'+style.label+'</option>').join('')+'</select></label>'+
-  '<label><input id="activity-grid-toggle" type="checkbox"> Show grid</label></div><div class="shape-coordinate-controls"><label>'+(triangle?'L₁':'x')+' <input id="activity-x" type="range" min="0" step="'+(triangle?'0.01':'any')+'" max="'+(triangle?1:3)+'" value="'+(triangle?0.5:1)+'"><span id="activity-x-value" aria-hidden="true"></span></label>'+
-  '<label>'+(triangle?'L₂':'y')+' <input id="activity-y" type="range" min="0" step="'+(triangle?'0.01':'any')+'" max="'+(triangle?1:2)+'" value="'+(triangle?0.25:0.5)+'"><span id="activity-y-value" aria-hidden="true"></span></label>'+
+  '<label><input id="activity-grid-toggle" type="checkbox"> Show grid</label></div><div class="shape-coordinate-controls"><label>'+(triangle?'L₁':'x')+' <input id="activity-x" type="range" min="0" step="'+(triangle?'0.01':'any')+'" max="'+width+'" value="'+(triangle?0.5:1)+'"><span id="activity-x-value" aria-hidden="true"></span></label>'+
+  '<label>'+(triangle?'L₂':'y')+' <input id="activity-y" type="range" min="0" step="'+(triangle?'0.01':'any')+'" max="'+height+'" value="'+(triangle?0.25:0.5)+'"><span id="activity-y-value" aria-hidden="true"></span></label>'+
   (triangle?'<label>L₃ <input id="activity-l3" type="range" min="0" max="1" step="0.01" value="0.25"><span id="activity-l3-value" aria-hidden="true"></span></label>':'')+'</div>'+
   '<div class="activity-controls"><button id="activity-minimum" type="button">Go to minimum</button><button id="activity-maximum" type="button">Go to maximum</button><span id="activity-minimum-note" aria-live="polite"></span></div>'+
   '<div class="activity-controls" id="activity-nodes">'+nodes.map((_,i)=>'<button type="button" data-node="'+i+'">Node '+(i+1)+'</button>').join('')+'</div>'+
@@ -335,7 +336,7 @@ function shapeActivity(panel){
  const xInput=el('activity-x'), yInput=el('activity-y'), shape=el('activity-shape');
  const l3Input=triangle?el('activity-l3'):null;
  let coordinates=[50,25,25], activeCoordinate=-1, otherShare=0.5;
- const locate=(x,y)=>triangle?[45+330*(1-x-y)+165*x,170-125*x]:[45+110*x,170-62.5*y];
+ const locate=(x,y)=>triangle?[45+330*(1-x-y)+165*x,170-125*x]:[45+330*x/width,170-125*y/height];
  // Offset each label toward the outside of the element.
  const labelOffsets=triangle?[[0,-17],[-11,16],[11,16],[16,-12],[-16,-12],[0,16]]:[[0,16],[0,16],[0,-16],[0,-16],[0,16],[18,0],[0,-16],[-18,0]];
  const markers=nodes.map(([nx,ny],i)=>{
@@ -350,8 +351,8 @@ function shapeActivity(panel){
      [[0,1-t],[1-t,0]]
     ])
   : [
-     ...[0.5,1,1.5,2,2.5].map(x=>[[x,0],[x,2]]),
-     ...[0.5,1,1.5].map(y=>[[0,y],[3,y]])
+     ...Array.from({length:2*width-1},(_,i)=>{const x=(i+1)/2;return [[x,0],[x,height]];}),
+     ...Array.from({length:2*height-1},(_,i)=>{const y=(i+1)/2;return [[0,y],[width,y]];})
     ];
  const gridPath=gridSegments.map(([a,b])=>'M'+locate(...a).join(' ')+'L'+locate(...b).join(' ')).join('');
  const map=el('activity-shape-map');
@@ -400,16 +401,17 @@ function shapeActivity(panel){
    const z=1-x-y;
    return [x*(2*x-1),y*(2*y-1),z*(2*z-1),4*z*x,4*x*y,4*y*z][selected];
   }
-  // The horizontal edge nodes are at x = 1 on a width of 3.
-  const right=x/3, top=y/2, left=1-right, bottom=1-top;
-  const horizontal=x*(3-x)/2, vertical=y*(2-y);
+  // Normalize each edge function at its own edge node.
+  const right=x/width, top=y/height, left=1-right, bottom=1-top;
+  const horizontal=x*(width-x)/(width-1), vertical=4*top*bottom;
+  const edgeRight=1/width, edgeLeft=1-edgeRight;
   const n5=bottom*horizontal, n6=right*vertical;
   const n7=top*horizontal, n8=left*vertical;
   return [
-   left*bottom-(2/3)*n5-n8/2,
-   right*bottom-n5/3-n6/2,
-   right*top-n7/3-n6/2,
-   left*top-(2/3)*n7-n8/2,
+   left*bottom-edgeLeft*n5-n8/2,
+   right*bottom-edgeRight*n5-n6/2,
+   right*top-edgeRight*n7-n6/2,
+   left*top-edgeLeft*n7-n8/2,
    n5,n6,n7,n8
   ][selected];
  }
@@ -493,10 +495,10 @@ function shapeActivity(panel){
  };
  function redrawSurface(){
   const {colors}=contourStyles[contourStyle],selected=Number(shape.value);
-  const surface=renderShapeSurface(triangle,(x,y)=>evaluate(x,y,selected),locate,colors,showShapeGrid,azimuth,elevation);
+  const surface=renderShapeSurface(triangle,width,height,(x,y)=>evaluate(x,y,selected),locate,colors,showShapeGrid,azimuth,elevation);
   el('activity-surface').innerHTML=surface.image;
   projectSurface=surface.project;
-  const [centerX,centerY]=triangle?projectSurface(1/3,1/3,0):projectSurface(1.5,1,0);
+  const [centerX,centerY]=triangle?projectSurface(1/3,1/3,0):projectSurface(width/2,height/2,0);
   el('activity-surface-nodes').innerHTML=nodes.map(([x,y],i)=>{
    const [sx,sy]=projectSurface(x,y,evaluate(x,y,selected));
    const [bx,by]=projectSurface(x,y,0);
@@ -527,7 +529,7 @@ function shapeActivity(panel){
   }).join('')+'</li><li><span class="shape-zero-swatch"></span>Zero contour</li>';
   const selected=Number(shape.value);
   el('activity-contours').innerHTML=drawShapeContours(outline,(px,py)=>{
-   if(!triangle)return evaluate((px-45)/110,(170-py)/62.5,selected);
+   if(!triangle)return evaluate((px-45)*width/330,(170-py)*height/125,selected);
    const l1=(170-py)/125, l2=(375-px-165*l1)/330;
    return evaluate(l1,l2,selected);
   },colors);
@@ -576,7 +578,7 @@ function shapeActivity(panel){
    const l2=round(clamp((375-x-165*l1)/330,1-l1));
    setPoint(l1,l2);
   }else{
-   setPoint(round(clamp((x-45)/110,3)),round(clamp((170-y)/62.5,2)));
+   setPoint(round(clamp((x-45)*width/330,width)),round(clamp((170-y)*height/125,height)));
   }
  }
  let pointer=null;
@@ -615,8 +617,10 @@ function shapeActivity(panel){
  // Use exact extremum locations instead of searching the rendered contour grid.
  const minima=triangle
   ? [[0.25,0.25],[0.25,0.25],[0.5,0.25],[1,0],[1,0],[1,0]]
-  : [[5/3,2/3],[5/3,7/6],[5/3,5/6],[5/3,4/3],[0,0],[0,0],[0,0],[0,0]];
- const maxima=triangle?nodes:nodes.map((node,index)=>index===4||index===6?[1.5,node[1]]:node);
+  : variant
+   ? [[7/3,0.5],[7/3,11/6],[7/3,7/6],[7/3,2.5],[0,0],[0,0],[0,0],[0,0]]
+   : [[5/3,2/3],[5/3,7/6],[5/3,5/6],[5/3,4/3],[0,0],[0,0],[0,0],[0,0]];
+ const maxima=triangle?nodes:nodes.map((node,index)=>index===4||index===6?[width/2,node[1]]:node);
  el('activity-minimum').onclick=()=>{
   const selected=Number(shape.value);
   showMinimumNodes(selected);
