@@ -161,14 +161,20 @@ function gaussActivity(panel){
 }
 
 const contourBands=[
- {minimum:-Infinity,color:'#253b9c',label:'Below −0.25'},
- {minimum:-0.25,color:'#168ac2',label:'−0.25 to < 0'},
- {minimum:0,color:'#52c58a',label:'0 to < 0.25'},
- {minimum:0.25,color:'#f7df55',label:'0.25 to < 0.50'},
- {minimum:0.5,color:'#f69237',label:'0.50 to < 0.75'},
- {minimum:0.75,color:'#de4936',label:'0.75 to 1.00'}
+ {minimum:-Infinity,label:'Below −0.25'},
+ {minimum:-0.25,label:'−0.25 to < 0'},
+ {minimum:0,label:'0 to < 0.25'},
+ {minimum:0.25,label:'0.25 to < 0.50'},
+ {minimum:0.5,label:'0.50 to < 0.75'},
+ {minimum:0.75,label:'0.75 to 1.00'}
 ];
-function drawShapeContours(outline, sample){
+const contourStyles={
+ rainbow:{label:'FEA rainbow',colors:['#253b9c','#168ac2','#52c58a','#f7df55','#f69237','#de4936']},
+ diverging:{label:'Blue–orange (negative / positive)',colors:['#263c91','#5a9fd3','#fff0da','#fbc17b','#ec873a','#b84e12']},
+ grayscale:{label:'Grayscale (light to dark)',colors:['#f3f3f3','#d1d1d1','#aeaeae','#868686','#616161','#353535']}
+};
+let contourStyle='rainbow';
+function drawShapeContours(outline, sample, colors){
  const resolution=28;
  const grid=Array.from({length:resolution+1},(_,row)=>
   Array.from({length:resolution+1},(_,col)=>{
@@ -205,8 +211,8 @@ function drawShapeContours(outline, sample){
   addTriangle([a,b,d]);
   addTriangle([a,d,c]);
  }
- return '<path fill="'+contourBands[0].color+'" d="'+outline+'"/>'+
-  contourBands.slice(1).map(({color},i)=>'<path fill="'+color+'" stroke="'+color+'" stroke-width=".35" d="'+paths[i+1].join('')+'"/>').join('')+
+ return '<path fill="'+colors[0]+'" d="'+outline+'"/>'+
+  colors.slice(1).map((color,i)=>'<path fill="'+color+'" stroke="'+color+'" stroke-width=".35" d="'+paths[i+1].join('')+'"/>').join('')+
   '<path class="shape-zero-contour" d="'+zero.join('')+'"/>';
 }
 
@@ -216,12 +222,11 @@ function shapeActivity(panel){
  const options=triangle?['Ψ₁','Ψ₂','Ψ₆']:['N₁','N₃','N₅'];
  panel.innerHTML='<h3>Explore shape functions</h3><p>Drag the point on the diagram, move the sliders, or select a node. The colours show the value of the selected function.</p>'+
   '<div class="activity-controls"><label>Shape function <select id="activity-shape">'+options.map((label,i)=>'<option value="'+i+'">'+label+'</option>').join('')+'</select></label>'+
+  '<label>Colour style <select id="activity-contour-style">'+Object.entries(contourStyles).map(([id,style])=>'<option value="'+id+'">'+style.label+'</option>').join('')+'</select></label>'+
   '<label>'+(triangle?'L₁':'x')+' <input id="activity-x" type="range" min="0" step="0.01" max="'+(triangle?1:3)+'" value="'+(triangle?0.5:1)+'"></label>'+
   '<label>'+(triangle?'L₂':'y')+' <input id="activity-y" type="range" min="0" step="0.01" max="'+(triangle?1:2)+'" value="'+(triangle?0.25:0.5)+'"></label></div>'+
   '<div class="activity-controls" id="activity-nodes">'+nodes.map((_,i)=>'<button type="button" data-node="'+i+'">Node '+(i+1)+'</button>').join('')+'</div>'+
-  '<div class="figure activity-drag-map" id="activity-shape-map"></div><ul class="shape-contour-legend" aria-label="Shape-function value bands">'+
-  contourBands.map(b=>'<li><span style="background:'+b.color+'"></span>'+b.label+'</li>').join('')+
-  '<li><span class="shape-zero-swatch"></span>Zero contour</li></ul><div id="activity-result" aria-live="polite"></div>';
+  '<div class="figure activity-drag-map" id="activity-shape-map"></div><ul id="activity-contour-legend" class="shape-contour-legend" aria-label="Shape-function value bands"></ul><div id="activity-result" aria-live="polite"></div>';
  const xInput=el('activity-x'), yInput=el('activity-y'), shape=el('activity-shape');
  const locate=(x,y)=>triangle?[45+330*(1-x-y)+165*x,170-125*x]:[45+110*x,170-62.5*y];
  // Offset each label toward the outside of the element.
@@ -250,13 +255,19 @@ function shapeActivity(panel){
   const n7=(y/2)*x*(3-x)/2, n6=(x/3)*y*(2-y);
   return (x/3)*(y/2)-n7/3-n6/2;
  }
+ const stylePicker=el('activity-contour-style');
+ stylePicker.value=contourStyle;
  function redrawContours(){
+  const {colors}=contourStyles[contourStyle];
+  el('activity-contour-legend').innerHTML=contourBands.map((band,i)=>
+   '<li><span style="background:'+colors[i]+'"></span>'+band.label+'</li>').join('')+
+   '<li><span class="shape-zero-swatch"></span>Zero contour</li>';
   const selected=Number(shape.value);
   el('activity-contours').innerHTML=drawShapeContours(outline,(px,py)=>{
    if(!triangle)return evaluate((px-45)/110,(170-py)/62.5,selected);
    const l1=(170-py)/125, l2=(375-px-165*l1)/330;
    return evaluate(l1,l2,selected);
-  });
+  },colors);
  }
  function update(){
   const x=Number(xInput.value);
@@ -304,6 +315,7 @@ function shapeActivity(panel){
  };
  xInput.oninput=yInput.oninput=update;
  shape.onchange=()=>{redrawContours();update();};
+ stylePicker.onchange=()=>{contourStyle=stylePicker.value;redrawContours();};
  el('activity-nodes').onclick=event=>{
   const button=event.target.closest('button[data-node]');
   if(!button)return;
