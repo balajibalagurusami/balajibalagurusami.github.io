@@ -11,6 +11,11 @@ article{background:var(--paper);border:1px solid var(--line);border-radius:12px;
 .question-paper{margin:1rem 0 0}.question-paper img{display:block;width:100%;height:auto;border:1px solid var(--line);background:white}.question-paper figcaption{margin-top:.45rem}
 
 .question-reckoner{margin:1rem 0}.question-reckoner .ec3-rr-item{margin-bottom:.7rem}
+
+.fea-activity{margin:1rem 0 0;padding:.9rem;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.fea-activity h3{margin:.1rem 0}.activity-controls{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin:.65rem 0}
+.activity-controls label{display:flex;gap:.35rem;align-items:center}.activity-controls select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:.3rem}
+.activity-point,.activity-shade{fill:var(--accent)}.activity-shade{opacity:.23}.fea-activity .figure{background:var(--paper)}
 </style></head><body><main>
 <header><div class="top"><small class="eyebrow">BITS PILANI WILP · FINITE ELEMENT ANALYSIS · EC3</small><button type="button" id="theme" aria-pressed="false">Dark mode</button></div><h1>Finite Element Analysis · Practice Q&amp;A</h1><p class="muted">Two sets. Ten questions. Try each one before revealing the calculation.</p><div class="linkbar"><a href="/finite-element-analysis/revision.html">FEA revision bank</a><a href="../../ass/ec3/practiceqna.html">ASS practice</a><a href="../../dos/ec3/practiceqna.html">DOS practice</a></div></header>
 <details class="ec3-rr" id="ready-reckoner"><summary>Ready reckoner · question types and steps</summary>
@@ -40,7 +45,7 @@ article{background:var(--paper);border:1px solid var(--line);border-radius:12px;
 </section>
 </details>
 <nav id="nav" class="nav" aria-label="Practice questions"></nav>
-<article aria-labelledby="qtitle"><small id="qmeta"></small><h2 id="qtitle" tabindex="-1"></h2><figure class="question-paper"><img id="paper-image" alt=""><figcaption><a id="paper-open" download>Download question image</a></figcaption></figure><details class="ec3-rr question-reckoner" open><summary>Ready reckoner for this question</summary><div id="question-reckoner"></div></details><p id="note" class="note" hidden></p></article>
+<article aria-labelledby="qtitle"><small id="qmeta"></small><h2 id="qtitle" tabindex="-1"></h2><figure class="question-paper"><img id="paper-image" alt=""><figcaption><a id="paper-open" download>Download question image</a></figcaption></figure><details class="ec3-rr question-reckoner" open><summary>Ready reckoner for this question</summary><div id="question-reckoner"></div></details><section id="fea-activity" class="fea-activity" hidden></section><p id="note" class="note" hidden></p></article>
 <article aria-labelledby="steps-title"><h2 id="steps-title">Worked solution</h2><small id="counter"></small><progress id="progress" value="1" max="1" aria-label="Solution step"></progress><div id="step" aria-live="polite"></div>
 <div class="controls"><button type="button" id="prev">← Previous step</button><button type="button" id="reveal" class="primary">Reveal calculation</button><button type="button" id="next">Next step →</button><button type="button" id="all">Show all steps</button></div>
 <div class="controls"><button type="button" id="prev-q">← Previous question</button><button type="button" id="next-q">Next question →</button></div></article>
@@ -55,7 +60,141 @@ const revealedSteps=new Set();
 const questionTypes=["Structural stiffness analysis","Gauss quadrature","Global stiffness assembly","Consistent nodal loads from traction","Shape functions"];
 const label=(id, n)=>id.charAt(0)+' · Q'+n;
 el('nav').innerHTML=['A','B'].map(set=>'<span class="group">Set '+set+(set==='A'?' · Printed-paper practice':' · Online-format practice')+'</span>'+ids.filter(id=>id.startsWith(set)).map(id=>'<button type="button" data-q="'+id+'" aria-label="Set '+set+', question '+id.slice(1)+'">'+id+'</button>').join('')).join('');
+
+const practiceActivities={
+ A2:gaussActivity, B2:gaussActivity,
+ A3:assemblyActivity, B3:assemblyActivity,
+ A5:shapeActivity, B5:shapeActivity
+};
+function formatNumber(value){
+ return Number(value.toFixed(5)).toString();
+}
+function activity(){
+ const panel=el('fea-activity');
+ const render=practiceActivities[key];
+ panel.hidden=!render;
+ panel.replaceChildren();
+ if(render)render(panel);
+}
+function assemblyActivity(panel){
+ const source=bank[key];
+ const maps=source.steps[0][2].split('<br>').map(line=>line.match(/\[([^\]]+)\]/)[1].split(',').map(Number));
+ const matrix=Array.from(source.extra.matchAll(/<tr>(.*?)<\/tr>/gs),row=>
+  Array.from(row[1].matchAll(/<td>(.*?)<\/td>/g),cell=>Number(cell[1].replace('−','-'))));
+ const target=key==='A3'?'15,15':'10,10';
+ const presets=key==='A3'?['1,1','15,15','14,14','3,13']:['7,7','10,10','13,13','2,17'];
+ const freedoms=Array.from({length:18},(_,i)=>'<option>'+(i+1)+'</option>').join('');
+ panel.innerHTML='<h3>Explore matrix assembly</h3><p>Pick a global entry. Each shaded element contributes the local entry at the mapped row and column.</p>'+
+  '<div class="activity-controls"><label>Global row <select id="activity-row">'+freedoms+'</select></label><label>Global column <select id="activity-column">'+freedoms+'</select></label></div>'+
+  '<div class="activity-controls" id="activity-presets">'+presets.map(pair=>'<button type="button" data-pair="'+pair+'">K('+pair+')</button>').join('')+'</div>'+
+  '<div class="figure" id="activity-mesh"></div><div id="activity-result" aria-live="polite"></div>';
+ const rowInput=el('activity-row'), columnInput=el('activity-column');
+ function update(){
+  const row=Number(rowInput.value), column=Number(columnInput.value);
+  let total=0, lines=[], shades='';
+  maps.forEach((map,e)=>{
+   const i=map.indexOf(row), j=map.indexOf(column);
+   if(i===-1||j===-1)return;
+   const value=matrix[i][j];
+   total+=value;
+   shades+='<rect class="activity-shade" x="'+(131+130*(e%2))+'" y="'+(e<2?123:55)+'" width="128" height="66"/>';
+   lines.push('<li>E'+(e+1)+': global ('+row+', '+column+') → local ('+(i+1)+', '+(j+1)+') → '+value+'</li>');
+  });
+  el('activity-mesh').innerHTML=source.diagram.replace('<path class="beam"',shades+'<path class="beam"');
+  el('activity-result').innerHTML='<p><strong>K('+row+', '+column+') = '+total+'</strong></p>'+
+   (lines.length?'<ol>'+lines.join('')+'</ol>':'<p>No element contains both freedoms, so this entry is zero.</p>');
+ }
+ function choose(pair){
+  [rowInput.value,columnInput.value]=pair.split(',');
+  update();
+ }
+ rowInput.onchange=columnInput.onchange=update;
+ el('activity-presets').onclick=event=>{
+  const button=event.target.closest('button[data-pair]');
+  if(button)choose(button.dataset.pair);
+ };
+ choose(target);
+}
+function gaussActivity(panel){
+ const triangle=key==='A2';
+ const a=1/Math.sqrt(3);
+ const points=triangle?[[1/3,1/3]]:[[-a,-a],[a,-a],[a,a],[-a,a]];
+ panel.innerHTML='<h3>Explore Gauss points</h3><p>Select a point to see its location on both elements and its contribution to the integral.</p>'+
+  '<div class="activity-controls" id="activity-points">'+points.map((_,i)=>'<button type="button" data-point="'+i+'" aria-pressed="false">'+(triangle?'Centroid':'Gauss point '+(i+1))+'</button>').join('')+
+  '</div><div class="figure" id="activity-map"></div><div id="activity-result" aria-live="polite"></div>';
+ function update(selected){
+  let marks='', active, total=0;
+  points.forEach(([xi,eta],i)=>{
+   const x=triangle?2*(xi+eta):(1+xi)/2;
+   const y=triangle?2*eta:(1+eta)*(5-xi)/4;
+   const det=triangle?4:(5-xi)/8;
+   const weight=triangle?0.5:1;
+   const value=triangle?0:(4-2*xi-6*eta)/16/det;
+   const contribution=value*det*weight;
+   total+=contribution;
+   const radius=i===selected?6:3;
+   marks+='<circle class="activity-point" cx="'+(45+125*(triangle?xi:(xi+1)/2))+'" cy="'+(161-102*(triangle?eta:(eta+1)/2))+'" r="'+radius+'"/>'+
+    '<circle class="activity-point" cx="'+(275+145*x/(triangle?2:1))+'" cy="'+(161-102*y/(triangle?2:3))+'" r="'+radius+'"/>';
+   if(i===selected)active={xi,eta,x,y,det,weight,value,contribution};
+  });
+  const boundaries=triangle?'M45 161H170L45 59Z M275 161H420V59Z':'M45 161H170V59H45Z M275 161H420V93L275 59Z';
+  el('activity-map').innerHTML='<svg viewBox="0 0 465 185" role="img" aria-label="Gauss points on reference and physical elements"><text x="45" y="34">Reference element</text><text x="275" y="34">Physical element</text><path class="beam" d="'+boundaries+'"/>'+marks+'</svg>';
+  const f=formatNumber,p=active;
+  el('activity-result').innerHTML='<p>(ξ, η) = ('+f(p.xi)+', '+f(p.eta)+') → (x, y) = ('+f(p.x)+', '+f(p.y)+')</p>'+
+   '<p>Integrand '+f(p.value)+' × |det J| '+f(p.det)+' × weight '+f(p.weight)+' = <strong>'+f(p.contribution)+'</strong></p>'+
+   '<p>Sum over all Gauss points = <strong>'+f(total)+'</strong></p>';
+  Array.from(el('activity-points').children).forEach((button,i)=>button.setAttribute('aria-pressed',String(i===selected)));
+ }
+ el('activity-points').onclick=event=>{
+  const button=event.target.closest('button[data-point]');
+  if(button)update(Number(button.dataset.point));
+ };
+ update(0);
+}
+function shapeActivity(panel){
+ const triangle=key==='B5';
+ const nodes=triangle?[[1,0],[0,1],[0,0],[0.5,0],[0.5,0.5],[0,0.5]]:[[0,0],[3,0],[3,2],[0,2],[1,0],[3,1],[1,2],[0,1]];
+ const options=triangle?['Ψ₁','Ψ₂','Ψ₆']:['N₁','N₃','N₅'];
+ panel.innerHTML='<h3>Explore shape functions</h3><p>Move the sliders or select a node to check where each function is one or zero.</p>'+
+  '<div class="activity-controls"><label>Shape function <select id="activity-shape">'+options.map((label,i)=>'<option value="'+i+'">'+label+'</option>').join('')+'</select></label>'+
+  '<label>'+(triangle?'L₁':'x')+' <input id="activity-x" type="range" min="0" step="0.01" max="'+(triangle?1:3)+'" value="'+(triangle?0.5:1)+'"></label>'+
+  '<label>'+(triangle?'L₂':'y')+' <input id="activity-y" type="range" min="0" step="0.01" max="'+(triangle?1:2)+'" value="'+(triangle?0.25:0.5)+'"></label></div>'+
+  '<div class="activity-controls" id="activity-nodes">'+nodes.map((_,i)=>'<button type="button" data-node="'+i+'">Node '+(i+1)+'</button>').join('')+'</div>'+
+  '<div class="figure" id="activity-shape-map"></div><div id="activity-result" aria-live="polite"></div>';
+ const xInput=el('activity-x'), yInput=el('activity-y'), shape=el('activity-shape');
+ const locate=(x,y)=>triangle?[45+330*(1-x-y)+165*x,170-125*x]:[45+110*x,170-62.5*y];
+ function update(){
+  const x=Number(xInput.value);
+  yInput.max=triangle?formatNumber(1-x):'2';
+  const y=Number(yInput.value), z=1-x-y;
+  const n5=(1-y/2)*x*(3-x)/2, n7=(y/2)*x*(3-x)/2;
+  const n8=(1-x/3)*y*(2-y), n6=(x/3)*y*(2-y);
+  const values=triangle?[x*(2*x-1),y*(2*y-1),4*y*z]:[(1-x/3)*(1-y/2)-(2/3)*n5-n8/2,(x/3)*(y/2)-n7/3-n6/2,n5];
+  const [px,py]=locate(x,y);
+  const markers=nodes.map(([nx,ny],i)=>{
+   const [cx,cy]=locate(nx,ny);
+   const labelY=cy>160?cy+18:cy-10;
+   return '<circle class="node" cx="'+cx+'" cy="'+cy+'" r="3"/><text x="'+cx+'" y="'+labelY+'" text-anchor="middle">'+(i+1)+'</text>';
+  }).join('');
+  el('activity-shape-map').innerHTML='<svg viewBox="0 0 420 196" role="img" aria-label="Element nodes and selected evaluation point"><path class="beam" d="'+(triangle?'M45 170H375L210 45Z':'M45 170H375V45H45Z')+'"/>'+markers+'<circle class="activity-point" cx="'+px+'" cy="'+py+'" r="6"/></svg>';
+  const coords=triangle?'(L₁, L₂, L₃) = ('+[x,y,z].map(formatNumber).join(', ')+')':'(x, y) = ('+formatNumber(x)+', '+formatNumber(y)+')';
+  el('activity-result').innerHTML='<p>'+coords+' · <strong>'+options[shape.value]+' = '+formatNumber(values[shape.value])+'</strong></p>';
+ }
+ xInput.oninput=yInput.oninput=shape.onchange=update;
+ el('activity-nodes').onclick=event=>{
+  const button=event.target.closest('button[data-node]');
+  if(!button)return;
+  const [x,y]=nodes[Number(button.dataset.node)];
+  xInput.value=x;
+  yInput.max=triangle?formatNumber(1-x):'2';
+  yInput.value=y;
+  update();
+ };
+ update();
+}
+
 function question(){
+ activity();
  const entries=document.querySelectorAll('#ready-reckoner [data-reckoner-questions~="'+key+'"]');
  el('question-reckoner').replaceChildren(...Array.from(entries,entry=>{
   const copy=entry.cloneNode(true);
