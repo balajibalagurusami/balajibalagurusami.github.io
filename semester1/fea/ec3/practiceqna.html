@@ -246,7 +246,9 @@ function renderShapeSurface(triangle,evaluate,locate,colors,showGrid,azimuth,ele
  const cosEl=Math.cos(elevation), sinEl=Math.sin(elevation);
  const project=(x,y,value)=>{
   const [px,py]=locate(x,y);
-  const u=(px-45)/330-0.5, v=(170-py)/125-0.5;
+  const u=(px-45)/330-0.5;
+  // A5 has a physical width of 3 and height of 2.
+  const v=((170-py)/125-0.5)*(triangle?1:2/3);
   const horizontal=188*(u*cosAz-v*sinAz), forward=188*(u*sinAz+v*cosAz);
   const height=114*value;
   return [165+horizontal,190+forward*sinEl-height*cosEl,forward*cosEl+height*sinEl];
