@@ -220,10 +220,7 @@ get(&#x27;reset&#x27;).onclick=()=&gt;{yaw=-.63;pitch=.45;zoom=1;draw()};
 get(&#x27;in&#x27;).onclick=()=&gt;changeZoom(1.18);get(&#x27;out&#x27;).onclick=()=&gt;changeZoom(1/1.18);
 get(&#x27;arcs&#x27;).onchange=draw;get(&#x27;faces&#x27;).onchange=draw;get(&#x27;preset&#x27;).onchange=select;picker.onchange=select;new ResizeObserver(draw).observe(scene);select();
 &lt;/script&gt;&lt;/html&gt;"></iframe></details>
-<details class="ec3-rr" id="beam-column-3d-derivations">
-<summary>Beam-Column and 3D Equilibrium Derivations v2 · PDF</summary>
-<p style="margin-top:.75rem"><a href="practiceqna/beam-column-and-3d-equilibrium-derivations-v2.pdf" target="_blank" rel="noopener">Open Beam-Column and 3D Equilibrium Derivations v2 (PDF)</a></p>
-</details>
+
 <nav class="nav" id="nav" aria-label="Questions"></nav>
 <article aria-labelledby="qtitle"><small id="meta"></small><h2 id="qtitle" tabindex="-1"></h2>
 <figure class="scan" id="scan"></figure><a id="scanlink" class="scanlink" href="practiceqna/set-2-questions.webp" target="_blank" rel="noopener">Open the full flattened question sheet ↗</a><details class="ec3-rr question-reckoner" open><summary>Ready reckoner for this question</summary><div id="question-reckoner"></div></details><section id="asms-interactive" class="asms-interactive" hidden></section>
@@ -351,7 +348,7 @@ function render(){
  const questionOnly=!!bank[q].questionOnly;
  el('solution').hidden=questionOnly;el('question-only-nav').hidden=!questionOnly;el('e-prev').disabled=q===0;el('e-next').disabled=q===bank.length-1;
  el('question-reckoner').closest('details').hidden=questionOnly;el('recall').hidden=questionOnly;
- for(const id of ['ready-reckoner','plane-normals','beam-column-3d-derivations'])el(id).hidden=questionOnly;
+ for(const id of ['ready-reckoner','plane-normals'])el(id).hidden=questionOnly;
  asmsInteractive();
  const entries=document.querySelectorAll('#ready-reckoner [data-reckoner-questions~="'+String(q+1)+'"]');
  if(q<4)el('question-reckoner').replaceChildren(...Array.from(entries,entry=>{const copy=entry.cloneNode(true);copy.lastElementChild.remove();return copy;}));
