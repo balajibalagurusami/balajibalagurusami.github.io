@@ -52,7 +52,10 @@ html[data-theme="dark"] .wilp-practice-subjects .wilp-subject-button[aria-curren
 html[data-theme="dark"] .wilp-practice-subjects a.wilp-subject-button:hover{background:#31545d}
 @media(max-width:420px){.wilp-practice-subjects .wilp-subject-button{flex:1 1 0;min-width:0;padding:9px 6px}}
 @media print{.wilp-practice-subjects{display:none!important}}
-</style></head><body><main><header><div class="top"><small class="eyebrow">BITS PILANI WILP · STZG552 · EC3 · SETS A, B AND C</small><button type="button" id="theme" aria-pressed="false">Dark mode</button></div>
+
+/* Shared practice theme toggle */
+header .wilp-theme-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header .wilp-theme-row small{flex:1 1 180px}header #theme,header #theme-toggle{min-height:40px;white-space:nowrap;padding:8px 12px;border-radius:8px;font:650 .9rem system-ui,sans-serif;cursor:pointer} @media print{#theme,#theme-toggle{display:none!important}}
+</style></head><body><main><header><div class="top wilp-theme-row"><small class="eyebrow">BITS PILANI WILP · STZG552 · EC3 · SETS A, B AND C</small><button type="button" id="theme" aria-pressed="false">Dark mode</button></div>
 <h1>Advanced Structural Mechanics and Stability · Practice Q&amp;A</h1><p class="muted">A1–A4: existing worked set. B1–B4: uploaded May 2026 paper. C1–C4: new practice. D1–D19: lecture-note practice. Try each question before revealing its steps.</p>
 <nav class="wilp-practice-subjects" aria-label="Switch practice subject"><a class="wilp-subject-button" href="/semester1/ass/ec3/practiceqna.html" title="Advanced Steel Structures" aria-label="Advanced Steel Structures practice">ASS</a><a class="wilp-subject-button" href="/semester1/dos/ec3/practiceqna.html" title="Dynamics of Structures" aria-label="Dynamics of Structures practice">DOS</a><a class="wilp-subject-button" href="/semester1/fea/ec3/practiceqna.html" title="Finite Element Analysis" aria-label="Finite Element Analysis practice">FEA</a><span class="wilp-subject-button" aria-current="page" title="Advanced Structural Mechanics and Stability">ASMS</span></nav><div class="linkbar"><a href="#plane-normals">Stress cube and plane normals</a></div>
 </header>
@@ -380,8 +383,9 @@ function select(k){if(k<0||k>=bank.length)return;q=k;i=0;all=false;revealedSteps
 el('nav').onclick=e=>{const b=e.target.closest('[data-q]');if(b)select(Number(b.dataset.q));};el('prev-q').onclick=()=>select(q-1);el('next-q').onclick=()=>select(q+1);
 el('prev').onclick=()=>{if(i>0){i--;work();}};el('next').onclick=()=>{if(i<bank[q].steps.length-1){i++;work();}};
 el('reveal').onclick=()=>{if(revealedSteps.has(i))revealedSteps.delete(i);else revealedSteps.add(i);work();};el('all').onclick=()=>{all=!all;work();};
-const button=el('theme'), key='asms-practice-theme';function theme(value){document.documentElement.dataset.theme=value;button.textContent=value==='dark'?'Light mode':'Dark mode';button.setAttribute('aria-pressed',String(value==='dark'));}
+const button=el('theme'), key='wilp-practice-theme';function theme(value){document.documentElement.dataset.theme=value;button.textContent=value==='dark'?'Light mode':'Dark mode';button.setAttribute('aria-pressed',String(value==='dark'));}
 let saved;try{saved=localStorage.getItem(key)}catch{}theme(saved==='light'||saved==='dark'?saved:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 button.addEventListener('click',()=>{const value=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(value);try{localStorage.setItem(key,value)}catch{}});
+window.addEventListener('storage',e=>{if(e.key===key&&(e.newValue==='dark'||e.newValue==='light'))theme(e.newValue)});
 render();
 </script></body></html>
