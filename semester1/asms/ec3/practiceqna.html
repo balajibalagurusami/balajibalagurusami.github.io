@@ -30,6 +30,7 @@ article{background:var(--paper);border:1px solid var(--line);border-radius:12px;
 .equation{font-family:Cambria,"Times New Roman",serif;font-size:1.12rem;line-height:1.65}.nav .group{font-size:1rem}.matrix td{min-width:4rem}.matrix caption{font-size:1rem}
 
 .math-expression,.tensor-matrix{overflow-x:auto;max-width:100%;padding:.25rem 0;margin:.55rem 0}.tensor-matrix figcaption{font:600 1rem/1.5 system-ui,sans-serif;margin-bottom:.4rem}.tensor-matrix math{margin:.5rem auto}math[display="block"]{display:block;max-width:100%;overflow-x:auto;padding:.35rem .15rem;font-size:1.1rem}math[display="inline"]{font-size:1.05em}.formula math,.answer math,#given math{min-width:0}#prompt math{vertical-align:middle}
+.practice-paper-image{display:block;width:100%;height:auto;background:white}.scan:has(.practice-paper-image){padding:0}
 </style></head><body><main><header><div class="top"><small class="eyebrow">BITS PILANI WILP · STZG552 · EC3 · SETS A, B AND C</small><button type="button" id="theme" aria-pressed="false">Dark mode</button></div>
 <h1>Advanced Structural Mechanics and Stability · Practice Q&amp;A</h1><p class="muted">A1–A4: existing worked set. B1–B4: uploaded May 2026 paper. C1–C4: new practice. Try each question before revealing its steps.</p>
 <nav class="linkbar" aria-label="Other revision material"><a href="#plane-normals">Stress cube and plane normals</a><a href="/advanced-structural-mechanics-stability/revision.html">ASMS revision bank</a><a href="../../fea/ec3/practiceqna.html">FEA practice</a><a href="../../ass/ec3/practiceqna.html">ASS practice</a><a href="../../dos/ec3/practiceqna.html">DOS practice</a></nav>
@@ -313,8 +314,16 @@ function render(){
  else el('question-reckoner').innerHTML='<p>'+bank[q].cue+'</p><ol>'+bank[q].steps.map(s=>'<li>'+s[0]+'</li>').join('')+'</ol>';
 
  const d=bank[q];el('q4-textbook').hidden=q!==3;el('meta').textContent='QUESTION '+d.id+' · '+d.marks;el('qtitle').textContent=d.id+' · '+d.title;el('steps-title').textContent=q>=8?'Practice solution · reveal when ready':'Worked solution';
- el('scan').hidden=q>=4;el('scanlink').hidden=q>=4;
- if(q<4)el('scan').innerHTML='<svg viewBox="'+ranges[q].join(' ')+'" role="img" aria-label="Original Set A question '+d.id+'"><image href="practiceqna/set-2-questions.webp" x="0" y="0" width="1225" height="1284"/></svg>';
+ el('scan').hidden=q>=4&&q<8;el('scanlink').hidden=q>=4&&q<8;
+ if(q<4){
+  el('scan').innerHTML='<svg viewBox="'+ranges[q].join(' ')+'" role="img" aria-label="Original Set A question '+d.id+'"><image href="practiceqna/set-2-questions.webp" x="0" y="0" width="1225" height="1284"/></svg>';
+  el('scanlink').href='practiceqna/set-2-questions.webp';
+  el('scanlink').textContent='Open the full flattened question sheet';
+ }else if(q>=8){
+  const paper='practiceqna/'+d.id.toLowerCase()+'-question.svg';
+  el('scan').innerHTML='<img class="practice-paper-image" src="'+paper+'" alt="'+d.id+' original practice question in BITS-style examination layout">';
+  el('scanlink').href=paper;el('scanlink').textContent='Open '+d.id+' question paper image';
+ }else el('scan').replaceChildren();
  el('prompt').innerHTML=d.promptHtml||d.prompt;el('given').hidden=!d.given;el('given').innerHTML=d.given||'';el('note').hidden=!d.note;el('note').textContent=d.note||'';el('cue').textContent=d.cue;
  el('nav').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===q)));el('prev-q').disabled=q===0;el('next-q').disabled=q===bank.length-1;work();
 }
