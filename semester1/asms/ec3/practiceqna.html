@@ -66,7 +66,7 @@ header .wilp-theme-row{display:flex;justify-content:space-between;align-items:ce
 <article class="ec3-rr-item" data-reckoner-questions="2"><h3>Axial compression from two deflections</h3><p><strong>Given</strong> Beam length, E, I and measured deflections under the same transverse load, with and without compression.</p><p><strong>Asked</strong> The unknown compressive load.</p><strong>Steps</strong><ol><li>Convert all quantities to consistent units and calculate the pin-ended Euler load Pₑ = π²EI/L².</li><li>Use the deflection amplification approximation Δ = Δ₀/(1 − P/Pₑ).</li><li>Rearrange for P and check that the estimate is below Pₑ.</li></ol><p><a href="?q=2">Question A2 worked solution</a></p></article>
 <article class="ec3-rr-item" data-reckoner-questions="3"><h3>Buckling of a precompressed frame</h3><p><strong>Given</strong> Frame dimensions, member stiffnesses and existing column compression.</p><p><strong>Asked</strong> Whether the frame can take an additional horizontal load before buckling.</p><strong>Steps</strong><ol><li>Check what restraint and bracing are specified.</li><li>For an unbraced column, compare the given compression with the fixed-ended Euler value 4π²EI/L² as an upper bound.</li><li>If compression already exceeds the bound, the assumed unbraced frame is unstable even at zero horizontal load.</li></ol><p><a href="?q=3">Question A3 worked solution</a></p></article>
 <article class="ec3-rr-item" data-reckoner-questions="4"><h3>Beam-column equation from equilibrium</h3><p><strong>Given</strong> A beam with bending stiffness EI, axial compression P and transverse load q, with a chosen sign convention.</p><p><strong>Asked</strong> The governing equation in transverse deflection v.</p><strong>Steps</strong><ol><li>Start with M = −EI v″ and transverse equilibrium V′ = −q.</li><li>Write moment equilibrium M′ = V + Pv′ and differentiate.</li><li>Substitute to obtain (EI v″)″ + (Pv′)′ = q. For constant EI and P, this becomes EI v⁽⁴⁾ + Pv″ = q.</li></ol><p><a href="?q=4">Question A4 worked solution</a></p></article>
-</details><details class="ec3-rr" id="plane-normals" style="margin-top:1rem"><summary id="plane-normals-title">Stress cube and plane normals · expand interactive</summary><iframe title="Interactive 3D stress cube" sandbox="allow-scripts" loading="lazy" style="display:block;width:100%;height:860px;border:1px solid var(--line);border-radius:10px" srcdoc="&lt;!doctype html&gt;
+</details><details class="ec3-rr" id="plane-normals" style="margin-top:1rem"><summary id="plane-normals-title">Stress cube and plane normals · expand interactive</summary><iframe id="asms-cube-frame" title="Interactive 3D stress cube" sandbox="allow-scripts" loading="lazy" style="display:block;width:100%;height:860px;border:1px solid var(--line);border-radius:10px" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;Plane normals in 3D | ASMS&lt;/title&gt;
 &lt;style&gt;
 *{box-sizing:border-box}body{margin:0;background:#eef3f8;color:#14233c;font:16px/1.55 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:12px}a{color:#2357ac}h1{margin:.3em 0}.layout{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:16px}.card{background:white;border:1px solid #d7e0ed;border-radius:14px;padding:16px}canvas{display:block;width:100%;height:clamp(290px,55vw,440px);background:#101d32;border-radius:9px;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}button,select{font:inherit;color:inherit;border:1px solid #aabbd0;background:white;border-radius:7px;padding:6px 10px}select{max-width:100%}button{cursor:pointer}.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.hint{font-size:.9rem;color:#475a73}.angles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.angles div{background:#eef3f8;text-align:center;border-radius:6px;padding:6px}.angles strong{display:block}h2{font-size:1.25rem;margin:0}p{margin:.65em 0}@media(max-width:700px){.layout{grid-template-columns:1fr}}
@@ -80,9 +80,15 @@ math{max-width:100%;overflow-x:auto;padding:.3rem 0}#matrix{overflow-x:auto}#res
 .math-matrix.determinant::before,.math-matrix.determinant::after{border-top:0;border-bottom:0;width:0}
 .math-matrix&gt;.matrix-cell{display:flex;justify-content:center;align-items:center;min-width:1.25em;white-space:nowrap}
 .matrix-cell&gt;math{display:inline math!important;margin:0!important;padding:0!important;max-width:none!important;overflow:visible!important;font-size:1em!important}
+
+.custom-controls{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin:12px 0}.input-panel{border:1px solid #d7e0ed;border-radius:10px;background:white;padding:12px;min-width:0}.input-panel h2{font-size:1.02rem}.input-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}.input-grid label{display:flex;flex-direction:column;gap:4px;font-size:.86rem;font-weight:650}.input-grid input{font:inherit;width:100%;min-width:0;border:1px solid #aabbd0;border-radius:6px;padding:8px;color:inherit;background:white}.input-grid input:focus-visible{outline:2px solid #08777e;outline-offset:1px}.input-panel .hint{margin:.45rem 0}.input-panel .controls{margin-top:8px}.error{color:#a32222;font-size:.88rem;font-weight:650;margin:.35rem 0}.input-grid input[aria-invalid=true]{border-color:#a32222}.input-panel output{display:block;font-size:.9rem;overflow-wrap:anywhere}.input-panel select{max-width:100%}.preset-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.preset-row label{font-weight:650}.preset-row select{flex:1 1 160px;min-width:0}.custom-controls[hidden],[hidden]{display:none!important}@media(max-width:700px){.custom-controls{grid-template-columns:1fr}.input-grid{gap:6px}}
+@media(prefers-color-scheme:dark){body{background:#101b24;color:#e4f0f5}.card,.input-panel{background:#182832;border-color:#425966}.input-grid input,button,select{background:#203a43;color:#e4f0f5;border-color:#536b76}.hint{color:#b1c7d4}.angles div{background:#203a43}.error{color:#ffaaa0}}
+html[data-theme=light] body{background:#eef3f8;color:#14233c}html[data-theme=light] :is(.card,.input-panel){background:white;border-color:#d7e0ed}html[data-theme=light] :is(input,button,select){background:white;color:#14233c;border-color:#aabbd0}html[data-theme=light] .hint{color:#475a73}html[data-theme=light] .angles div{background:#eef3f8}html[data-theme=light] .error{color:#a32222}html[data-theme=dark] body{background:#101b24;color:#e4f0f5}html[data-theme=dark] :is(.card,.input-panel){background:#182832;border-color:#425966}html[data-theme=dark] :is(input,button,select){background:#203a43;color:#e4f0f5;border-color:#536b76}html[data-theme=dark] .hint{color:#b1c7d4}html[data-theme=dark] .angles div{background:#203a43}html[data-theme=dark] .error{color:#ffaaa0}
 &lt;/style&gt;
 &lt;main&gt;
-&lt;label for=&quot;case&quot;&gt;Plane orientation&lt;/label&gt;&lt;br&gt;&lt;select id=&quot;case&quot;&gt;&lt;/select&gt; &lt;label for=&quot;preset&quot;&gt;Tensor&lt;/label&gt; &lt;select id=&quot;preset&quot;&gt;&lt;option value=&quot;demo&quot;&gt;Illustrative (MPa)&lt;/option&gt;&lt;option value=&quot;q1&quot;&gt;Practice A1 (GPa)&lt;/option&gt;&lt;option value=&quot;hydro&quot;&gt;Hydrostatic (MPa)&lt;/option&gt;&lt;/select&gt;
+&lt;div class=&quot;preset-row&quot;&gt;&lt;label for=&quot;case&quot;&gt;Plane orientation&lt;/label&gt;&lt;select id=&quot;case&quot;&gt;&lt;/select&gt;&lt;label for=&quot;preset&quot;&gt;Tensor&lt;/label&gt;&lt;select id=&quot;preset&quot;&gt;&lt;option value=&quot;demo&quot;&gt;Illustrative (MPa)&lt;/option&gt;&lt;option value=&quot;q1&quot;&gt;Practice A1 (GPa)&lt;/option&gt;&lt;option value=&quot;hydro&quot;&gt;Hydrostatic (MPa)&lt;/option&gt;&lt;option value=&quot;custom&quot;&gt;Custom stress tensor&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+&lt;div class=&quot;custom-controls&quot;&gt;&lt;section class=&quot;input-panel&quot;&gt;&lt;h2&gt;Plane normal vector&lt;/h2&gt;&lt;p class=&quot;hint&quot;&gt;Enter any nonzero normal vector. Its direction is retained and its length is automatically normalized to one.&lt;/p&gt;&lt;div class=&quot;input-grid&quot;&gt;&lt;label for=&quot;nx&quot;&gt;n&lt;sub&gt;x&lt;/sub&gt;&lt;input id=&quot;nx&quot; type=&quot;number&quot; step=&quot;any&quot; inputmode=&quot;decimal&quot; autocomplete=&quot;off&quot;&gt;&lt;/label&gt;&lt;label for=&quot;ny&quot;&gt;n&lt;sub&gt;y&lt;/sub&gt;&lt;input id=&quot;ny&quot; type=&quot;number&quot; step=&quot;any&quot; inputmode=&quot;decimal&quot; autocomplete=&quot;off&quot;&gt;&lt;/label&gt;&lt;label for=&quot;nz&quot;&gt;n&lt;sub&gt;z&lt;/sub&gt;&lt;input id=&quot;nz&quot; type=&quot;number&quot; step=&quot;any&quot; inputmode=&quot;decimal&quot; autocomplete=&quot;off&quot;&gt;&lt;/label&gt;&lt;/div&gt;&lt;p id=&quot;normal-error&quot; class=&quot;error&quot; role=&quot;status&quot; hidden&gt;&lt;/p&gt;&lt;output id=&quot;unit-normal&quot;&gt;&lt;/output&gt;&lt;div class=&quot;controls&quot;&gt;&lt;button id=&quot;normalize&quot; type=&quot;button&quot;&gt;Use normalized values&lt;/button&gt;&lt;button id=&quot;reverse&quot; type=&quot;button&quot;&gt;Reverse normal&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;input-panel&quot;&gt;&lt;h2&gt;Stress tensor components&lt;/h2&gt;&lt;p class=&quot;hint&quot;&gt;Edit any component to switch to a custom symmetric stress tensor. Tension is positive; compression is negative.&lt;/p&gt;&lt;div class=&quot;input-grid&quot;&gt;&lt;label for=&quot;sxx&quot;&gt;σ&lt;sub&gt;xx&lt;/sub&gt;&lt;input id=&quot;sxx&quot; type=&quot;number&quot; step=&quot;any&quot; inputmode=&quot;decimal&quot; autocomplete=&quot;off&quot;&gt;&lt;/label&gt;&lt;label for=&quot;syy&quot;&gt;σ&lt;sub&gt;yy&lt;/sub&gt;&lt;input id=&quot;syy&quot; type=&quot;number&quot; step=&quot;any&quot; inputmode=&quot;decimal&quot; autocomplete=&quot;off&quot;&gt;&lt;/label&gt;&lt;label for=&quot;szz&quot;&gt;σ&lt;sub&gt;zz&lt;/sub&gt;&lt;input id=&quot;szz&quot; type=&quot;number&quot; step=&quot;any&quot; inputmode=&quot;decimal&quot; autocomplete=&quot;off&quot;&gt;&lt;/label&gt;&lt;label for=&quot;txy&quot;&gt;τ&lt;sub&gt;xy&lt;/sub&gt;&lt;input id=&quot;txy&quot; type=&quot;number&quot; step=&quot;any&quot; inputmode=&quot;decimal&quot; autocomplete=&quot;off&quot;&gt;&lt;/label&gt;&lt;label for=&quot;tyz&quot;&gt;τ&lt;sub&gt;yz&lt;/sub&gt;&lt;input id=&quot;tyz&quot; type=&quot;number&quot; step=&quot;any&quot; inputmode=&quot;decimal&quot; autocomplete=&quot;off&quot;&gt;&lt;/label&gt;&lt;label for=&quot;tzx&quot;&gt;τ&lt;sub&gt;zx&lt;/sub&gt;&lt;input id=&quot;tzx&quot; type=&quot;number&quot; step=&quot;any&quot; inputmode=&quot;decimal&quot; autocomplete=&quot;off&quot;&gt;&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;controls&quot;&gt;&lt;label for=&quot;stress-unit&quot;&gt;Units&lt;/label&gt;&lt;select id=&quot;stress-unit&quot;&gt;&lt;option&gt;MPa&lt;/option&gt;&lt;option&gt;GPa&lt;/option&gt;&lt;option&gt;kPa&lt;/option&gt;&lt;option&gt;Pa&lt;/option&gt;&lt;/select&gt;&lt;button id=&quot;zero-shear&quot; type=&quot;button&quot;&gt;Zero shears&lt;/button&gt;&lt;button id=&quot;reset-tensor&quot; type=&quot;button&quot;&gt;Reset tensor&lt;/button&gt;&lt;/div&gt;&lt;p class=&quot;hint&quot;&gt;Shear symmetry: τ&lt;sub&gt;xy&lt;/sub&gt; = τ&lt;sub&gt;yx&lt;/sub&gt;, τ&lt;sub&gt;yz&lt;/sub&gt; = τ&lt;sub&gt;zy&lt;/sub&gt;, τ&lt;sub&gt;zx&lt;/sub&gt; = τ&lt;sub&gt;xz&lt;/sub&gt;. Changing units changes the label, not the entered numbers.&lt;/p&gt;&lt;p id=&quot;stress-error&quot; class=&quot;error&quot; role=&quot;status&quot; hidden&gt;&lt;/p&gt;&lt;/section&gt;&lt;/div&gt;
 &lt;div class=&quot;layout&quot;&gt;&lt;section class=&quot;card&quot;&gt;&lt;canvas id=&quot;scene&quot; tabindex=&quot;0&quot; aria-label=&quot;3D plane, normal and coordinate axes. Use arrow keys to rotate.&quot;&gt;&lt;/canvas&gt;
 &lt;div class=&quot;controls&quot;&gt;&lt;button id=&quot;reset&quot;&gt;Reset view&lt;/button&gt;&lt;button id=&quot;in&quot; aria-label=&quot;Zoom in&quot;&gt;+&lt;/button&gt;&lt;button id=&quot;out&quot; aria-label=&quot;Zoom out&quot;&gt;−&lt;/button&gt;&lt;label&gt;&lt;input id=&quot;arcs&quot; type=&quot;checkbox&quot;&gt; Angle arcs&lt;/label&gt; &lt;label&gt;&lt;input id=&quot;faces&quot; type=&quot;checkbox&quot;&gt; Cube face stresses&lt;/label&gt;&lt;/div&gt;
 &lt;p class=&quot;hint&quot;&gt;Drag or use the arrow keys to rotate. Use + and − to zoom. Gold dashed: unit normal n. White: traction t. Pink: normal component σₙn. Teal: in-plane shear τ. Stress arrows share a scale.&lt;/p&gt;&lt;/section&gt;
@@ -105,12 +111,26 @@ const cross=(a,b)=&gt;[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[
 const radians=x=&gt;Math.acos(Math.min(1,Math.max(-1,x)));
 const degrees=x=&gt;Number((radians(x)*180/Math.PI).toFixed(2))+&#x27;°&#x27;;
 cases.forEach(([name],i)=&gt;picker.add(new Option((i+1)+&#x27;. &#x27;+name,i)));
+picker.add(new Option(&#x27;Custom plane normal&#x27;,&#x27;custom&#x27;));
 picker.value=&#x27;6&#x27;;
 const tensors={
  demo:{unit:&#x27;MPa&#x27;,matrix:[[90,30,10],[30,50,-20],[10,-20,20]]},
  q1:{unit:&#x27;GPa&#x27;,matrix:[[150.46,.07,.02],[.07,150.34,0],[.02,0,350.5]].map(row=&gt;row.map(value=&gt;value/1.3))},
  hydro:{unit:&#x27;MPa&#x27;,matrix:[[50,0,0],[0,50,0],[0,0,50]]}
 };
+const normalIds=[&#x27;nx&#x27;,&#x27;ny&#x27;,&#x27;nz&#x27;],stressIds=[&#x27;sxx&#x27;,&#x27;syy&#x27;,&#x27;szz&#x27;,&#x27;txy&#x27;,&#x27;tyz&#x27;,&#x27;tzx&#x27;];
+let activeNormal=cases[6][1].slice(),activeTensor=tensors.demo,lastPreset=&#x27;demo&#x27;;
+const readIds=ids=&gt;ids.map(id=&gt;get(id).value.trim()===&#x27;&#x27;?NaN:Number(get(id).value));
+function writeIds(ids,vals){ids.forEach((id,i)=&gt;{get(id).value=String(vals[i]);get(id).removeAttribute(&#x27;aria-invalid&#x27;)});}
+function showError(id,ids,msg){const box=get(id);box.textContent=msg;box.hidden=!msg;ids.forEach(x=&gt;get(x).setAttribute(&#x27;aria-invalid&#x27;,String(!!msg)));}
+function normalValid(v){return v.every(Number.isFinite)&amp;&amp;v.some(x=&gt;x!==0);}
+function normalized(v){const scale=Math.max(...v.map(Math.abs)),scaled=v.map(x=&gt;x/scale),len=Math.hypot(...scaled);return scaled.map(x=&gt;x/len);}
+function updateNormalOutput(v){const scale=Math.max(...v.map(Math.abs)),len=Math.hypot(...v);get(&#x27;unit-normal&#x27;).textContent=&#x27;Unit normal = (&#x27;+activeNormal.map(x=&gt;Number(x.toPrecision(8))).join(&#x27;, &#x27;)+&#x27;); input length = &#x27;+(Number.isFinite(len)?Number(len.toPrecision(8)):&#x27;greater than numeric range&#x27;);}
+function useNormalInput(){picker.value=&#x27;custom&#x27;;const v=readIds(normalIds);if(!normalValid(v)){showError(&#x27;normal-error&#x27;,normalIds,&#x27;Enter three finite numbers; the zero vector has no plane normal. The last valid normal is retained.&#x27;);return;}showError(&#x27;normal-error&#x27;,normalIds,&#x27;&#x27;);activeNormal=normalized(v);updateNormalOutput(v);select();}
+function loadNormalPreset(){if(picker.value===&#x27;custom&#x27;){useNormalInput();return;}activeNormal=cases[Number(picker.value)][1].slice();writeIds(normalIds,activeNormal);showError(&#x27;normal-error&#x27;,normalIds,&#x27;&#x27;);updateNormalOutput(activeNormal);select();}
+function setStressInputs(t){const a=t.matrix;writeIds(stressIds,[a[0][0],a[1][1],a[2][2],a[0][1],a[1][2],a[2][0]]);get(&#x27;stress-unit&#x27;).value=t.unit;showError(&#x27;stress-error&#x27;,stressIds,&#x27;&#x27;);}
+function useStressInput(){get(&#x27;preset&#x27;).value=&#x27;custom&#x27;;const v=readIds(stressIds);if(!v.every(x=&gt;Number.isFinite(x)&amp;&amp;Math.abs(x)&lt;=1e100)){showError(&#x27;stress-error&#x27;,stressIds,&#x27;Enter six finite stress values (absolute value at most 10¹⁰⁰). The last valid tensor is retained.&#x27;);return;}const [xx,yy,zz,xy,yz,zx]=v;activeTensor={unit:get(&#x27;stress-unit&#x27;).value,matrix:[[xx,xy,zx],[xy,yy,yz],[zx,yz,zz]]};showError(&#x27;stress-error&#x27;,stressIds,&#x27;&#x27;);select();}
+function loadTensorPreset(){const key=get(&#x27;preset&#x27;).value;if(key===&#x27;custom&#x27;){useStressInput();return;}lastPreset=key;activeTensor=tensors[key];setStressInputs(activeTensor);select();}
 const corners=Array.from({length:8},(_,i)=&gt;axes.map((_,j)=&gt;i&amp;(1&lt;&lt;j)?1:-1));
 const edges=corners.flatMap((a,i)=&gt;axes.flatMap((_,j)=&gt;i&amp;(1&lt;&lt;j)?[]:[[a,corners[i|(1&lt;&lt;j)]]]));
 function planePolygon(n){
@@ -136,7 +156,7 @@ const format=value=&gt;Number(value.toFixed(5)).toString();
 const vector=v=&gt;&#x27;(&#x27;+v.map(format).join(&#x27;, &#x27;)+&#x27;)&#x27;;
 let yaw=-.63,pitch=.45,zoom=1,drag;
 function draw(){
- const n=cases[picker.value][1], w=scene.clientWidth,h=scene.clientHeight,dpr=devicePixelRatio||1;
+ const n=activeNormal, w=scene.clientWidth,h=scene.clientHeight,dpr=devicePixelRatio||1;
  scene.width=Math.round(w*dpr); scene.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
  const scale=Math.min(w,h)*.19*zoom, cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
  function project([x,y,z]){return [w/2+scale*(cy*x+sy*y),h/2-scale*(cp*z-sp*(-sy*x+cy*y))]}
@@ -151,7 +171,7 @@ function draw(){
   ctx.beginPath();ctx.moveTo(x,y);for(const offset of [-.48,.48])ctx.lineTo(x-11*Math.cos(angle+offset),y-11*Math.sin(angle+offset));
   ctx.closePath();ctx.fillStyle=color;ctx.fill();
  }
- const matrix=tensors[get(&#x27;preset&#x27;).value].matrix;
+ const matrix=activeTensor.matrix;
  const {traction,normalVector,shear}=stressOnPlane(matrix,n);
  const factor=1.15/Math.max(1,Math.hypot(...matrix.flat()));
  for(const edge of edges)path(edge,&#x27;#7e92ae&#x27;,1.3);
@@ -168,7 +188,8 @@ function draw(){
  if(get(&#x27;arcs&#x27;).checked) axes.forEach((axis,i)=&gt;{
   const component=dot(n,axis), angle=radians(component);
   if(angle&lt;1e-8)return;
-  const tangent=mul(add(n,mul(axis,-component)),1/Math.sin(angle)),radius=.55+i*.22;
+  const tangentRaw=add(n,mul(axis,-component)),length=Math.hypot(...tangentRaw);
+  const tangent=length&gt;1e-10?mul(tangentRaw,1/length):axes[(i+1)%3],radius=.55+i*.22;
   const arc=a=&gt;mul(add(mul(axis,Math.cos(a)),mul(tangent,Math.sin(a))),radius);
   path(Array.from({length:33},(_,j)=&gt;arc(angle*j/32)),colors[i],2);
   label(arc(angle/2),degrees(component),colors[i],3,-3);
@@ -192,14 +213,16 @@ const mv=x=&gt;&#x27;&lt;mi mathvariant=&quot;bold&quot;&gt;&#x27;+x+&#x27;&lt;/
 const number=x=&gt;&#x27;&lt;mn&gt;&#x27;+format(x)+&#x27;&lt;/mn&gt;&#x27;;
 const coordinates=v=&gt;&#x27;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&#x27;+v.map(number).join(&#x27;&lt;mo&gt;,&lt;/mo&gt;&#x27;)+&#x27;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&#x27;;
 function select(){
- const [title,n,symbol,relation]=cases[picker.value];get(&#x27;title&#x27;).textContent=title;get(&#x27;normal&#x27;).textContent=&#x27;n = (&#x27;+symbol+&#x27;)&#x27;;get(&#x27;relation&#x27;).textContent=relation;
+ const n=activeNormal,entry=picker.value===&#x27;custom&#x27;?[&#x27;Custom plane normal&#x27;,n,n.map(format).join(&#x27;, &#x27;),&#x27;Plane through the cube centre perpendicular to your custom normal&#x27;]:cases[Number(picker.value)];
+ const [title,,symbol,relation]=entry;get(&#x27;title&#x27;).textContent=title;get(&#x27;normal&#x27;).textContent=&#x27;n = (&#x27;+symbol+&#x27;)&#x27;;get(&#x27;relation&#x27;).textContent=relation;
  get(&#x27;angles&#x27;).replaceChildren(...n.map((value,i)=&gt;{const box=document.createElement(&#x27;div&#x27;),angle=document.createElement(&#x27;strong&#x27;);angle.textContent=degrees(value);box.append(names[i],angle);return box}));
- const {matrix,unit}=tensors[get(&#x27;preset&#x27;).value];
+ const {matrix,unit}=activeTensor;
  const {traction,normal,normalVector,shear}=stressOnPlane(matrix,n);
  get(&#x27;matrix&#x27;).innerHTML=&#x27;&lt;p&gt;&lt;strong&gt;Stress tensor (&#x27;+unit+&#x27;), axes x, y, z&lt;/strong&gt;&lt;/p&gt;&#x27;+tensorMath(matrix);
  const unitMath=&#x27;&lt;mspace width=&quot;.3em&quot;/&gt;&lt;mtext&gt;&#x27;+unit+&#x27;&lt;/mtext&gt;&#x27;;
  get(&#x27;results&#x27;).innerHTML=[
   mv(&#x27;t&#x27;)+&#x27;&lt;mo&gt;=&lt;/mo&gt;&#x27;+mv(&#x27;σ&#x27;)+mv(&#x27;n&#x27;)+&#x27;&lt;mo&gt;=&lt;/mo&gt;&#x27;+coordinates(traction)+unitMath,
+  &#x27;&lt;mo&gt;‖&lt;/mo&gt;&#x27;+mv(&#x27;t&#x27;)+&#x27;&lt;mo&gt;‖&lt;/mo&gt;&lt;mo&gt;=&lt;/mo&gt;&#x27;+number(Math.hypot(...traction))+unitMath,
   sigmaSub+&#x27;&lt;mo&gt;=&lt;/mo&gt;&#x27;+mv(&#x27;t&#x27;)+&#x27;&lt;mo&gt;·&lt;/mo&gt;&#x27;+mv(&#x27;n&#x27;)+&#x27;&lt;mo&gt;=&lt;/mo&gt;&#x27;+number(normal)+unitMath,
   sigmaSub+mv(&#x27;n&#x27;)+&#x27;&lt;mo&gt;=&lt;/mo&gt;&#x27;+coordinates(normalVector)+unitMath,
   mv(&#x27;τ&#x27;)+&#x27;&lt;mo&gt;=&lt;/mo&gt;&#x27;+mv(&#x27;t&#x27;)+&#x27;&lt;mo&gt;−&lt;/mo&gt;&#x27;+sigmaSub+mv(&#x27;n&#x27;)+&#x27;&lt;mo&gt;=&lt;/mo&gt;&#x27;+coordinates(shear)+unitMath,
@@ -218,7 +241,18 @@ scene.addEventListener(&#x27;lostpointercapture&#x27;,()=&gt;drag=null);
 scene.addEventListener(&#x27;keydown&#x27;,e=&gt;{const shift={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[e.key];if(shift){e.preventDefault();rotate(...shift)}});
 get(&#x27;reset&#x27;).onclick=()=&gt;{yaw=-.63;pitch=.45;zoom=1;draw()};
 get(&#x27;in&#x27;).onclick=()=&gt;changeZoom(1.18);get(&#x27;out&#x27;).onclick=()=&gt;changeZoom(1/1.18);
-get(&#x27;arcs&#x27;).onchange=draw;get(&#x27;faces&#x27;).onchange=draw;get(&#x27;preset&#x27;).onchange=select;picker.onchange=select;new ResizeObserver(draw).observe(scene);select();
+get(&#x27;arcs&#x27;).onchange=draw;get(&#x27;faces&#x27;).onchange=draw;get(&#x27;preset&#x27;).onchange=loadTensorPreset;picker.onchange=loadNormalPreset;
+normalIds.forEach(id=&gt;get(id).addEventListener(&#x27;input&#x27;,useNormalInput));stressIds.forEach(id=&gt;get(id).addEventListener(&#x27;input&#x27;,useStressInput));
+get(&#x27;normalize&#x27;).onclick=()=&gt;{const v=readIds(normalIds);if(!normalValid(v)){useNormalInput();return;}writeIds(normalIds,normalized(v));useNormalInput();};
+get(&#x27;reverse&#x27;).onclick=()=&gt;{const v=readIds(normalIds);if(!normalValid(v)){useNormalInput();return;}writeIds(normalIds,v.map(x=&gt;-x));useNormalInput();};
+get(&#x27;zero-shear&#x27;).onclick=()=&gt;{[&#x27;txy&#x27;,&#x27;tyz&#x27;,&#x27;tzx&#x27;].forEach(id=&gt;get(id).value=&#x27;0&#x27;);useStressInput();};
+get(&#x27;reset-tensor&#x27;).onclick=()=&gt;{get(&#x27;preset&#x27;).value=lastPreset;loadTensorPreset();};
+get(&#x27;stress-unit&#x27;).onchange=useStressInput;
+new ResizeObserver(draw).observe(scene);
+writeIds(normalIds,activeNormal);updateNormalOutput(activeNormal);setStressInputs(activeTensor);select();
+window.addEventListener(&#x27;message&#x27;,e=&gt;{if(e.source===parent&amp;&amp;e.data?.type===&#x27;asms-cube-theme&#x27;&amp;&amp;[&#x27;light&#x27;,&#x27;dark&#x27;].includes(e.data.theme)){document.documentElement.dataset.theme=e.data.theme;}});
+let lastHeight=0;function reportHeight(){const height=Math.ceil(document.querySelector(&#x27;main&#x27;).getBoundingClientRect().height)+2;if(Math.abs(height-lastHeight)&gt;2){lastHeight=height;parent.postMessage({type:&#x27;asms-cube-height&#x27;,height},&#x27;*&#x27;);}}
+new ResizeObserver(reportHeight).observe(document.querySelector(&#x27;main&#x27;));reportHeight();
 &lt;/script&gt;&lt;/html&gt;"></iframe></details>
 
 <nav class="nav" id="nav" aria-label="Questions"></nav>
@@ -389,6 +423,8 @@ el('reveal').onclick=()=>{if(revealedSteps.has(i))revealedSteps.delete(i);else r
 const button=el('theme'), key='wilp-practice-theme';function theme(value){document.documentElement.dataset.theme=value;button.textContent=value==='dark'?'Light mode':'Dark mode';button.setAttribute('aria-pressed',String(value==='dark'));}
 let saved;try{saved=localStorage.getItem(key)}catch{}theme(saved==='light'||saved==='dark'?saved:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 button.addEventListener('click',()=>{const value=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(value);try{localStorage.setItem(key,value)}catch{}});
+
+const cubeFrame=el('asms-cube-frame');function syncCubeTheme(){cubeFrame.contentWindow?.postMessage({type:'asms-cube-theme',theme:document.documentElement.dataset.theme||'light'},'*');}cubeFrame.addEventListener('load',syncCubeTheme);new MutationObserver(syncCubeTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});el('plane-normals').addEventListener('toggle',()=>{if(el('plane-normals').open)syncCubeTheme();});window.addEventListener('message',e=>{if(e.source===cubeFrame.contentWindow&&e.data?.type==='asms-cube-height'&&Number.isFinite(e.data.height)){cubeFrame.style.height=Math.max(600,Math.min(3400,e.data.height))+'px';}});
 window.addEventListener('storage',e=>{if(e.key===key&&(e.newValue==='dark'||e.newValue==='light'))theme(e.newValue)});
 render();
 </script></body></html>
