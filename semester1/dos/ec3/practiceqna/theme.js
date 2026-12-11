@@ -1,12 +1,12 @@
 (() => {
-  const key = 'dos-ec3-theme';
+  const key = 'wilp-practice-theme';
   let preference;
   try {
     preference = localStorage.getItem(key);
   } catch {}
 
   function applyTheme() {
-    const dark = preference === 'dark';
+    const dark = preference === 'dark' || (preference !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     const button = document.querySelector('#theme-toggle');
     if (button) {
@@ -16,10 +16,14 @@
   }
 
   applyTheme();
+  window.addEventListener('storage',e=>{if(e.key===key&&(e.newValue==='dark'||e.newValue==='light')){preference=e.newValue;applyTheme();}});
   document.addEventListener('DOMContentLoaded', () => {
     const button = document.querySelector('#theme-toggle');
     applyTheme();
     if (!button) return;
+    const header=button.closest('header');
+    if(header&&!button.closest('.wilp-theme-row')){const row=document.createElement('div');row.className='wilp-theme-row';const label=header.querySelector('small');header.prepend(row);if(label)row.append(label);row.append(button);}
+    const style=document.createElement('style');style.textContent="\n/* Shared practice theme toggle */\nheader .wilp-theme-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header .wilp-theme-row small{flex:1 1 180px}header #theme,header #theme-toggle{min-height:40px;white-space:nowrap;padding:8px 12px;border-radius:8px;font:650 .9rem system-ui,sans-serif;cursor:pointer} @media print{#theme,#theme-toggle{display:none!important}}\n";document.head.append(style);
     button.hidden = false;
     button.addEventListener('click', () => {
       preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
